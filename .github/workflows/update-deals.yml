@@ -1,0 +1,74 @@
+name: deals-auto-update
+
+# 쿠팡 파트너스 오픈 API 로 deals.json 을 다시 만들고, 바뀌었을 때만 커밋한다.
+# 호출 한도(계정 정지 위험) 때문에 3시간 간격으로 돈다. 필요하면 Actions 탭에서 수동 실행.
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"      # UTC 기준, KST 매 3시간마다 17분
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "수집만 하고 파일을 쓰지 않는다 (검증용)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deals-auto-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 저장소 받기
+        uses: actions/checkout@v4
+
+      - name: 파이썬 준비
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 시크릿 확인
+        env:
+          ACCESS_KEY: ${{ secrets.COUPANG_PARTNERS_ACCESS_KEY }}
+          SECRET_KEY: ${{ secrets.COUPANG_PARTNERS_SECRET_KEY }}
+        run: |
+          if [ -z "$ACCESS_KEY" ] || [ -z "$SECRET_KEY" ]; then
+            echo "::error::저장소 Settings → Secrets and variables → Actions 에 COUPANG_PARTNERS_ACCESS_KEY 와 COUPANG_PARTNERS_SECRET_KEY 를 등록하세요."
+            exit 1
+          fi
+      - name: 데이터 갱신
+        env:
+          COUPANG_PARTNERS_ACCESS_KEY: ${{ secrets.COUPANG_PARTNERS_ACCESS_KEY }}
+          COUPANG_PARTNERS_SECRET_KEY: ${{ secrets.COUPANG_PARTNERS_SECRET_KEY }}
+        run: |
+          set +e
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python update_deals.py --dry-run --no-links
+            exit $?
+          fi
+          python update_deals.py --update-sitemap
+          code=$?
+          if [ "$code" -eq 2 ]; then
+            echo "::warning::수집된 상품이 적어 직전 deals.json 을 그대로 두었습니다."
+            exit 0
+          fi
+          exit "$code"
+
+      - name: 변경분 커밋
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "hotdeal-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- deals.json data/cache.json sitemap.xml
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋 생략"
+            exit 0
+          fi
+          git commit -m "chore: 핫딜 데이터 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST"
+          git push
