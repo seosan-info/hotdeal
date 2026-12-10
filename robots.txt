@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 쿠팡 파트너스 추적 링크는 리다이렉트되므로 별도 규칙을 두지 않습니다.
+Sitemap: https://seosan-info.github.io/hotdeal/sitemap.xml
