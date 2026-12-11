@@ -338,8 +338,12 @@ class CoupangAPI:
         raise ApiError("딥링크 API 경로를 찾지 못했습니다: " + " | ".join(errors))
 
     def _deeplink_batch(self, path: str, pairs: list[tuple[str, str]], depth: int = 0) -> dict:
-        """딥링크 1회 호출. 실패하면 로그를 남기고 한 단계만 반으로 쪼개 재시도한다."""
-        urls = [u or f"https://www.coupang.com/vp/products/{p}" for p, u in pairs]
+        """딥링크 1회 호출. 실패하면 로그를 남기고 한 단계만 반으로 쪼개 재시도한다.
+
+        입력 URL은 상품번호만 있는 기본 상품 주소를 쓴다. 상품 API의 productUrl 은
+        itemId·추적 파라미터가 붙어 있어 딥링크 API가 rCode=400 "url convert failed"로 거부한다.
+        """
+        urls = [f"https://www.coupang.com/vp/products/{p}" for p, _ in pairs]
         body: dict = {"coupangUrls": urls}
         if self.sub_id:
             body["subId"] = self.sub_id
@@ -350,7 +354,7 @@ class CoupangAPI:
         except ApiError as exc:
             if exc.status == 404:
                 raise  # 경로 자체가 틀린 경우 — 쪼개 봐야 소용없다
-            log(f"  딥링크 {len(urls)}건 실패 — {exc}")
+            log(f"  딥링크 {len(urls)}건 실패 — {exc} (예: {urls[0]})")
             if len(pairs) > 1 and depth < 1:
                 half = len(pairs) // 2
                 merged = self._deeplink_batch(path, pairs[:half], depth + 1)
