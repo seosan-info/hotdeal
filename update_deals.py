@@ -13,8 +13,11 @@
     이전 초안의 딥링크 변환 실패 원인이었다. 두 표기(v1 포함/미포함)를 모두 시도해
     실제로 통하는 쪽을 cache.json 에 기억한다.
   · 쿠팡 API 는 HTTP 200 이어도 body 의 rCode 가 "0" 이 아니면 실패다. 둘 다 확인한다.
-  · 호출 한도를 넘기면 계정이 일시정지되므로 실행당 호출 수를 예산(기본 24회)으로 묶고,
-    429 를 만나면 남은 호출을 중단하고 직전 데이터를 지키다.
+  · 호출 한도를 넘기면 계정이 일시정지되므로 실행당 호출 수를 예산(기본 8회)으로 묶고,
+    HTTP 429·403 또는 응답 rCode=403·429 를 만나면 재시도도 다음 엔드포인트 호출도 없이
+    즉시 전체 실행을 멈추고 직전 deals.json 을 그대로 둔다(초과 3회 누적 = 계정 제한).
+  · 딥링크 변환은 실행당 최대 50개(배치 1회)만 하고, 이미 변환된 링크는 cache.json 과
+    직전 deals.json 의 url 을 재사용해 다시 요청하지 않는다.
   · API 키는 환경변수에서만 읽고 stdout·파일 어디에도 남기지 않는다.
 
 사용
@@ -84,11 +87,16 @@ GROUPS = ["식품·생필품", "생활·주방", "가전·디지털", "패션·�
           "출산·유아", "스포츠·레저", "취미·도서", "여행", "기타"]
 GROUP_BY_ID = {cid: group for cid, _, group in CATEGORIES}
 GROUP_BY_NAME = {name: group for _, name, group in CATEGORIES}
-DEFAULT_CATEGORIES = [1012, 1013, 1014, 1016, 1017, 1024]
+# 호출 한도 보호: 카테고리는 3곳만(골드박스+3 = 상품 4회), 딥링크는 50개 1배치.
+# 실행 1회 최대 호출 = 5회. 3시간 주기(하루 8회)면 하루 40회 수준으로 한도에 크게 못 미친다.
+DEFAULT_CATEGORIES = [1012, 1014, 1016]
 
-MIN_ITEMS = 5          # 이보다 적으면 직전 deals.json 을 덮어쓰지 않는다
-LINK_TTL = 30 * 86400  # 단축 링크 재사용 기간
-PRICE_KEEP = 40        # 상품별 가격 관측 이력 보관 수
+MIN_ITEMS = 5            # 이보다 적으면 직전 deals.json 을 덮어쓰지 않는다
+LINK_TTL = 30 * 86400    # 단축 링크 재사용 기간
+PRICE_KEEP = 40          # 상품별 가격 관측 이력 보관 수
+MAX_LINK_ITEMS = 50      # 실행 1회당 딥링크 변환 상품 수 상한(=배치 1회)
+MAX_LINK_BATCHES = 1     # 실행 1회당 딥링크 배치 수 상한
+MIN_CALL_GAP = float(os.environ.get("HOTDEAL_MIN_CALL_GAP", "1.5"))  # 호출 간 최소 간격(초)
 
 
 # --------------------------------------------------------------------- helpers
@@ -144,8 +152,16 @@ class ApiError(Exception):
         self.code = code
 
 
-class RateLimited(ApiError):
-    pass
+class LimitHit(ApiError):
+    """호출 한도 초과(HTTP 429·403, rCode 403·429).
+
+    쿠팡 파트너스는 초과가 3회 누적되면 파트너스 이용이 제한되므로, 이 예외를 만나면
+    재시도·다른 경로 시도·다음 엔드포인트 호출을 하지 않고 즉시 전체 실행을 멈춘다.
+    deals.json·cache.json 등 어떤 파일도 쓰지 않는다.
+    """
+
+
+RateLimited = LimitHit  # 옛 이름 호환
 
 
 class AuthError(ApiError):
@@ -165,6 +181,7 @@ class CoupangAPI:
         self.budget = budget
         self.sub_id = sub_id
         self.calls = 0
+        self._last_call = 0.0
         self._product_tpl: str | None = None
         self._deeplink_tpl: str | None = None
 
@@ -180,6 +197,9 @@ class CoupangAPI:
     def _call(self, method: str, path: str, query: str = "", body=None) -> dict:
         if self.calls >= self.budget:
             raise BudgetExceeded(f"호출 예산 {self.budget}회를 모두 썼습니다.")
+        gap = MIN_CALL_GAP - (time.time() - self._last_call)
+        if gap > 0:
+            time.sleep(gap)
         url = API_HOST + path + (("?" + query) if query else "")
         raw = json.dumps(body).encode("utf-8") if body is not None else None
         req = urllib.request.Request(url, data=raw, method=method, headers={
@@ -189,6 +209,7 @@ class CoupangAPI:
             "Accept": "application/json",
         })
         self.calls += 1
+        self._last_call = time.time()
         try:
             with urllib.request.urlopen(req, timeout=25) as res:
                 text = res.read().decode("utf-8", "replace")
@@ -198,8 +219,8 @@ class CoupangAPI:
                 detail = exc.read().decode("utf-8", "replace")[:300]
             except Exception:
                 pass
-            if exc.code == 429:
-                raise RateLimited("호출 한도(429)", 429) from None
+            if exc.code in (429, 403):
+                raise LimitHit(f"호출 한도/차단(HTTP {exc.code}) {detail}".strip(), exc.code) from None
             raise ApiError(f"HTTP {exc.code} {detail}".strip(), exc.code) from None
         except urllib.error.URLError as exc:
             raise ApiError(f"연결 실패: {exc.reason}") from None
@@ -213,6 +234,8 @@ class CoupangAPI:
         if not isinstance(data, dict):
             raise ApiError(f"예상과 다른 응답 형식: {text[:120]!r}", 200)
         code = str(data.get("rCode", "0"))
+        if code in ("403", "429"):
+            raise LimitHit(f"rCode={code} {data.get('rMessage', '')}".strip(), 200, code)
         if code not in ("0", "None", ""):
             raise ApiError(f"rCode={code} {data.get('rMessage', '')}".strip(), 200, code)
         # 게이트웨이가 HTTP 200 으로 {code, message} 만 돌려주는 경우도 실패로 본다.
@@ -290,9 +313,13 @@ class CoupangAPI:
         for tpl in templates:
             out: dict[str, str] = {}
             try:
+                batches = 0
                 for start in range(0, len(todo), 50):
+                    if batches >= MAX_LINK_BATCHES:
+                        break
                     out.update(self._deeplink_batch(tpl, todo[start:start + 50]))
-                    time.sleep(0.2)
+                    batches += 1
+                    time.sleep(0.5)
             except (RateLimited, BudgetExceeded):
                 raise
             except ApiError as exc:
@@ -311,9 +338,7 @@ class CoupangAPI:
             body["subId"] = self.sub_id
         try:
             data = self._request("POST", path, "", body)
-        except BudgetExceeded:
-            raise
-        except RateLimited:
+        except (BudgetExceeded, LimitHit):
             raise
         except ApiError as exc:
             if exc.status == 404:
@@ -618,7 +643,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     p.add_argument("--selftest", action="store_true", help="네트워크 없이 자체 점검")
     p.add_argument("--out", default=str(DEALS_PATH), help="출력 JSON 경로 (기본 deals.json)")
     p.add_argument("--limit", type=int, default=120, help="내보낼 상품 수 상한")
-    p.add_argument("--max-calls", type=int, default=24, help="실행당 API 호출 예산")
+    p.add_argument("--max-calls", type=int, default=8, help="실행당 API 호출 예산(기본 8회)")
     p.add_argument("--categories", default="", help="베스트 카테고리 ID 목록(쉼표). 기본 %s"
                    % ",".join(map(str, DEFAULT_CATEGORIES)))
     p.add_argument("--no-coupangpl", action="store_true", help="쿠팡PL 수집 생략")
@@ -730,12 +755,29 @@ def main(argv: list[str] | None = None) -> int:
         log(f"딥링크 변환 생략({len(missing)}건 필요)")
     else:
         ts = int(time.time())
+        # 이미 변환된 링크 재사용 — cache.json + 직전 deals.json 의 url 은 다시 요청하지 않는다.
+        prev_doc = read_json(out_path, None) or {}
+        reused = 0
+        for old in prev_doc.get("items") or []:
+            opid = str(old.get("id") or "").strip()
+            ourl = str(old.get("url") or "").strip()
+            if opid and "link.coupang.com" in ourl and opid not in cache["links"]:
+                cache["links"][opid] = {"url": ourl, "ts": ts}
+                reused += 1
         expired = [pid for pid, rec in cache["links"].items()
                    if ts - int(rec.get("ts") or 0) > LINK_TTL]
         for pid in expired:
             cache["links"].pop(pid, None)
-        need = [pid for pid in items if pid not in cache["links"]]
-        log(f"딥링크 변환 대상 {len(need)}건")
+        pending = [pid for pid in items if pid not in cache["links"]]
+        reused_total = len(items) - len(pending)
+        # 한도 보호: 실행당 50개만, 할인율 높은 순으로 1배치
+        pending.sort(key=lambda p: (-int(items[p].get("discount") or 0),
+                                    int(items[p].get("rank") or 99)))
+        need = pending[:MAX_LINK_ITEMS]
+        if len(pending) > len(need):
+            warnings.append(f"딥링크는 실행당 {MAX_LINK_ITEMS}개까지만 변환 — {len(pending) - len(need)}건 다음 실행으로")
+        log(f"딥링크 재사용 {reused_total}건(직전 deals.json {reused}건) · 변환 대상 {len(need)}건 "
+            f"(미변환 대기 {len(pending) - len(need)}건)")
         made: dict[str, str] = {}
         try:
             made = api.deeplink(need)
@@ -811,8 +853,10 @@ if __name__ == "__main__":
         log("  · partners.coupang.com → 추가기능 → 파트너스 API 에서 키를 다시 확인하고,")
         log("    GitHub Secrets 의 이름(COUPANG_PARTNERS_ACCESS_KEY / _SECRET_KEY)과 값을 맞춰 주세요.")
         sys.exit(5)
-    except RateLimited as exc:
-        log(f"호출 한도에 걸려 중단했습니다({exc}) — 직전 데이터를 유지합니다.")
+    except LimitHit as exc:
+        log(f"호출 한도/차단을 만나 즉시 중단했습니다({exc})")
+        log(f"  · 재시도·다른 경로 시도·다음 엔드포인트 호출 없이 멈췄고, "
+            f"{DEALS_PATH.name}·{CACHE_PATH.name} 은 수정하지 않았습니다.")
         sys.exit(4)
     except ApiError as exc:
         log(f"API 오류로 중단했습니다: {exc}")
