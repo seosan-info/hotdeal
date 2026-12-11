@@ -303,9 +303,9 @@ class CoupangAPI:
     def coupang_pl(self) -> list[dict]:
         return self.products("coupangPL")
 
-    def deeplink(self, product_ids: list[str]) -> dict[str, str]:
-        """상품ID 목록 → {pid: 단축URL}. 50개씩 배치, 실패 배치는 반으로 쪼개 재시도."""
-        todo = [p for p in product_ids if p]
+    def deeplink(self, targets: list[tuple[str, str]]) -> dict[str, str]:
+        """(상품ID, 원본URL) 목록 → {pid: 단축URL}. 50개 1배치, 실패 시 1회만 반으로 쪼개기."""
+        todo = [(p, u) for p, u in targets if p]
         if not todo:
             return {}
         templates = tuple(dict.fromkeys(filter(None, (self._deeplink_tpl, *DEEPLINK_PATHS))))
@@ -324,15 +324,19 @@ class CoupangAPI:
                 raise
             except ApiError as exc:
                 errors.append(f"{tpl} → {exc}")
+                log(f"  딥링크 경로 {tpl} 실패 — {exc}")
                 if exc.status != 404:
                     raise
                 continue
             self._deeplink_tpl = tpl
+            if out:
+                log(f"  딥링크 경로 사용: {tpl}")
             return out
         raise ApiError("딥링크 API 경로를 찾지 못했습니다: " + " | ".join(errors))
 
-    def _deeplink_batch(self, path: str, pids: list[str]) -> dict:
-        urls = [f"https://www.coupang.com/vp/products/{p}" for p in pids]
+    def _deeplink_batch(self, path: str, pairs: list[tuple[str, str]], depth: int = 0) -> dict:
+        """딥링크 1회 호출. 실패하면 로그를 남기고 한 단계만 반으로 쪼개 재시도한다."""
+        urls = [u or f"https://www.coupang.com/vp/products/{p}" for p, u in pairs]
         body: dict = {"coupangUrls": urls}
         if self.sub_id:
             body["subId"] = self.sub_id
@@ -343,21 +347,30 @@ class CoupangAPI:
         except ApiError as exc:
             if exc.status == 404:
                 raise  # 경로 자체가 틀린 경우 — 쪼개 봐야 소용없다
-            if len(pids) > 1:
-                half = len(pids) // 2
-                merged = self._deeplink_batch(path, pids[:half])
-                merged.update(self._deeplink_batch(path, pids[half:]))
+            log(f"  딥링크 {len(urls)}건 실패 — {exc}")
+            if len(pairs) > 1 and depth < 1:
+                half = len(pairs) // 2
+                merged = self._deeplink_batch(path, pairs[:half], depth + 1)
+                merged.update(self._deeplink_batch(path, pairs[half:], depth + 1))
                 return merged
             return {}
-        rows = data.get("data") or []
+        rows = data.get("data")
+        if isinstance(rows, dict):
+            rows = rows.get("data") or [rows]
+        if not isinstance(rows, list):
+            rows = []
         made: dict[str, str] = {}
         for row in rows:
             if not isinstance(row, dict):
                 continue
             pid = pid_of(row.get("originalUrl", ""))
-            short = row.get("shortenUrl") or ""
+            short = row.get("shortenUrl") or row.get("shortUrl") or ""
             if pid and short.startswith("http"):
                 made[pid] = short
+        if not made:
+            # 무음 실패를 남기지 않는다: 응답 모양을 로그로 남긴다(링크·상품 정보뿐, 키 없음).
+            log(f"  딥링크 응답 해석 0건 — rCode={data.get('rCode')!r} keys={sorted(data)[:6]} "
+                f"data형={type(data.get('data')).__name__} 예={str(rows[:1])[:180]}")
         return made
 
 
@@ -446,6 +459,8 @@ def normalize(prod: dict, source: str, rank: int, category_id: int | None = None
         "source": source,
         "rank": rank,
         "url": "",
+        # 딥링크 입력용 원본 상품 URL (API 가 주면 그대로 쓰고, 없으면 상품ID로 만든다)
+        "productUrl": (prod.get("productUrl") or "").strip(),
     }
 
 
@@ -625,8 +640,8 @@ def selftest() -> int:
     assert pid_of("https://www.coupang.com/vp/products/123456/") == "123456"
 
     fake = CoupangAPI("a", "b", budget=5)
-    fake._deeplink_batch = lambda path, pids: {p: f"https://link.coupang.com/a/{p}" for p in pids}  # type: ignore
-    assert fake.deeplink(["111"]) == {"111": "https://link.coupang.com/a/111"}, "딥링크 배치 파싱 실패"
+    fake._deeplink_batch = lambda path, pairs, depth=0: {p: f"https://link.coupang.com/a/{p}" for p, _ in pairs}  # type: ignore
+    assert fake.deeplink([("111", "")]) == {"111": "https://link.coupang.com/a/111"}, "딥링크 배치 파싱 실패"
     items["111"]["url"] = "https://link.coupang.com/a/111"
     doc = build_doc(list(items.values()), mode="live", api_calls=3, warnings=[], started=time.time())
     errs = validate_doc(doc)
@@ -646,7 +661,9 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     p.add_argument("--max-calls", type=int, default=8, help="실행당 API 호출 예산(기본 8회)")
     p.add_argument("--categories", default="", help="베스트 카테고리 ID 목록(쉼표). 기본 %s"
                    % ",".join(map(str, DEFAULT_CATEGORIES)))
-    p.add_argument("--no-coupangpl", action="store_true", help="쿠팡PL 수집 생략")
+    p.add_argument("--with-coupangpl", action="store_true",
+                   help="쿠팡PL 수집 포함(기본은 호출 수를 줄이기 위해 생략)")
+    p.add_argument("--no-coupangpl", action="store_true", help="(옛 옵션·무시됨) 쿠팡PL 생략이 기본")
     p.add_argument("--no-links", action="store_true", help="딥링크 변환 생략(구조 점검용)")
     p.add_argument("--update-sitemap", action="store_true", help="sitemap.xml lastmod 갱신")
     return p.parse_args(argv)
@@ -711,11 +728,13 @@ def main(argv: list[str] | None = None) -> int:
 
     log("골드박스 수집")
     gold = safe("골드박스", api.goldbox)
+    if gold:
+        log(f"  상품 응답 필드: {sorted(gold[0].keys())}")
     for rank, prod in enumerate(gold or [], 1):
         merge_items(items, prod, "goldbox", rank)
     log(f"  골드박스 {len(gold or [])}개")
 
-    if not args.no_coupangpl:
+    if args.with_coupangpl:
         log("쿠팡PL 수집")
         pl = safe("쿠팡PL", api.coupang_pl)
         for rank, prod in enumerate(pl or [], 1):
@@ -773,11 +792,12 @@ def main(argv: list[str] | None = None) -> int:
         # 한도 보호: 실행당 50개만, 할인율 높은 순으로 1배치
         pending.sort(key=lambda p: (-int(items[p].get("discount") or 0),
                                     int(items[p].get("rank") or 99)))
-        need = pending[:MAX_LINK_ITEMS]
-        if len(pending) > len(need):
-            warnings.append(f"딥링크는 실행당 {MAX_LINK_ITEMS}개까지만 변환 — {len(pending) - len(need)}건 다음 실행으로")
-        log(f"딥링크 재사용 {reused_total}건(직전 deals.json {reused}건) · 변환 대상 {len(need)}건 "
-            f"(미변환 대기 {len(pending) - len(need)}건)")
+        need_pairs = [(pid, items[pid].get("productUrl") or "") for pid in pending[:MAX_LINK_ITEMS]]
+        if len(pending) > len(need_pairs):
+            warnings.append(f"딥링크는 실행당 {MAX_LINK_ITEMS}개까지만 변환 — {len(pending) - len(need_pairs)}건 다음 실행으로")
+        log(f"딥링크 재사용 {reused_total}건(직전 deals.json {reused}건) · 변환 대상 {len(need_pairs)}건 "
+            f"(미변환 대기 {len(pending) - len(need_pairs)}건)")
+        need = need_pairs
         made: dict[str, str] = {}
         try:
             made = api.deeplink(need)
@@ -794,6 +814,7 @@ def main(argv: list[str] | None = None) -> int:
 
     for pid, item in items.items():
         item["url"] = (cache["links"].get(pid) or {}).get("url", "")
+        item.pop("productUrl", None)   # 내부용 필드는 공개 데이터에 남기지 않는다
 
     final = [i for i in items.values() if i["url"] or args.no_links]
     if len(final) > args.limit:
