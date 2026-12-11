@@ -16,7 +16,7 @@
   · 호출 한도를 넘기면 계정이 일시정지되므로 실행당 호출 수를 예산(기본 8회)으로 묶고,
     HTTP 429·403 또는 응답 rCode=403·429 를 만나면 재시도도 다음 엔드포인트 호출도 없이
     즉시 전체 실행을 멈추고 직전 deals.json 을 그대로 둔다(초과 3회 누적 = 계정 제한).
-  · 딥링크 변환은 실행당 최대 50개(배치 1회)만 하고, 이미 변환된 링크는 cache.json 과
+  · 딥링크 변환은 실행당 최대 40개(20개씩 2배치, API 상한 20개)만 하고, 이미 변환된 링크는 cache.json 과
     직전 deals.json 의 url 을 재사용해 다시 요청하지 않는다.
   · API 키는 환경변수에서만 읽고 stdout·파일 어디에도 남기지 않는다.
 
@@ -94,8 +94,11 @@ DEFAULT_CATEGORIES = [1012, 1014, 1016]
 MIN_ITEMS = 5            # 이보다 적으면 직전 deals.json 을 덮어쓰지 않는다
 LINK_TTL = 30 * 86400    # 단축 링크 재사용 기간
 PRICE_KEEP = 40          # 상품별 가격 관측 이력 보관 수
-MAX_LINK_ITEMS = 50      # 실행 1회당 딥링크 변환 상품 수 상한(=배치 1회)
-MAX_LINK_BATCHES = 1     # 실행 1회당 딥링크 배치 수 상한
+# 쿠팡 딥링크 API 실제 상한: 1회 호출에 URL 20개까지 (초과 시 rCode=400
+# "URL count should be less than or equal 20"). 50개 상한 안에서 20개씩 나눠 보낸다.
+DEEPLINK_BATCH = 20      # 딥링크 1회 호출당 URL 수 (API 상한, 50 이하 유지)
+MAX_LINK_ITEMS = 40      # 실행 1회당 딥링크 변환 상품 수 상한(=20개 배치 2회)
+MAX_LINK_BATCHES = 2     # 실행 1회당 딥링크 배치 수 상한
 MIN_CALL_GAP = float(os.environ.get("HOTDEAL_MIN_CALL_GAP", "1.5"))  # 호출 간 최소 간격(초)
 
 
@@ -314,10 +317,10 @@ class CoupangAPI:
             out: dict[str, str] = {}
             try:
                 batches = 0
-                for start in range(0, len(todo), 50):
+                for start in range(0, len(todo), DEEPLINK_BATCH):
                     if batches >= MAX_LINK_BATCHES:
                         break
-                    out.update(self._deeplink_batch(tpl, todo[start:start + 50]))
+                    out.update(self._deeplink_batch(tpl, todo[start:start + DEEPLINK_BATCH]))
                     batches += 1
                     time.sleep(0.5)
             except (RateLimited, BudgetExceeded):
