@@ -801,7 +801,7 @@ def main(argv: list[str] | None = None) -> int:
                                     int(items[p].get("rank") or 99)))
         need_pairs = [(pid, items[pid].get("productUrl") or "") for pid in pending[:MAX_LINK_ITEMS]]
         if len(pending) > len(need_pairs):
-            warnings.append(f"딥링크는 실행당 {MAX_LINK_ITEMS}개까지만 변환 — {len(pending) - len(need_pairs)}건 다음 실행으로")
+            log(f"  이번 실행 변환 상한 {MAX_LINK_ITEMS}개 — {len(pending) - len(need_pairs)}건은 다음 실행에서 변환")
         log(f"딥링크 재사용 {reused_total}건(직전 deals.json {reused}건) · 변환 대상 {len(need_pairs)}건 "
             f"(미변환 대기 {len(pending) - len(need_pairs)}건)")
         need = need_pairs

@@ -28,9 +28,7 @@
   "여행": 0,
   "기타": 1
  },
- "warnings": [
-  "딥링크는 실행당 40개까지만 변환 — 43건 다음 실행으로"
- ],
+ "warnings": [],
  "apiCalls": 6,
  "elapsedSec": 8.5,
  "items": [

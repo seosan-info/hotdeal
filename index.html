@@ -422,7 +422,8 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
     if (d && d.mode === "sample") {
       msgs.push("<b>샘플 데이터 미리보기입니다.</b> 쿠팡 파트너스 오픈 API 키를 연결하면 실제 특가 상품으로 자동 갱신됩니다. 가격·상품명은 실제 판매 정보가 아닙니다.");
     }
-    if (d && Array.isArray(d.warnings)) {
+    if (d && d.mode !== "live" && Array.isArray(d.warnings)) {
+      // 내부 수집 경고는 live 화면에 내보내지 않는다(방문자용 화면).
       d.warnings.forEach(function (w) { if (w) msgs.push(esc(w)); });
     }
     if (msgs.length) { noticeEl.innerHTML = msgs.join("<br>"); noticeEl.hidden = false; }
