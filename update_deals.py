@@ -492,12 +492,53 @@ def merge_items(items: dict[str, dict], prod: dict, source: str, rank: int,
     items[new["id"]] = new
 
 
+# --------------------------------------------------- 노출 순위(수요 높은 품목 우선)
+# 잘 팔리고 회전이 빠른 생필품·식품·육아·생활소모품을 최상단에 두고,
+# 10만 원 이상 고가 상품과 특수 영양제·잡화는 뒤로 내린다.
+ESSENTIAL_WORDS = (
+    "물티슈", "티슈", "휴지", "화장지", "키친타월", "세제", "세탁", "섬유유연제",
+    "건전지", "봉투", "기저귀", "생수", "샘물", "우유", "계란", "대란", "라면",
+    "과자", "간식", "음료", "커피", "치약", "칫솔", "바디워시", "샴푸", "비누",
+    "주방세제", "수세미", "행주", "쌀", "김치", "두부", "양파", "감자", "고추",
+    "양배추", "애호박", "마늘", "대파", "딸기", "과일", "채소", "필터", "면도",
+    "핸드워시", "마스크", "수건",
+)
+ESSENTIAL_GROUPS = ("식품·생필품", "출산·유아", "생활·주방")
+PREMIUM_WORDS = ("영양제", "피크노제놀", "콜라겐", "비타민", "오메가", "유산균",
+                 "프로바이오틱", "홍삼", "루테인", "마그네슘", "단백질", "보조제")
+
+
+def demand_score(item: dict) -> int:
+    """노출 우선순위 점수(높을수록 위) — 로켓·골드박스, 3만 원 이하, 생필품 여부."""
+    price = int(item.get("price") or 0)
+    name = str(item.get("name") or "")
+    group = str(item.get("group") or "")
+    score = 0
+    if item.get("rocket"):
+        score += 3
+    if item.get("source") == "goldbox" or "골드박스" in (item.get("badges") or []):
+        score += 2
+    if 0 < price <= 30000:
+        score += 3
+    elif price > 100000:
+        score -= 6          # 10만 원 이상 고가 상품은 뒤로
+    if group in ESSENTIAL_GROUPS or any(w in name for w in ESSENTIAL_WORDS):
+        score += 4
+    if any(w in name for w in PREMIUM_WORDS):
+        score -= 4          # 특수·비인기 영양제류는 뒤로
+    return score
+
+
+def rank_key(item: dict) -> tuple:
+    order = {"goldbox": 0, "coupangPL": 1, "best": 2}
+    return (-demand_score(item), order.get(item.get("source"), 3),
+            -int(item.get("discount") or 0), item.get("rank", 99), item.get("name", ""))
+
+
 def build_doc(items: list[dict], *, mode: str, api_calls: int, warnings: list[str],
               started: float) -> dict:
     now = now_kst()
-    order = {"goldbox": 0, "coupangPL": 1, "best": 2}
-    items = sorted(items, key=lambda i: (order.get(i["source"], 3), -i["discount"],
-                                         i.get("rank", 99), i["name"]))
+    items = sorted(items, key=rank_key)
     groups = {g: 0 for g in GROUPS}
     for item in items:
         groups[item["group"]] = groups.get(item["group"], 0) + 1
@@ -796,8 +837,9 @@ def main(argv: list[str] | None = None) -> int:
             cache["links"].pop(pid, None)
         pending = [pid for pid in items if pid not in cache["links"]]
         reused_total = len(items) - len(pending)
-        # 한도 보호: 실행당 50개만, 할인율 높은 순으로 1배치
-        pending.sort(key=lambda p: (-int(items[p].get("discount") or 0),
+        # 한도 보호: 실행당 50개만, 노출 우선순위(수요 높은 품목) 순으로 1배치
+        pending.sort(key=lambda p: (-demand_score(items[p]),
+                                    -int(items[p].get("discount") or 0),
                                     int(items[p].get("rank") or 99)))
         need_pairs = [(pid, items[pid].get("productUrl") or "") for pid in pending[:MAX_LINK_ITEMS]]
         if len(pending) > len(need_pairs):
@@ -825,7 +867,7 @@ def main(argv: list[str] | None = None) -> int:
 
     final = [i for i in items.values() if i["url"] or args.no_links]
     if len(final) > args.limit:
-        final.sort(key=lambda i: (-i["discount"], i.get("rank", 99)))
+        final.sort(key=rank_key)
         final = final[:args.limit]
 
     doc = build_doc(final, mode="live", api_calls=api.calls, warnings=warnings, started=started)

@@ -188,14 +188,15 @@ select.sort{
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
   word-break:keep-all;overflow-wrap:anywhere;
 }
-.price{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;margin-top:auto}
-.price strong{font-size:15.5px;font-weight:800;letter-spacing:-.02em}
-.price .off{color:var(--red);font-weight:800;font-size:14px;margin-right:1px}
-.price s{color:#a2a6ad;font-size:11.5px;font-weight:500}
 .card .cta{
-  margin-top:2px;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:3px;
+  margin-top:auto;padding:9px 10px;border-radius:10px;
+  background:linear-gradient(135deg,#f26416 0%,#cc2509 100%);color:#fff;
+  font-size:12.4px;font-weight:800;letter-spacing:-.02em;
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  box-shadow:0 2px 8px rgba(170,45,10,.22);
 }
-.card .cta svg{width:11px;height:11px}
+.card:hover .cta{background:linear-gradient(135deg,#ff7526 0%,#df320d 100%)}
+.card .cta svg{width:12px;height:12px}
 
 /* ── 더 보기 / 상태 ───────────────────────────────────── */
 .more{
@@ -317,7 +318,6 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
 <footer class="wrap">
   <div class="noticebox">
     <b>쿠팡 파트너스 활동 안내</b><br>
-    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·할인율은 실시간 쿠팡 기준이며, 재고와 행사에 따라 바뀔 수 있습니다.
     상품 링크는 쿠팡 파트너스 추적 링크이며, 구매 가격에는 영향을 주지 않습니다. 최종 결제 금액과 재고는 쿠팡 상품 페이지에서 확인하세요.
   </div>
   <div>
@@ -520,26 +520,22 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
 
   function cardHtml(it) {
     var href = it.url || searchUrl(it.name);
-    var sample = it.sample || (doc && doc.mode === "sample");
     var PH = '<div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1.2 12.2H7.2L6 8Z"/><path d="M9 8V6.4a3 3 0 0 1 6 0V8"/></svg></div>';
     var img = it.image
       ? PH + '<img src="' + esc(it.image) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">'
       : PH;
     var rate = it.discount > 0 ? '<span class="rate">' + it.discount + "%↓</span>" : "";
-    var orig = it.originalPrice > it.price ? "<s>" + won(it.originalPrice) + "</s>" : "";
     var name = esc(it.name);
     return '<article class="card" data-id="' + esc(it.id) + '" data-price="' + it.price +
       '" data-discount="' + it.discount + '" data-group="' + esc(it.group) + '">' +
       '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer sponsored nofollow"' +
-        ' aria-label="' + name + (it.price ? " " + won(it.price) : "") + ' — 쿠팡에서 보기">' +
+        ' aria-label="' + name + ' — 쿠팡에서 실시간 특가 확인">' +
         '<div class="thumb">' + img + rate + "</div>" +
         '<div class="body">' +
           '<div class="tags">' + tagHtml(it) + "</div>" +
           '<h2 class="name">' + name + "</h2>" +
-          '<div class="price"><strong>' + (it.discount > 0 ? '<span class="off">' + it.discount + "%</span> " : "") +
-            won(it.price) + "</strong>" + orig + "</div>" +
-          '<div class="cta">' + (sample && !it.url ? "샘플" : "쿠팡에서 보기") +
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>' +
+          '<div class="cta">실시간 특가 확인' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>' +
           "</div>" +
         "</div>" +
       "</a></article>";
