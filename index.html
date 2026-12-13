@@ -3,31 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>오늘의 핫딜 — 쿠팡 골드박스·카테고리 특가 모아보기</title>
-<meta name="description" content="쿠팡 파트너스 오픈 API로 매일 갱신되는 골드박스·카테고리 베스트·쿠팡PL 특가를 한 화면에서. 카테고리·할인율·최저가로 골라 보세요.">
-<meta name="theme-color" content="#ff5a1f">
+<title>오늘의 핫딜 — 20%↑ 초특급·역대급최저 특가만</title>
+<meta name="description" content="20% 이상 초특급 핫딜만 골라 담았습니다. 급하락순·역대급최저·고할인율 특가를 이미지와 함께 한 화면에서 확인하고 쿠팡에서 바로 구매하세요.">
+<meta name="theme-color" content="#e0291f">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://seosan-info.github.io/hotdeal/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="오늘의 핫딜">
-<meta property="og:title" content="오늘의 핫딜 — 쿠팡 골드박스·카테고리 특가 모아보기">
-<meta property="og:description" content="골드박스·카테고리 베스트·쿠팡PL 특가를 카테고리·할인율·최저가로 골라 보는 모바일 핫딜 페이지.">
+<meta property="og:title" content="오늘의 핫딜 — 20%↑ 초특급·역대급최저 특가만">
+<meta property="og:description" content="급하락순으로 정렬한 20%↑ 초특급 핫딜. 역대급최저·골드박스·로켓배송 필터로 골라 보세요.">
 <meta property="og:url" content="https://seosan-info.github.io/hotdeal/">
 <meta property="og:image" content="https://seosan-info.github.io/hotdeal/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="오늘의 핫딜 — 쿠팡 특가 모아보기">
-<meta name="twitter:description" content="골드박스·카테고리 베스트·쿠팡PL 특가를 한 화면에서.">
+<meta name="twitter:title" content="오늘의 핫딜 — 20%↑ 초특급 특가">
+<meta name="twitter:description" content="급하락순 · 역대급최저 · 고할인율만 모아보기.">
 <meta name="twitter:image" content="https://seosan-info.github.io/hotdeal/assets/og.png">
 <style>
 :root{
   --bg:#f6f6f7; --card:#fff; --ink:#15161a; --ink-2:#3b3d44; --muted:#767a82;
   --line:#e7e8eb; --line-2:#f0f1f3;
   --brand:#ff5a1f; --brand-dark:#e64a12; --brand-soft:#fff1ea;
-  --red:#e0291f; --green:#0f8a4b; --purple:#6d3ff0;
+  --red:#e0291f; --red-dark:#b81c14; --green:#0f8a4b; --purple:#6d3ff0;
   --radius:14px; --radius-sm:10px;
   --shadow:0 1px 2px rgba(20,22,26,.05), 0 8px 24px -16px rgba(20,22,26,.18);
   --disc-h:0px;
@@ -58,7 +58,7 @@ button,input,select{font:inherit;color:inherit}
 .disclosure span{min-width:0}
 
 /* ── 헤더 ─────────────────────────────────────────────── */
-.hero{padding-top:18px;padding-bottom:4px}
+.hero{padding-top:16px;padding-bottom:2px}
 .brand{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .brand .mark{
   width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
@@ -68,26 +68,101 @@ button,input,select{font:inherit;color:inherit}
 .brand .mark svg{width:22px;height:22px}
 .brand h1{margin:0;font-size:19px;letter-spacing:-.02em;font-weight:800}
 .brand .sub{color:var(--muted);font-size:12.5px;font-weight:500;margin-top:1px}
-.meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--muted)}
 .meta .dot{width:3px;height:3px;border-radius:50%;background:#c5c7cc}
 .meta strong{color:var(--ink-2);font-weight:600}
 
-/* ── 샘플 안내 ────────────────────────────────────────── */
-.notice{
-  margin:12px 0 0;padding:10px 12px;border-radius:var(--radius-sm);
-  background:#fff8ec;border:1px solid #f6e2bd;color:#7a5312;font-size:12.5px;
-  line-height:1.5;
+/* ── 초특급 배너 (폴센트 스타일) ───────────────────────── */
+.banner{
+  position:relative;overflow:hidden;
+  margin:12px 0 0;border-radius:18px;
+  background:
+    radial-gradient(120% 120% at 100% 0%, #ff7a3d 0%, rgba(255,122,61,0) 55%),
+    linear-gradient(135deg,#d81d14 0%,#e82f14 45%,#ff5a1f 100%);
+  color:#fff;padding:16px 16px 14px;
+  box-shadow:0 12px 28px -18px rgba(200,40,20,.75);
 }
-.notice[hidden]{display:none}
-.notice b{color:#6b4708}
+.banner::after{
+  content:"%";position:absolute;right:-6px;bottom:-46px;pointer-events:none;
+  font-size:190px;font-weight:900;line-height:1;color:rgba(255,255,255,.10);letter-spacing:-.06em;
+}
+.banner .btext{position:relative;z-index:1}
+.banner .kicker{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11.5px;font-weight:800;letter-spacing:.02em;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);
+  padding:4px 9px;border-radius:999px;
+}
+.banner .kicker i{width:6px;height:6px;border-radius:50%;background:#ffe58a;display:block;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+.banner h2{
+  margin:9px 0 0;font-size:22px;line-height:1.22;letter-spacing:-.03em;font-weight:900;
+  text-shadow:0 1px 0 rgba(0,0,0,.08);word-break:keep-all;
+}
+.banner p{margin:6px 0 0;font-size:12.8px;line-height:1.5;color:#fff3ee;font-weight:600;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word}
+.banner p b{color:#fff;font-weight:800}
+.banner .stats{position:relative;z-index:1;display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.stat{
+  display:inline-flex;align-items:center;gap:5px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.18);color:#fff;
+  border-radius:999px;padding:6px 11px;font-size:12.2px;font-weight:800;letter-spacing:-.01em;
+  transition:background .12s ease,border-color .12s ease;
+}
+.stat:hover{background:rgba(0,0,0,.3)}
+.stat[aria-pressed="true"]{background:#fff;color:#c21d13;border-color:#fff}
+.stat b{font-size:13px}
+.stat .lbl{font-weight:700;opacity:.95}
+
+/* ── 급하락 TOP 10 레일 ───────────────────────────────── */
+.railSec{margin-top:18px}
+.railHead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:2px}
+.railHead h2{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.02em}
+.railHead .hint{font-size:11.8px;color:var(--muted);font-weight:600}
+.railHead .hint b{color:var(--red);font-weight:800}
+.rail{
+  display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;
+  margin:8px calc(var(--pad) * -1) 0;padding:2px var(--pad) 6px;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity;
+}
+.rail::-webkit-scrollbar{display:none}
+.mini{
+  flex:0 0 132px;width:132px;scroll-snap-align:start;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  display:flex;flex-direction:column;position:relative;
+  transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;
+}
+.mini:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#ffd0bb}
+.mini .mt{position:relative;aspect-ratio:1/1;background:#f8fafc;border-bottom:1px solid var(--line-2)}
+.mini .mt img{width:100%;height:100%;object-fit:contain;padding:6px;display:block}
+.mini .rk{
+  position:absolute;left:0;top:0;z-index:2;
+  width:22px;height:22px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#e8352a,#c31b12);color:#fff;
+  font-size:11.6px;font-weight:900;border-bottom-right-radius:9px;letter-spacing:-.02em;
+}
+.mini .mo{
+  position:absolute;right:5px;top:5px;z-index:2;
+  background:rgba(224,41,31,.95);color:#fff;font-size:10.6px;font-weight:900;
+  padding:2px 5px;border-radius:6px;letter-spacing:-.02em;
+}
+.mini .mb{padding:7px 8px 9px;display:flex;flex-direction:column;gap:3px;flex:1 1 auto}
+.mini .mn{
+  font-size:11.6px;line-height:1.34;font-weight:700;color:#1e293b;letter-spacing:-.02em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  word-break:keep-all;overflow-wrap:anywhere;
+}
+.mini .mp{margin-top:auto;display:flex;align-items:baseline;gap:3px;flex-wrap:wrap}
+.mini .mp .d{color:var(--red);font-size:13.6px;font-weight:900;letter-spacing:-.03em}
+.mini .mp .w{font-size:12.4px;font-weight:850;letter-spacing:-.02em}
+.mini .mp s{color:#a2a6ad;font-size:10.4px;font-weight:500}
 
 /* ── 고정 툴바 ────────────────────────────────────────── */
 .toolbar{
   position:sticky;top:var(--disc-h);z-index:50;
-  background:rgba(246,246,247,.94);backdrop-filter:blur(10px);
+  background:rgba(246,246,247,.95);backdrop-filter:blur(10px);
   -webkit-backdrop-filter:blur(10px);
   border-bottom:1px solid transparent;
-  padding:10px 0 0;
+  padding:10px 0 0;margin-top:6px;
   transition:border-color .15s ease;
 }
 .toolbar.stuck{border-bottom-color:var(--line)}
@@ -110,37 +185,40 @@ button,input,select{font:inherit;color:inherit}
 .sortWrap{flex:0 0 auto}
 select.sort{
   height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);
-  padding:0 10px;font-size:13px;font-weight:600;box-shadow:var(--shadow);cursor:pointer;
+  padding:0 8px;font-size:12.6px;font-weight:700;box-shadow:var(--shadow);cursor:pointer;max-width:118px;
 }
 
 /* ── 필터 칩 ──────────────────────────────────────────── */
 .chips{
   display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
-  padding:9px 0 10px;margin:0 calc(var(--pad) * -1);
+  padding:9px 0 8px;margin:0 calc(var(--pad) * -1);
   padding-left:var(--pad);padding-right:var(--pad);
   -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
 }
 .chips::-webkit-scrollbar{display:none}
 .chip{
   flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
-  border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;
+  border-radius:999px;padding:7px 12px;font-size:12.8px;font-weight:700;cursor:pointer;
   display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
   transition:background .12s ease,border-color .12s ease,color .12s ease;
 }
-.chip .n{font-size:11px;color:var(--muted);font-weight:600}
+.chip .n{font-size:11px;color:var(--muted);font-weight:700}
 .chip:hover{border-color:#d6d8dd}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .chip[aria-pressed="true"] .n{color:#c9ccd2}
-.chip.hot[aria-pressed="true"]{background:var(--brand);border-color:var(--brand)}
+.chip.hot{border-color:#ffd4c2;color:#c1440e;background:#fff7f2}
+.chip.hot[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.chip.hot[aria-pressed="true"] .n{color:#ffd9d1}
+.chip.grp[aria-pressed="true"]{background:#2b2d33;border-color:#2b2d33}
 .sep{flex:0 0 auto;width:1px;background:var(--line);margin:6px 4px}
 
 /* ── 결과 요약 ────────────────────────────────────────── */
 .summary{
   display:flex;justify-content:space-between;align-items:baseline;gap:10px;
-  padding:6px 0 12px;font-size:12.5px;color:var(--muted);
+  padding:8px 0 10px;font-size:12.5px;color:var(--muted);
 }
 .summary b{color:var(--ink);font-size:13.5px}
-.summary .reset{border:0;background:none;color:var(--brand);font-size:12.5px;font-weight:700;cursor:pointer;padding:4px}
+.summary .reset{border:0;background:none;color:var(--brand);font-size:12.5px;font-weight:800;cursor:pointer;padding:4px}
 .summary .reset[hidden]{display:none}
 
 /* ── 상품 리스트: 모바일 1열 가로형 / 760px 이상 2열 ────────── */
@@ -157,10 +235,11 @@ select.sort{
   transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;
 }
 .card:hover{transform:translateY(-1px);box-shadow:var(--shadow);border-color:#dfe1e5}
+.card.is-feat{background:linear-gradient(92deg,#fff8f4 0%,#fff 26%);border-color:#ffd9c7;box-shadow:0 1px 2px rgba(255,90,31,.08)}
 .card a{display:flex;align-items:center;gap:11px;padding:11px;height:100%;min-width:0}
 .thumb{
   position:relative;flex:0 0 86px;width:86px;height:86px;border-radius:10px;
-  background:#f8fafc;border:1px solid var(--line-2);overflow:hidden;
+  background:#f6f7f9;border:1px solid #e8eaee;overflow:hidden;
 }
 .thumb img{width:100%;height:100%;object-fit:contain;display:block;padding:2px;position:absolute;inset:0}
 .thumb .ph{
@@ -182,6 +261,8 @@ select.sort{
 .tag.gold{background:#fff0e8;color:#c1440e}
 .tag.pl{background:#f1ecff;color:#5a2fd8}
 .tag.low{background:#e9f7ef;color:#0d7a42}
+.tag.lowest{background:#fdecea;color:#c21d13}
+.tag.hot{background:#fff4e5;color:#b85400}
 .tag.rocket{background:#eaf3ff;color:#1c62c9}
 .name{
   margin:0;font-size:13.4px;line-height:1.34;font-weight:700;color:#1e293b;
@@ -222,7 +303,7 @@ select.sort{
   .priceRow .orig{font-size:11px}
   .card .cta{padding:8px 9px;font-size:11.4px;gap:2px}
 }
-/* 1024px 이상: 카드가 넖어지는 만큼 썸네일·글자를 키워 밸런스를 맞춘다 */
+/* 1024px 이상: 카드가 넓어지는 만큼 썸네일·글자를 키워 밸런스를 맞춘다 */
 @media (min-width:1024px){
   .card a{gap:14px;padding:14px}
   .thumb{flex:0 0 108px;width:108px;height:108px}
@@ -243,12 +324,13 @@ select.sort{
   .priceRow .price{font-size:14.2px}
   .priceRow .orig{font-size:11px}
   .card .cta{padding:8px 9px;font-size:11.6px;gap:2px}
+  .banner h2{font-size:20px}
 }
 @media (max-width:360px){
   .card .cta svg{display:none}
 }
 
-/* ── 더 보기 / 상태 ───────────────────────────────────── */
+/* ─ 더 보기 / 상태 ───────────────────────────────────── */
 .more{
   display:flex;justify-content:center;padding:20px 0 4px;
 }
@@ -270,7 +352,7 @@ select.sort{
 @media (min-width:760px){.skeleton{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 
 /* ── 푸터 ─────────────────────────────────────────────── */
-footer{margin-top:28px;padding-top:22px;padding-bottom:34px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.65}
+footer{margin-top:28px;padding-top:22px;padding-bottom:34px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.65;word-break:keep-all}
 footer .noticebox{
   background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);
   padding:12px 14px;margin-bottom:14px;color:#5c6068;
@@ -294,7 +376,23 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
 @media (min-width:700px){
   :root{--pad:24px}
   .brand h1{font-size:22px}
-  .chips{padding-top:12px;padding-bottom:12px}
+  .banner{padding:22px 24px 20px;border-radius:20px}
+  .banner h2{font-size:30px}
+  .banner p{font-size:13.6px}
+  .railSec{margin-top:22px}
+  .mini{flex-basis:158px;width:158px}
+  .mini .mn{font-size:12.6px}
+}
+@media (min-width:900px){
+  .banner{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:24px 28px}
+  .banner h2{font-size:38px;margin-top:10px;max-width:660px}
+  .banner p{font-size:14.6px;margin-top:8px}
+  .banner .stats{flex:0 0 auto;flex-direction:column;align-items:stretch;margin-top:0;gap:8px;min-width:214px;
+    padding-left:24px;border-left:1px solid rgba(255,255,255,.22)}
+  .stat{justify-content:space-between;padding:9px 14px;font-size:13.2px;border-radius:12px}
+  .stat .lbl{order:0}
+  .stat b{order:1;font-size:15.5px}
+  .rail{-webkit-mask-image:linear-gradient(to right,#000 94%,rgba(0,0,0,.15));mask-image:linear-gradient(to right,#000 94%,rgba(0,0,0,.15))}
 }
 </style>
 </head>
@@ -303,7 +401,7 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
 <div class="disclosure" id="disclosure">
   <div class="wrap">
     <b>대가성 안내</b>
-    <span>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·할인율은 실시간 쿠팡 기준이며, 재고와 행사에 따라 바뀔 수 있습니다.</span>
+    <span>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·할인율은 확인 시점 기준이며, 재고와 행사에 따라 바뀔 수 있습니다.</span>
   </div>
 </div>
 
@@ -314,14 +412,36 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
     </div>
     <div>
       <h1>오늘의 핫딜</h1>
-      <div class="sub">쿠팡 골드박스 · 카테고리 베스트 · 쿠팡PL 특가</div>
+      <div class="sub">초특급 · 역대급최저 · 골드박스 특가</div>
     </div>
   </div>
   <div class="meta" id="meta">
     <span>불러오는 중…</span>
   </div>
-  <p class="notice" id="notice" hidden></p>
 </header>
+
+<section class="wrap" aria-label="초특급 핫딜 요약">
+  <div class="banner">
+    <div class="btext">
+      <span class="kicker"><i aria-hidden="true"></i> 실시간 급하락</span>
+      <h2>🚨 20% 이상 초특급 핫딜</h2>
+      <p>역대급최저·고할인율만 골라 담았어요.<br><b>지금이 구매 타이밍!</b></p>
+    </div>
+    <div class="stats" id="bannerStats">
+      <button class="stat" type="button" data-act="hot" aria-pressed="false"><span class="lbl">🔥 초특급</span><b id="statHot">—</b></button>
+      <button class="stat" type="button" data-act="lowest" aria-pressed="false"><span class="lbl">🏷️ 역대급최저</span><b id="statLow">—</b></button>
+      <button class="stat" type="button" data-act="gold" aria-pressed="false"><span class="lbl">✨ 골드박스</span><b id="statGold">—</b></button>
+    </div>
+  </div>
+</section>
+
+<section class="wrap railSec" id="railSec" hidden aria-label="급하락 TOP 10">
+  <div class="railHead">
+    <h2 id="railTitle">🔥 지금 급하락 TOP 10</h2>
+    <span class="hint">할인율 <b>높은 순</b></span>
+  </div>
+  <div class="rail" id="rail"></div>
+</section>
 
 <div class="toolbar" id="toolbar">
   <div class="wrap">
@@ -329,12 +449,12 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
       <div class="search">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
         <label for="q" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">상품 검색</label>
-        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="상품명 검색 (예: 계란, 화장지)">
+        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="상품명 검색 (예: 세제, 이불)">
         <button class="clear" id="clear" type="button" aria-label="검색어 지우기">×</button>
       </div>
       <div class="sortWrap">
         <select class="sort" id="sort" aria-label="정렬">
-          <option value="rec">인기순(추천)</option>
+          <option value="rec">초특급 추천순</option>
           <option value="discount">할인율↑</option>
           <option value="low">낮은가격</option>
           <option value="high">높은가격</option>
@@ -342,8 +462,8 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
         </select>
       </div>
     </div>
-    <div class="chips" id="groupChips" role="group" aria-label="카테고리 필터"></div>
-    <div class="chips" id="filterChips" role="group" aria-label="할인·최저가 필터" style="padding-top:0"></div>
+    <div class="chips" id="filterChips" role="group" aria-label="할인·배송 필터"></div>
+    <div class="chips" id="groupChips" role="group" aria-label="카테고리 필터" style="padding-top:0"></div>
   </div>
 </div>
 
@@ -370,7 +490,8 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
     상품 링크는 쿠팡 파트너스 추적 링크이며, 구매 가격에는 영향을 주지 않습니다. 최종 결제 금액과 재고는 쿠팡 상품 페이지에서 확인하세요.
   </div>
   <div>
-    쿠팡 파트너스 오픈 API(골드박스·카테고리 베스트·쿠팡PL)로 자동 갱신됩니다.
+    쿠팡 파트너스 오픈 API(골드박스·카테고리 베스트)로 3시간마다 자동 갱신되고,
+    상단 초특급 큐레이션은 확인된 단축 링크·실측 가격만 따로 모아 둡니다.
     가격 이력은 이 페이지가 직접 관측한 값만 사용하며, 쿠팡의 전체 최저가를 보증하지 않습니다.
   </div>
   <div class="links">
@@ -387,12 +508,7 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
 (function () {
   "use strict";
 
-  /* deals.json 을 못 불러왔을 때(파일 직접 열기·네트워크 차단·배포 전) 쓰는 동봉 데이터 */
-  /* ── 실수요 인기 점수 (기본 정렬) ─────────────────────────
-     기본 정렬은 쿠팡 노출 순서가 아니라, 실제로 자주 사는 일상 품목
-     (생수·화장지·물티슈·세제·식품/커피/간식·생활용품·실용 가전)이
-     위로 오도록 카테고리 기본점 + 품목 키워드 가중치로 계산한다.
-     다른 정렬(할인율·가격·이름)은 기존 그대로다. */
+  /* ── 실수요 인기 점수 (추천순 보조 정렬) ─────────────────── */
   var CAT_SCORE = {
     "로켓프레시": 80, "식품": 76, "생활용품": 70, "주방용품": 56,
     "가전디지털": 46, "출산/유아": 42, "뷰티": 38, "가구/홈인테리어": 34,
@@ -400,14 +516,14 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
     "도서/음반": 14
   };
   var DEMAND_RULES = [
-    { re: /(화장지|키친타월|물티슈|생수|세제|섬유유연제|샴푸|치약|비누|핸드워시|세정제|소독|마스크)/, w: 32 }, /* 매일 쓰는 생필품 */
-    { re: /(계란|대란|특란|달걀|우유|요거트|식빵|빵|쌀|밥|김치|두부|라면|햄|참치)/, w: 30 },           /* 장볼 때 늘 사는 식품 */
-    { re: /(양파|감자|당근|양배추|콩나물|숙주|브로콜리|깻잎|오이|파프리카|알배기|상추|시금치|버섯|국내산 무)/, w: 26 }, /* 채소 */
-    { re: /(딸기|감귤|귤|사과|바나나|포도|수박|복숭아|샤인머스캣|토마토)/, w: 26 },                    /* 과일 */
-    { re: /(커피|원두|견과|간식|과자|아이스크림|초콜릿|음료|생수)/, w: 22 },                            /* 커피·간식 */
-    { re: /(멀티탭|수세미|전기요|충전기|케이블|보풀제거기|마우스|고데기|건전지|스펀지|손수건|양말)/, w: 16 }, /* 생활 잡화 */
-    { re: /(기저귀|리필|쓰레기봉투|턱받이)/, w: 14 },                                                  /* 육아 소모품 */
-    { re: /(전자레인지|에어프라이어|밥솥|정수기|선풍기|가습기|청소기|무선청소기)/, w: 12 },            /* 실용 가전 */
+    { re: /(화장지|키친타월|물티슈|생수|세제|섬유유연제|샴푸|치약|비누|핸드워시|세정제|소독|마스크)/, w: 32 },
+    { re: /(계란|대란|특란|달걀|우유|요거트|식빵|빵|쌀|밥|김치|두부|라면|햄|참치)/, w: 30 },
+    { re: /(양파|감자|당근|양배추|콩나물|숙주|브로콜리|깻잎|오이|파프리카|알배기|상추|시금치|버섯|국내산 무)/, w: 26 },
+    { re: /(딸기|감귤|귤|사과|바나나|포도|수박|복숭아|샤인머스캣|토마토)/, w: 26 },
+    { re: /(커피|원두|견과|간식|과자|아이스크림|초콜릿|음료|생수)/, w: 22 },
+    { re: /(멀티탭|수세미|전기요|충전기|케이블|보풀제거기|마우스|고데기|건전지|스펀지|손수건|양말)/, w: 16 },
+    { re: /(기저귀|리필|쓰레기봉투|턱받이)/, w: 14 },
+    { re: /(전자레인지|에어프라이어|밥솥|정수기|가습기|청소기|무선청소기)/, w: 12 },
     { re: /(로션|바디워시|핸드크림|선크림)/, w: 10 }
   ];
 
@@ -420,13 +536,12 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
     if (it.badges.indexOf("골드박스") >= 0) s += 6;
     if (it.badges.indexOf("관측최저") >= 0) s += 3;
     if (it.rocket) s += 2;
-    var rk = Number(it.rank) || 99;                       /* 쿠팡 노출 순위가 앞설수록 소폭 가산 */
+    var rk = Number(it.rank) || 99;
     s += Math.max(0, 30 - rk) / 10;
     return s;
   }
 
-  /* 같은 품목(계란·화장지 등)이 상위에 여러 번 나오지 않도록 첫 12칸은 한 번씩만,
-     나머지는 바로 뒤로 미룬다. */
+  /* 같은 품목이 상위에 몰리지 않게 ( 큐레이션 뒤쪽 목록에만 적용 ) */
   var DEMAND_CLASS = [
     ["계란", /(계란|대란|특란|달걀)/],
     ["화장지", /(화장지|키친타월)/],
@@ -444,14 +559,14 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
     return "";
   }
   function spreadDuplicates(list) {
-    var WINDOW = 12, MAX_PER_CAT = 5;
+    var WINDOW = 10, MAX_PER_CAT = 4;
     var seenClass = {}, seenCat = {}, out = [], parked = [];
     for (var i = 0; i < list.length; i++) {
       var it = list[i];
       if (out.length < WINDOW) {
         var cat = it.category || "";
-        if (it._class && seenClass[it._class]) { parked.push(it); continue; }  /* 같은 품목 반복 금지 */
-        if ((seenCat[cat] || 0) >= MAX_PER_CAT) { parked.push(it); continue; } /* 한 카테고리만 쏱리지 않게 */
+        if (it._class && seenClass[it._class]) { parked.push(it); continue; }
+        if ((seenCat[cat] || 0) >= MAX_PER_CAT) { parked.push(it); continue; }
         if (it._class) seenClass[it._class] = 1;
         seenCat[cat] = (seenCat[cat] || 0) + 1;
       }
@@ -463,30 +578,30 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
   var FALLBACK = {
     "schema": 2, "mode": "sample",
     "updatedLabel": "동봉 데이터",
-    "counts": {"total": 6}, "groups": {},
-    "warnings": ["deals.json 을 불러오지 못해 페이지에 동봉된 예시 6건을 보여주고 있습니다."],
+    "counts": {"total": 3}, "groups": {},
+    "warnings": ["deals.json 을 불러오지 못해 페이지에 동봉된 예시 3건을 보여주고 있습니다."],
     "items": [
       {"id":"900000000","name":"무선 블루투스 이어폰 노이즈캔슬링","price":39900,"originalPrice":59900,"discount":33,"image":"","category":"가전디지털","group":"가전·디지털","badges":["골드박스"],"rocket":true,"freeShipping":true,"source":"goldbox","url":""},
       {"id":"900000001","name":"국내산 포기김치 5kg","price":21900,"originalPrice":27900,"discount":22,"image":"","category":"식품","group":"식품·생필품","badges":["골드박스"],"rocket":true,"freeShipping":true,"source":"goldbox","url":""},
-      {"id":"900000002","name":"3중 스테인리스 프라이팬 28cm","price":18900,"originalPrice":24900,"discount":24,"image":"","category":"주방용품","group":"생활·주방","badges":[],"rocket":true,"freeShipping":true,"source":"best","url":""},
-      {"id":"900000003","name":"호텔 수건 40수 10장 세트","price":15900,"originalPrice":19900,"discount":20,"image":"","category":"생활용품","group":"생활·주방","badges":["쿠팡PL"],"rocket":true,"freeShipping":true,"source":"coupangPL","url":""},
-      {"id":"900000004","name":"고속 충전 보조배터리 20000mAh","price":16900,"originalPrice":25900,"discount":35,"image":"","category":"가전디지털","group":"가전·디지털","badges":["관측최저"],"rocket":true,"freeShipping":false,"source":"best","url":""},
-      {"id":"900000005","name":"캠핑 접이식 의자 경량","price":22900,"originalPrice":32900,"discount":30,"image":"","category":"스포츠/레저","group":"스포츠·레저","badges":["관측최저"],"rocket":false,"freeShipping":false,"source":"best","url":""}
+      {"id":"900000002","name":"3중 스테인리스 프라이팬 28cm","price":18900,"originalPrice":24900,"discount":24,"image":"","category":"주방용품","group":"생활·주방","badges":[],"rocket":true,"freeShipping":true,"source":"best","url":""}
     ]
   };
 
   var GROUP_ORDER = ["식품·생필품","생활·주방","가전·디지털","패션·뷰티","출산·유아","스포츠·레저","취미·도서","여행","기타"];
-  var PAGE_SIZE = 24;
+  var PAGE_SIZE = 30;   /* 첫 화면에서 큐레이션(29종)이 잘리지 않게 */
+  var HOT_MIN = 20;      /* 초특급 기준 할인율 */
+  var BADGE_MIN = 10;    /* 이 아래 할인율은 % 배지를 숨긴다 */
 
-  var state = { q: "", group: "전체", minDiscount: 0, lowestOnly: false, sort: "rec", shown: PAGE_SIZE };
+  var state = { q: "", group: "전체", hot: false, lowest: false, rocket: false, gold: false, sort: "rec", shown: PAGE_SIZE };
   var items = [];
-  var doc = null;
+  var doc = null, fdoc = null;
 
   var $ = function (id) { return document.getElementById(id); };
   var gridEl = $("grid"), chipsGroup = $("groupChips"), chipsFilter = $("filterChips");
   var countLine = $("countLine"), emptyEl = $("empty"), moreEl = $("more"), moreBtn = $("moreBtn");
   var qEl = $("q"), clearEl = $("clear"), sortEl = $("sort"), resetEl = $("reset");
-  var metaEl = $("meta"), noticeEl = $("notice"), skeletonEl = $("skeleton");
+  var metaEl = $("meta"), skeletonEl = $("skeleton");
+  var railEl = $("rail"), railSec = $("railSec"), railTitle = $("railTitle");
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -496,152 +611,228 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
   function won(n) { return Number(n || 0).toLocaleString("ko-KR") + "원"; }
   function searchUrl(name) { return "https://www.coupang.com/np/search?q=" + encodeURIComponent(name); }
 
-  /* ── 데이터 ───────────────────────────────────────────── */
-  function prepare(d) {
-    var list = (d && Array.isArray(d.items)) ? d.items : [];
-    return list.filter(function (it) {
-      return it && it.id && it.name && Number(it.price) > 0;
-    }).map(function (it) {
-      var o = Object.assign({}, it);
-      o.price = Number(o.price) || 0;
-      o.originalPrice = Number(o.originalPrice) || 0;
-      o.discount = Number(o.discount) || 0;
-      o.badges = Array.isArray(o.badges) ? o.badges : [];
-      o.group = GROUP_ORDER.indexOf(o.group) >= 0 ? o.group : "기타";
-      o._rank = Number(o.rank) || 99;
-      o._score = demandScore(o);
-      o._class = demandClass(o.name);
-      return o;
-    });
+  /* ── 데이터: deals.json + featured.json 병합 ─────────────── */
+  function urlKey(it) {
+    return String(it.url || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/+$/, "");
+  }
+  function nameKey(it) {
+    return String(it.name || "").toLowerCase().replace(/[\s\u00b7\-_,\(\)\[\]\/]+/g, "");
+  }
+
+  function prepareOne(it, isFeatured) {
+    var o = Object.assign({}, it);
+    o.price = Number(o.price) || 0;
+    o.originalPrice = Number(o.originalPrice) || 0;
+    o.discount = Number(o.discount) || 0;
+    o.badges = Array.isArray(o.badges) ? o.badges.slice() : [];
+    o.group = GROUP_ORDER.indexOf(o.group) >= 0 ? o.group : "기타";
+    o.featured = !!isFeatured || !!o.featured;
+    o.frank = Number(o.featuredRank) || 999;
+    o._rank = Number(o.rank) || 99;
+    o._score = demandScore(o);
+    o._class = demandClass(o.name);
+    o.off = offOf(o);
+    return o;
+  }
+
+  function offOf(it) {
+    if (it.discount > 0) return it.discount;
+    if (it.originalPrice > it.price) return Math.round((1 - it.price / it.originalPrice) * 100);
+    return 0;
+  }
+
+  function prepare() {
+    var seenUrl = {}, seenName = {}, out = [];
+    function push(list, isFeatured) {
+      for (var i = 0; i < list.length; i++) {
+        var it = list[i];
+        if (!it || !it.name || !(Number(it.price) > 0)) continue;
+        var uk = urlKey(it), nk = nameKey(it);
+        if (uk && seenUrl[uk]) continue;
+        if (nk && seenName[nk]) continue;
+        if (uk) seenUrl[uk] = 1;
+        if (nk) seenName[nk] = 1;
+        var o = prepareOne(it, isFeatured);
+        o.id = o.id || uk || nk;
+        out.push(o);
+      }
+    }
+    push((fdoc && Array.isArray(fdoc.items)) ? fdoc.items : [], true);
+    push((doc && Array.isArray(doc.items)) ? doc.items : [], false);
+    return out;
   }
 
   function load() {
-    var done = function (d) {
-      doc = d || FALLBACK;
-      items = prepare(doc);
-      skeletonEl.hidden = true;
-      renderMeta(doc);
-      renderChips();
-      render();
-    };
-    if (location.protocol === "file:") { done(FALLBACK); return; }
-    fetch("./deals.json", { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (d) { done(d); })
-      .catch(function () { done(FALLBACK); });
+    if (location.protocol === "file:") {
+      doc = FALLBACK; fdoc = null;
+      items = prepare();
+      finishLoad();
+      return;
+    }
+    function get(url) {
+      return fetch(url, { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .catch(function () { return null; });
+    }
+    Promise.all([get("./deals.json"), get("./featured.json")]).then(function (res) {
+      doc = res[0] || FALLBACK;
+      fdoc = res[1] || null;
+      items = prepare();
+      finishLoad();
+    });
   }
 
-  function renderMeta(d) {
+  function finishLoad() {
+    skeletonEl.hidden = true;
+    renderMeta();
+    renderChips();
+    renderBanner();
+    renderRail();
+    render();
+  }
+
+  function renderMeta() {
     var parts = [];
-    var live = d && d.mode === "live";
-    parts.push("<span><strong>" + esc(d.updatedLabel || "—") + "</strong> 갱신</span>");
+    var live = doc && doc.mode === "live";
+    var cur = items.filter(function (i) { return i.featured; }).length;
+    parts.push("<span><strong>" + esc((doc && doc.updatedLabel) || "—") + "</strong> 갱신</span>");
     parts.push('<span class="dot"></span>');
-    parts.push("<span>" + (items.length ? "<strong>" + items.length + "개</strong> 상품" : "상품 없음") + "</span>");
-    if (d && d.mode === "sample") {
-      parts.push('<span class="dot"></span><span>미리보기(샘플)</span>');
+    parts.push("<span>전체 <strong>" + items.length + "개</strong></span>");
+    if (cur) {
+      parts.push('<span class="dot"></span><span>초특급 큐레이션 <strong>' + cur + "종</strong></span>");
     }
+    if (doc && doc.mode === "sample") parts.push('<span class="dot"></span><span>미리보기(샘플)</span>');
     metaEl.innerHTML = parts.join("");
-
-    var msgs = [];
-    if (d && d.mode === "sample") {
-      msgs.push("<b>샘플 데이터 미리보기입니다.</b> 쿠팡 파트너스 오픈 API 키를 연결하면 실제 특가 상품으로 자동 갱신됩니다. 가격·상품명은 실제 판매 정보가 아닙니다.");
-    }
-    if (d && d.mode !== "live" && Array.isArray(d.warnings)) {
-      // 내부 수집 경고는 live 화면에 내보내지 않는다(방문자용 화면).
-      d.warnings.forEach(function (w) { if (w) msgs.push(esc(w)); });
-    }
-    if (msgs.length) { noticeEl.innerHTML = msgs.join("<br>"); noticeEl.hidden = false; }
-    else { noticeEl.hidden = true; }
-
-    document.title = (live ? "" : "[미리보기] ") + "오늘의 핫딜 — 쿠팡 골드박스·카테고리 특가 모아보기";
+    document.title = (live ? "" : "[미리보기] ") + "오늘의 핫딜 — 20%↑ 초특급·역대급최저 특가만";
   }
 
-  /* ── 칩 ───────────────────────────────────────────────── */
+  /* ── 배너 통계 ────────────────────────────────────────── */
   function countBy(fn) {
     var n = 0;
     for (var i = 0; i < items.length; i++) if (fn(items[i])) n++;
     return n;
   }
+  function isLowest(it) { return it.badges.indexOf("역대급") >= 0 || it.badges.indexOf("관측최저") >= 0; }
+  function isGold(it) { return it.badges.indexOf("골드박스") >= 0; }
 
+  function renderBanner() {
+    $("statHot").textContent = countBy(function (i) { return i.off >= HOT_MIN; });
+    $("statLow").textContent = countBy(isLowest);
+    $("statGold").textContent = countBy(isGold);
+    var map = { hot: state.hot, lowest: state.lowest, gold: state.gold };
+    Array.prototype.forEach.call(document.querySelectorAll(".stat"), function (b) {
+      b.setAttribute("aria-pressed", map[b.getAttribute("data-act")] ? "true" : "false");
+    });
+  }
+
+  /* ── 급하락 TOP 10 레일 ───────────────────────────────── */
+  function renderRail() {
+    var pool = items.filter(function (i) { return i.featured && i.off >= HOT_MIN; });
+    if (pool.length < 4) {
+      pool = items.filter(function (i) { return i.off >= HOT_MIN; }).slice().sort(function (a, b) { return b.off - a.off; });
+    }
+    pool = pool.slice().sort(function (a, b) { return b.off - a.off || a.price - b.price; }).slice(0, 10);
+    if (!pool.length) { railSec.hidden = true; return; }
+    railTitle.textContent = "🔥 지금 급하락 TOP " + pool.length;
+    railEl.innerHTML = pool.map(function (it, idx) {
+      var href = it.url || searchUrl(it.name);
+      var img = it.image ? '<img src="' + esc(it.image) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">' : "";
+      return '<a class="mini" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer sponsored nofollow">' +
+        '<span class="rk">' + (idx + 1) + '</span>' +
+        (it.off >= BADGE_MIN ? '<span class="mo">' + it.off + '%</span>' : "") +
+        '<span class="mt">' + img + "</span>" +
+        '<span class="mb"><span class="mn">' + esc(it.name) + "</span>" +
+        '<span class="mp">' + (it.off >= BADGE_MIN ? '<span class="d">' + it.off + "%</span>" : "") +
+        '<span class="w">' + won(it.price) + "</span>" +
+        (it.originalPrice > it.price ? "<s>" + won(it.originalPrice) + "</s>" : "") +
+        "</span></span></a>";
+    }).join("");
+    railSec.hidden = false;
+  }
+
+  /* ── 칩 ───────────────────────────────────────────────── */
   function chip(label, active, onClick, opts) {
     var b = document.createElement("button");
     b.type = "button";
-    b.className = "chip" + (opts && opts.hot ? " hot" : "");
+    b.className = "chip" + (opts && opts.hot ? " hot" : "") + (opts && opts.grp ? " grp" : "");
     b.setAttribute("aria-pressed", active ? "true" : "false");
     b.innerHTML = esc(label) + (opts && opts.n != null ? '<span class="n">' + opts.n + "</span>" : "");
     b.addEventListener("click", onClick);
     return b;
   }
 
+  function resetShown() { state.shown = PAGE_SIZE; }
+
   function renderChips() {
-    chipsGroup.innerHTML = "";
-    chipsGroup.appendChild(chip("전체", state.group === "전체", function () {
-      state.group = "전체"; state.shown = PAGE_SIZE; syncChips(); render();
+    chipsFilter.innerHTML = "";
+    chipsFilter.appendChild(chip("전체", !state.hot && !state.lowest && !state.rocket && !state.gold, function () {
+      state.hot = state.lowest = state.rocket = state.gold = false; resetShown(); sync(); 
     }, { n: items.length }));
+    chipsFilter.appendChild(chip("🔥 20%↑ 초특급", state.hot, function () {
+      state.hot = !state.hot; resetShown(); sync();
+    }, { hot: true, n: countBy(function (i) { return i.off >= HOT_MIN; }) }));
+    chipsFilter.appendChild(chip("🏷️ 역대급최저", state.lowest, function () {
+      state.lowest = !state.lowest; resetShown(); sync();
+    }, { n: countBy(isLowest) }));
+    chipsFilter.appendChild(chip("📦 로켓배송", state.rocket, function () {
+      state.rocket = !state.rocket; resetShown(); sync();
+    }, { n: countBy(function (i) { return !!i.rocket; }) }));
+    chipsFilter.appendChild(chip("✨ 골드박스", state.gold, function () {
+      state.gold = !state.gold; resetShown(); sync();
+    }, { n: countBy(isGold) }));
 
     var counts = {};
     items.forEach(function (it) { counts[it.group] = (counts[it.group] || 0) + 1; });
+
+    /* 카테고리 줄: 전체 + 주요 카테고리 */
+    chipsGroup.innerHTML = "";
+    chipsGroup.appendChild(chip("카테고리 전체", state.group === "전체", function () {
+      state.group = "전체"; resetShown(); sync();
+    }, { grp: true }));
     GROUP_ORDER.forEach(function (g) {
       if (!counts[g]) return;
       chipsGroup.appendChild(chip(g, state.group === g, function () {
-        state.group = g; state.shown = PAGE_SIZE; syncChips(); render();
+        state.group = g; resetShown(); sync();
       }, { n: counts[g] }));
     });
-
-    chipsFilter.innerHTML = "";
-    [0, 10, 20, 30, 40].forEach(function (d) {
-      var label = d === 0 ? "할인 전체" : d + "%↑";
-      chipsFilter.appendChild(chip(label, state.minDiscount === d, function () {
-        state.minDiscount = d; state.shown = PAGE_SIZE; syncChips(); render();
-      }));
-    });
-    var sep = document.createElement("div");
-    sep.className = "sep";
-    sep.setAttribute("aria-hidden", "true");
-    chipsFilter.appendChild(sep);
-    chipsFilter.appendChild(chip("관측최저", state.lowestOnly, function () {
-      state.lowestOnly = !state.lowestOnly; state.shown = PAGE_SIZE; syncChips(); render();
-    }, { hot: true, n: countBy(function (i) { return i.badges.indexOf("관측최저") >= 0; }) }));
   }
 
-  function syncChips() {
-    renderChips();
-  }
+  function sync() { renderChips(); renderBanner(); render(); }
 
   /* ── 필터·정렬 ────────────────────────────────────────── */
   function filtered() {
     var q = state.q.trim().toLowerCase();
     var out = items.filter(function (it) {
       if (state.group !== "전체" && it.group !== state.group) return false;
-      if (state.minDiscount && it.discount < state.minDiscount) return false;
-      if (state.lowestOnly && it.badges.indexOf("관측최저") < 0) return false;
+      if (state.hot && it.off < HOT_MIN) return false;
+      if (state.lowest && !isLowest(it)) return false;
+      if (state.rocket && !it.rocket) return false;
+      if (state.gold && !isGold(it)) return false;
       if (q) {
         var hay = (it.name + " " + (it.category || "") + " " + it.group).toLowerCase();
         if (hay.indexOf(q) < 0) return false;
       }
       return true;
     });
+
+    if (state.sort === "rec") {
+      var feat = out.filter(function (i) { return i.featured; })
+        .sort(function (a, b) { return a.frank - b.frank || b.off - a.off; });
+      var rest = out.filter(function (i) { return !i.featured; })
+        .sort(function (a, b) { return (b._score - a._score) || (b.off - a.off) || (a._rank - b._rank) || (a.price - b.price); });
+      return feat.concat(spreadDuplicates(rest));
+    }
     var by = {
-      rec: function (a, b) {
-        return (b._score - a._score) || (b.discount - a.discount) || (a._rank - b._rank) || (a.price - b.price);
-      },
-      discount: function (a, b) { return b.discount - a.discount || a.price - b.price; },
+      discount: function (a, b) { return b.off - a.off || a.price - b.price; },
       low: function (a, b) { return a.price - b.price; },
       high: function (a, b) { return b.price - a.price; },
       name: function (a, b) { return a.name.localeCompare(b.name, "ko"); }
     }[state.sort];
     if (by) out.sort(by);
-    if (state.sort === "rec") out = spreadDuplicates(out);
     return out;
   }
 
-  /* ── 앱 모드(?app=1) 쿠팡 앱 넘김 (2026-12-13) ─────────────
-     홈 화면에 추가(PWA)한 앱 모드에서 넘어온 경우, 인앱 탭(Custom Tab)에서는
-     link.coupang.com 이 403으로 막힌다. 그때만 카드의 href 자체를 안드로이드
-     네이티브 인텐트 URI로 만들어 쿠팡 앱에서 바로 연다.
-     · JS 가로채기(ev.preventDefault/location.href) 없이 순수 <a href> 만 쓴다.
-     · 앱이 없으면 S.browser_fallback_url 로 원래 https 링크가 열린다.
-     · ?app=1 이 없는 일반 접속은 기존 https:// 링크 그대로. */
+  /* ── 앱 모드(?app=1) 쿠팡 앱 넘김 ───────────────────────── */
   var APP_MODE = (function () {
     try {
       var u = new URL(location.href);
@@ -663,10 +854,12 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
   /* ── 카드 ─────────────────────────────────────────────── */
   function tagHtml(it) {
     var out = [];
+    if (it.badges.indexOf("역대급") >= 0) out.push('<span class="tag lowest">🏷️ 역대급최저</span>');
+    else if (it.off >= 40) out.push('<span class="tag hot">🔥 초특급</span>');
     if (it.badges.indexOf("골드박스") >= 0) out.push('<span class="tag gold">골드박스</span>');
+    if (it.badges.indexOf("관측최저") >= 0 && it.badges.indexOf("역대급") < 0) out.push('<span class="tag low">관측최저</span>');
     if (it.badges.indexOf("쿠팡PL") >= 0) out.push('<span class="tag pl">쿠팡PL</span>');
-    if (it.badges.indexOf("관측최저") >= 0) out.push('<span class="tag low">관측최저</span>');
-    if (it.rocket && out.length < 3) out.push('<span class="tag rocket">로켓배송</span>');
+    if (it.rocket) out.push('<span class="tag rocket">로켓배송</span>');
     if (!out.length && it.freeShipping) out.push('<span class="tag">무료배송</span>');
     return out.slice(0, 3).join("");
   }
@@ -679,15 +872,14 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
     var img = it.image
       ? PH + '<img src="' + esc(it.image) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">'
       : PH;
-    var off = it.discount > 0 ? it.discount
-      : (it.originalPrice > it.price ? Math.round((1 - it.price / it.originalPrice) * 100) : 0);
-    var rate = off > 0 ? '<span class="rate">' + off + "%↓</span>" : "";
-    var priceRow = (off > 0 ? '<span class="disc">' + off + "%</span>" : "") +
+    var showOff = it.off >= BADGE_MIN;
+    var rate = showOff ? '<span class="rate">' + it.off + "%↓</span>" : "";
+    var priceRow = (showOff ? '<span class="disc">' + it.off + "%</span>" : "") +
       '<span class="price">' + won(it.price) + "</span>" +
       (it.originalPrice > it.price ? '<span class="orig">' + won(it.originalPrice) + "</span>" : "");
     var name = esc(it.name);
-    return '<article class="card" data-id="' + esc(it.id) + '" data-price="' + it.price +
-      '" data-discount="' + it.discount + '" data-group="' + esc(it.group) + '">' +
+    return '<article class="card' + (it.featured ? " is-feat" : "") + '" data-id="' + esc(it.id) + '" data-price="' + it.price +
+      '" data-discount="' + it.off + '" data-group="' + esc(it.group) + '">' +
       '<a href="' + esc(href) + '"' + (intent ? "" : ' target="_blank"') +
         ' rel="noopener noreferrer sponsored nofollow"' +
         ' aria-label="' + name + ' — 쿠팡에서 최저가 확인">' +
@@ -706,7 +898,7 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
   /* ── 렌더 ─────────────────────────────────────────────── */
   function render() {
     var list = filtered();
-    var active = state.q.trim() || state.group !== "전체" || state.minDiscount || state.lowestOnly;
+    var active = state.q.trim() || state.group !== "전체" || state.hot || state.lowest || state.rocket || state.gold;
     resetEl.hidden = !active;
 
     var show = list.slice(0, state.shown);
@@ -716,15 +908,19 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
     moreEl.hidden = list.length <= state.shown;
     if (!moreEl.hidden) moreBtn.textContent = "더 보기 (" + (list.length - state.shown) + ")";
 
+    var hotN = list.filter(function (i) { return i.off >= HOT_MIN; }).length;
     countLine.innerHTML = list.length
-      ? "<b>" + list.length + "</b>개 상품" + (list.length !== items.length ? " / 전체 " + items.length + "개" : "")
+      ? "<b>" + list.length + "</b>개 상품" + (hotN ? " · 20%↑ <b>" + hotN + "</b>개" : "") +
+        (list.length !== items.length ? " / 전체 " + items.length + "개" : "")
       : "<b>0</b>개 상품";
 
     var url = new URL(location.href);
     if (state.q.trim()) url.searchParams.set("q", state.q.trim()); else url.searchParams.delete("q");
     if (state.group !== "전체") url.searchParams.set("c", state.group); else url.searchParams.delete("c");
-    if (state.minDiscount) url.searchParams.set("d", String(state.minDiscount)); else url.searchParams.delete("d");
-    if (state.lowestOnly) url.searchParams.set("low", "1"); else url.searchParams.delete("low");
+    if (state.hot) url.searchParams.set("hot", "1"); else url.searchParams.delete("hot");
+    if (state.lowest) url.searchParams.set("low", "1"); else url.searchParams.delete("low");
+    if (state.rocket) url.searchParams.set("ro", "1"); else url.searchParams.delete("ro");
+    if (state.gold) url.searchParams.set("gold", "1"); else url.searchParams.delete("gold");
     if (state.sort !== "rec") url.searchParams.set("s", state.sort); else url.searchParams.delete("s");
     try { history.replaceState(null, "", url.toString()); } catch (e) { /* file:// 등에서 막히면 그냥 둔다 */ }
   }
@@ -734,26 +930,39 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
   qEl.addEventListener("input", function () {
     clearTimeout(t);
     t = setTimeout(function () {
-      state.q = qEl.value; state.shown = PAGE_SIZE;
+      state.q = qEl.value; resetShown();
       clearEl.classList.toggle("on", state.q.length > 0);
       render();
     }, 120);
   });
   qEl.addEventListener("search", function () {
-    state.q = qEl.value; state.shown = PAGE_SIZE;
+    state.q = qEl.value; resetShown();
     clearEl.classList.toggle("on", state.q.length > 0);
     render();
   });
   clearEl.addEventListener("click", function () {
-    qEl.value = ""; state.q = ""; state.shown = PAGE_SIZE;
+    qEl.value = ""; state.q = ""; resetShown();
     clearEl.classList.remove("on"); qEl.focus(); render();
   });
   sortEl.addEventListener("change", function () { state.sort = sortEl.value; render(); });
   resetEl.addEventListener("click", function () {
     state.q = ""; qEl.value = ""; clearEl.classList.remove("on");
-    state.group = "전체"; state.minDiscount = 0; state.lowestOnly = false;
-    state.shown = PAGE_SIZE; syncChips(); render();
+    state.group = "전체"; state.hot = state.lowest = state.rocket = state.gold = false;
+    resetShown(); sync();
   });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".stat"), function (b) {
+    b.addEventListener("click", function () {
+      var act = b.getAttribute("data-act");
+      if (act === "hot") state.hot = !state.hot;
+      if (act === "lowest") state.lowest = !state.lowest;
+      if (act === "gold") state.gold = !state.gold;
+      resetShown(); sync();
+      var tb = document.querySelector(".toolbar");
+      if (tb) window.scrollTo({ top: tb.getBoundingClientRect().top + window.scrollY - 8, behavior: "smooth" });
+    });
+  });
+
   moreBtn.addEventListener("click", function () {
     state.shown += PAGE_SIZE; render();
   });
@@ -778,8 +987,11 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
     var u = new URL(location.href);
     if (u.searchParams.get("q")) { state.q = u.searchParams.get("q"); qEl.value = state.q; clearEl.classList.add("on"); }
     if (u.searchParams.get("c")) state.group = u.searchParams.get("c");
-    if (u.searchParams.get("d")) state.minDiscount = parseInt(u.searchParams.get("d"), 10) || 0;
-    if (u.searchParams.get("low") === "1") state.lowestOnly = true;
+    if (u.searchParams.get("d")) { var d = parseInt(u.searchParams.get("d"), 10) || 0; if (d >= HOT_MIN) state.hot = true; }
+    if (u.searchParams.get("hot") === "1") state.hot = true;
+    if (u.searchParams.get("low") === "1") state.lowest = true;
+    if (u.searchParams.get("ro") === "1") state.rocket = true;
+    if (u.searchParams.get("gold") === "1") state.gold = true;
     if (u.searchParams.get("s")) { state.sort = u.searchParams.get("s"); sortEl.value = state.sort; }
   })();
 
