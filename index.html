@@ -143,60 +143,99 @@ select.sort{
 .summary .reset{border:0;background:none;color:var(--brand);font-size:12.5px;font-weight:700;cursor:pointer;padding:4px}
 .summary .reset[hidden]{display:none}
 
-/* ── 상품 그리드 ──────────────────────────────────────── */
+/* ── 상품 리스트: 모바일 1열 가로형 / 760px 이상 2열 ────────── */
 .grid{
-  display:grid;gap:10px;
-  grid-template-columns:repeat(2,minmax(0,1fr));
+  display:grid;gap:9px;
+  grid-template-columns:1fr;
 }
 .grid[hidden],.empty[hidden],.more[hidden]{display:none}
-@media (min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
-@media (min-width:1080px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+@media (min-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 
 .card{
   background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  overflow:hidden;display:flex;flex-direction:column;min-width:0;
+  overflow:hidden;min-width:0;
   transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;
 }
-.card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#dfe1e5}
-.card a{display:flex;flex-direction:column;height:100%;min-width:0}
+.card:hover{transform:translateY(-1px);box-shadow:var(--shadow);border-color:#dfe1e5}
+.card a{display:flex;align-items:center;gap:11px;padding:11px;height:100%;min-width:0}
 .thumb{
-  position:relative;aspect-ratio:1/1;background:#f2f3f5;overflow:hidden;
+  position:relative;flex:0 0 86px;width:86px;height:86px;border-radius:10px;
+  background:#f8fafc;border:1px solid var(--line-2);overflow:hidden;
 }
-.thumb img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block;padding:2px;position:absolute;inset:0}
 .thumb .ph{
   position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;
-  background:linear-gradient(135deg,#faf7f5,#f1f2f4);color:#cbc3bd;font-size:26px;
+  background:linear-gradient(135deg,#faf7f5,#f1f2f4);color:#cbc3bd;
 }
-.thumb .ph svg{width:34%;height:34%;max-width:64px;max-height:64px;opacity:.75}
+.thumb .ph svg{width:36%;height:36%;max-width:42px;max-height:42px;opacity:.75}
 .rate{
-  position:absolute;left:8px;top:8px;background:var(--red);color:#fff;
-  font-size:12px;font-weight:800;padding:3px 7px;border-radius:8px;letter-spacing:-.02em;
-  box-shadow:0 2px 8px -2px rgba(224,41,31,.6);
+  position:absolute;left:4px;top:4px;background:var(--red);color:#fff;
+  font-size:11.4px;font-weight:800;padding:2px 6px;border-radius:6px;letter-spacing:-.02em;
+  line-height:1.15;box-shadow:0 2px 6px -2px rgba(224,41,31,.55);
 }
-.card .body{padding:9px 10px 11px;display:flex;flex-direction:column;gap:6px;flex:1 1 auto;min-width:0}
-.tags{display:flex;gap:4px;flex-wrap:wrap;min-height:18px}
+.card .body{padding:0;display:flex;flex-direction:column;gap:4px;flex:1 1 auto;min-width:0}
+.tags{display:flex;gap:4px;flex-wrap:wrap}
 .tag{
   font-size:10.5px;font-weight:700;letter-spacing:-.01em;padding:2px 6px;border-radius:6px;
-  background:#f1f2f4;color:#5f636b;line-height:1.4;
+  background:#f1f2f4;color:#5f636b;line-height:1.4;white-space:nowrap;
 }
 .tag.gold{background:#fff0e8;color:#c1440e}
 .tag.pl{background:#f1ecff;color:#5a2fd8}
 .tag.low{background:#e9f7ef;color:#0d7a42}
 .tag.rocket{background:#eaf3ff;color:#1c62c9}
 .name{
-  margin:0;font-size:13px;line-height:1.38;font-weight:500;color:var(--ink-2);
+  margin:0;font-size:13.4px;line-height:1.34;font-weight:700;color:#1e293b;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-  word-break:keep-all;overflow-wrap:anywhere;
+  word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.02em;
 }
+.priceRow{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:2px}
+.priceRow .disc{color:var(--red);font-size:17px;font-weight:900;line-height:1;letter-spacing:-.03em}
+.priceRow .price{color:var(--ink);font-size:15.5px;font-weight:850;line-height:1;letter-spacing:-.02em}
+.priceRow .orig{color:#9498a0;font-size:11.6px;line-height:1;text-decoration:line-through}
 .card .cta{
-  margin-top:auto;padding:9px 10px;border-radius:10px;
+  flex:0 0 auto;padding:9px 11px;border-radius:9px;
   background:linear-gradient(135deg,#f26416 0%,#cc2509 100%);color:#fff;
-  font-size:12.4px;font-weight:800;letter-spacing:-.02em;
-  display:flex;align-items:center;justify-content:center;gap:4px;
+  font-size:12.4px;font-weight:800;letter-spacing:-.02em;line-height:1.2;
+  display:inline-flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;
   box-shadow:0 2px 8px rgba(170,45,10,.22);
 }
 .card:hover .cta{background:linear-gradient(135deg,#ff7526 0%,#df320d 100%)}
 .card .cta svg{width:12px;height:12px}
+@media (min-width:760px){
+  .card a{gap:13px;padding:12px}
+  .thumb{flex:0 0 96px;width:96px;height:96px}
+  .name{font-size:14px}
+  .priceRow .disc{font-size:18px}
+  .priceRow .price{font-size:16.4px}
+  .priceRow .orig{font-size:12px}
+  .card .cta{padding:10px 13px;font-size:13px}
+}
+/* 760~1023: 2열이 처음 시작되는 폭이라 썸네일·버튼을 좀 더 컴팩트하게 */
+@media (min-width:760px) and (max-width:1023px){
+  .card a{gap:9px;padding:10px}
+  .thumb{flex:0 0 64px;width:64px;height:64px}
+  .name{font-size:12.8px}
+  .tag{font-size:10px;padding:2px 5px}
+  .priceRow{gap:4px}
+  .priceRow .disc{font-size:15.6px}
+  .priceRow .price{font-size:14.4px}
+  .priceRow .orig{font-size:11px}
+  .card .cta{padding:8px 9px;font-size:11.4px;gap:2px}
+}
+@media (max-width:400px){
+  .grid{gap:8px}
+  .card a{gap:9px;padding:9px}
+  .thumb{flex:0 0 72px;width:72px;height:72px}
+  .name{font-size:12.8px}
+  .priceRow{gap:4px}
+  .priceRow .disc{font-size:15.6px}
+  .priceRow .price{font-size:14.2px}
+  .priceRow .orig{font-size:11px}
+  .card .cta{padding:8px 9px;font-size:11.6px;gap:2px}
+}
+@media (max-width:360px){
+  .card .cta svg{display:none}
+}
 
 /* ── 더 보기 / 상태 ───────────────────────────────────── */
 .more{
@@ -213,12 +252,11 @@ select.sort{
 }
 .empty .emo{font-size:32px;display:block;margin-bottom:10px}
 .empty[hidden]{display:none}
-.skel{aspect-ratio:1/1;border-radius:var(--radius);background:linear-gradient(100deg,#eeeff1,#f7f8f9,#eeeff1);background-size:200% 100%;animation:sk 1.1s linear infinite}
+.skel{height:108px;border-radius:var(--radius);background:linear-gradient(100deg,#eeeff1,#f7f8f9,#eeeff1);background-size:200% 100%;animation:sk 1.1s linear infinite}
 @keyframes sk{to{background-position:-200% 0}}
-.skeleton{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.skeleton{display:grid;gap:9px;grid-template-columns:1fr}
 .skeleton[hidden]{display:none}
-@media (min-width:700px){.skeleton{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:1080px){.skeleton{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:760px){.skeleton{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 
 /* ── 푸터 ─────────────────────────────────────────────── */
 footer{margin-top:28px;padding-top:22px;padding-bottom:34px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.65}
@@ -280,12 +318,12 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
       <div class="search">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
         <label for="q" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">상품 검색</label>
-        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="상품명으로 검색 (예: 이어폰, 김치)">
+        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="상품명 검색 (예: 계란, 화장지)">
         <button class="clear" id="clear" type="button" aria-label="검색어 지우기">×</button>
       </div>
       <div class="sortWrap">
         <select class="sort" id="sort" aria-label="정렬">
-          <option value="rec">추천순</option>
+          <option value="rec">인기순(추천)</option>
           <option value="discount">할인율↑</option>
           <option value="low">낮은가격</option>
           <option value="high">높은가격</option>
@@ -339,6 +377,43 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
   "use strict";
 
   /* deals.json 을 못 불러왔을 때(파일 직접 열기·네트워크 차단·배포 전) 쓰는 동봉 데이터 */
+  /* ── 실수요 인기 점수 (기본 정렬) ─────────────────────────
+     기본 정렬은 쿠팡 노출 순서가 아니라, 실제로 자주 사는 일상 품목
+     (생수·화장지·물티슈·세제·식품/커피/간식·생활용품·실용 가전)이
+     위로 오도록 카테고리 기본점 + 품목 키워드 가중치로 계산한다.
+     다른 정렬(할인율·가격·이름)은 기존 그대로다. */
+  var CAT_SCORE = {
+    "로켓프레시": 80, "식품": 76, "생활용품": 70, "주방용품": 56,
+    "가전디지털": 46, "출산/유아": 42, "뷰티": 38, "가구/홈인테리어": 34,
+    "자동차용품": 26, "반려/애완용품": 24, "패션의류": 20, "패션잡화": 20,
+    "도서/음반": 14
+  };
+  var DEMAND_RULES = [
+    { re: /(화장지|키친타월|물티슈|생수|세제|섬유유연제|샴푸|치약|비누|핸드워시|세정제|소독|마스크)/, w: 32 }, /* 매일 쓰는 생필품 */
+    { re: /(계란|대란|특란|달걀|우유|요거트|식빵|빵|쌀|밥|김치|두부|라면|햄|참치)/, w: 30 },           /* 장볼 때 늘 사는 식품 */
+    { re: /(양파|감자|당근|양배추|콩나물|숙주|브로콜리|깻잎|오이|파프리카|알배기|상추|시금치|버섯|국내산 무)/, w: 26 }, /* 채소 */
+    { re: /(딸기|감귤|귤|사과|바나나|포도|수박|복숭아|샤인머스캣|토마토)/, w: 26 },                    /* 과일 */
+    { re: /(커피|원두|견과|간식|과자|아이스크림|초콜릿|음료|생수)/, w: 22 },                            /* 커피·간식 */
+    { re: /(멀티탭|수세미|전기요|충전기|케이블|보풀제거기|마우스|고데기|건전지|스펀지|손수건|양말)/, w: 16 }, /* 생활 잡화 */
+    { re: /(기저귀|리필|쓰레기봉투|턱받이)/, w: 14 },                                                  /* 육아 소모품 */
+    { re: /(전자레인지|에어프라이어|밥솥|정수기|선풍기|가습기|청소기|무선청소기)/, w: 12 },            /* 실용 가전 */
+    { re: /(로션|바디워시|핸드크림|선크림)/, w: 10 }
+  ];
+
+  function demandScore(it) {
+    var s = CAT_SCORE[it.category] != null ? CAT_SCORE[it.category] : 30;
+    var nm = String(it.name || "").toLowerCase();
+    for (var i = 0; i < DEMAND_RULES.length; i++) {
+      if (DEMAND_RULES[i].re.test(nm)) s += DEMAND_RULES[i].w;
+    }
+    if (it.badges.indexOf("골드박스") >= 0) s += 6;
+    if (it.badges.indexOf("관측최저") >= 0) s += 3;
+    if (it.rocket) s += 2;
+    var rk = Number(it.rank) || 99;                       /* 쿠팡 노출 순위가 앞설수록 소폭 가산 */
+    s += Math.max(0, 30 - rk) / 10;
+    return s;
+  }
+
   var FALLBACK = {
     "schema": 2, "mode": "sample",
     "updatedLabel": "동봉 데이터",
@@ -387,6 +462,8 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
       o.discount = Number(o.discount) || 0;
       o.badges = Array.isArray(o.badges) ? o.badges : [];
       o.group = GROUP_ORDER.indexOf(o.group) >= 0 ? o.group : "기타";
+      o._rank = Number(o.rank) || 99;
+      o._score = demandScore(o);
       return o;
     });
   }
@@ -498,6 +575,9 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
       return true;
     });
     var by = {
+      rec: function (a, b) {
+        return (b._score - a._score) || (b.discount - a.discount) || (a._rank - b._rank) || (a.price - b.price);
+      },
       discount: function (a, b) { return b.discount - a.discount || a.price - b.price; },
       low: function (a, b) { return a.price - b.price; },
       high: function (a, b) { return b.price - a.price; },
@@ -551,20 +631,26 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
     var img = it.image
       ? PH + '<img src="' + esc(it.image) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">'
       : PH;
-    var rate = it.discount > 0 ? '<span class="rate">' + it.discount + "%↓</span>" : "";
+    var off = it.discount > 0 ? it.discount
+      : (it.originalPrice > it.price ? Math.round((1 - it.price / it.originalPrice) * 100) : 0);
+    var rate = off > 0 ? '<span class="rate">' + off + "%↓</span>" : "";
+    var priceRow = (off > 0 ? '<span class="disc">' + off + "%</span>" : "") +
+      '<span class="price">' + won(it.price) + "</span>" +
+      (it.originalPrice > it.price ? '<span class="orig">' + won(it.originalPrice) + "</span>" : "");
     var name = esc(it.name);
     return '<article class="card" data-id="' + esc(it.id) + '" data-price="' + it.price +
       '" data-discount="' + it.discount + '" data-group="' + esc(it.group) + '">' +
       '<a href="' + esc(href) + '"' + (intent ? "" : ' target="_blank"') +
         ' rel="noopener noreferrer sponsored nofollow"' +
-        ' aria-label="' + name + ' — 쿠팡에서 실시간 특가 확인">' +
+        ' aria-label="' + name + ' — 쿠팡에서 최저가 확인">' +
         '<div class="thumb">' + img + rate + "</div>" +
         '<div class="body">' +
-          '<div class="tags">' + tagHtml(it) + "</div>" +
           '<h2 class="name">' + name + "</h2>" +
-          '<div class="cta">실시간 특가 확인' +
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>' +
-          "</div>" +
+          '<div class="tags">' + tagHtml(it) + "</div>" +
+          '<div class="priceRow">' + priceRow + "</div>" +
+        "</div>" +
+        '<div class="cta">최저가 보기' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>' +
         "</div>" +
       "</a></article>";
   }
