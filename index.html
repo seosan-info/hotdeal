@@ -222,6 +222,17 @@ select.sort{
   .priceRow .orig{font-size:11px}
   .card .cta{padding:8px 9px;font-size:11.4px;gap:2px}
 }
+/* 1024px 이상: 카드가 넖어지는 만큼 썸네일·글자를 키워 밸런스를 맞춘다 */
+@media (min-width:1024px){
+  .card a{gap:14px;padding:14px}
+  .thumb{flex:0 0 108px;width:108px;height:108px}
+  .name{font-size:15px;line-height:1.36}
+  .tag{font-size:11px;padding:2px 7px}
+  .priceRow .disc{font-size:19px}
+  .priceRow .price{font-size:17px}
+  .priceRow .orig{font-size:12.4px}
+  .card .cta{padding:11px 15px;font-size:13.4px}
+}
 @media (max-width:400px){
   .grid{gap:8px}
   .card a{gap:9px;padding:9px}
@@ -414,6 +425,41 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
     return s;
   }
 
+  /* 같은 품목(계란·화장지 등)이 상위에 여러 번 나오지 않도록 첫 12칸은 한 번씩만,
+     나머지는 바로 뒤로 미룬다. */
+  var DEMAND_CLASS = [
+    ["계란", /(계란|대란|특란|달걀)/],
+    ["화장지", /(화장지|키친타월)/],
+    ["물티슈", /물티슈/],
+    ["생수", /생수/],
+    ["우유", /(우유|요거트)/],
+    ["빵", /(식빵|빵)/],
+    ["과일", /(딸기|감귤|귤|사과|바나나|포도|수박)/]
+  ];
+  function demandClass(name) {
+    var nm = String(name || "");
+    for (var i = 0; i < DEMAND_CLASS.length; i++) {
+      if (DEMAND_CLASS[i][1].test(nm)) return DEMAND_CLASS[i][0];
+    }
+    return "";
+  }
+  function spreadDuplicates(list) {
+    var WINDOW = 12, MAX_PER_CAT = 5;
+    var seenClass = {}, seenCat = {}, out = [], parked = [];
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      if (out.length < WINDOW) {
+        var cat = it.category || "";
+        if (it._class && seenClass[it._class]) { parked.push(it); continue; }  /* 같은 품목 반복 금지 */
+        if ((seenCat[cat] || 0) >= MAX_PER_CAT) { parked.push(it); continue; } /* 한 카테고리만 쏱리지 않게 */
+        if (it._class) seenClass[it._class] = 1;
+        seenCat[cat] = (seenCat[cat] || 0) + 1;
+      }
+      out.push(it);
+    }
+    return out.slice(0, WINDOW).concat(parked, out.slice(WINDOW));
+  }
+
   var FALLBACK = {
     "schema": 2, "mode": "sample",
     "updatedLabel": "동봉 데이터",
@@ -464,6 +510,7 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
       o.group = GROUP_ORDER.indexOf(o.group) >= 0 ? o.group : "기타";
       o._rank = Number(o.rank) || 99;
       o._score = demandScore(o);
+      o._class = demandClass(o.name);
       return o;
     });
   }
@@ -584,6 +631,7 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
       name: function (a, b) { return a.name.localeCompare(b.name, "ko"); }
     }[state.sort];
     if (by) out.sort(by);
+    if (state.sort === "rec") out = spreadDuplicates(out);
     return out;
   }
 
