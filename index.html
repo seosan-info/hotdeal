@@ -507,6 +507,31 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
     return out;
   }
 
+  /* ── 앱 모드(?app=1) 쿠팡 앱 넘김 (2026-12-13) ─────────────
+     홈 화면에 추가(PWA)한 앱 모드에서 넘어온 경우, 인앱 탭(Custom Tab)에서는
+     link.coupang.com 이 403으로 막힌다. 그때만 카드의 href 자체를 안드로이드
+     네이티브 인텐트 URI로 만들어 쿠팡 앱에서 바로 연다.
+     · JS 가로채기(ev.preventDefault/location.href) 없이 순수 <a href> 만 쓴다.
+     · 앱이 없으면 S.browser_fallback_url 로 원래 https 링크가 열린다.
+     · ?app=1 이 없는 일반 접속은 기존 https:// 링크 그대로. */
+  var APP_MODE = (function () {
+    try {
+      var u = new URL(location.href);
+      return u.searchParams.get("app") === "1" && /Android/i.test(navigator.userAgent);
+    } catch (e) { return false; }
+  })();
+
+  function coupangIntent(href) {
+    try {
+      var u = new URL(href, location.href);
+      if (u.protocol !== "https:") return "";
+      if (!/(^|\.)coupang\.com$/i.test(u.hostname)) return "";
+      return "intent://" + u.host + (u.pathname || "/") + (u.search || "") +
+        "#Intent;scheme=https;action=android.intent.action.VIEW" +
+        ";S.browser_fallback_url=" + encodeURIComponent(u.href) + ";end";
+    } catch (e) { return ""; }
+  }
+
   /* ── 카드 ─────────────────────────────────────────────── */
   function tagHtml(it) {
     var out = [];
@@ -519,7 +544,9 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
   }
 
   function cardHtml(it) {
-    var href = it.url || searchUrl(it.name);
+    var origHref = it.url || searchUrl(it.name);
+    var href = origHref, intent = "";
+    if (APP_MODE) { intent = coupangIntent(origHref); if (intent) href = intent; }
     var PH = '<div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1.2 12.2H7.2L6 8Z"/><path d="M9 8V6.4a3 3 0 0 1 6 0V8"/></svg></div>';
     var img = it.image
       ? PH + '<img src="' + esc(it.image) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">'
@@ -528,7 +555,8 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
     var name = esc(it.name);
     return '<article class="card" data-id="' + esc(it.id) + '" data-price="' + it.price +
       '" data-discount="' + it.discount + '" data-group="' + esc(it.group) + '">' +
-      '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer sponsored nofollow"' +
+      '<a href="' + esc(href) + '"' + (intent ? "" : ' target="_blank"') +
+        ' rel="noopener noreferrer sponsored nofollow"' +
         ' aria-label="' + name + ' — 쿠팡에서 실시간 특가 확인">' +
         '<div class="thumb">' + img + rate + "</div>" +
         '<div class="body">' +
