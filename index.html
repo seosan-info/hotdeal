@@ -621,42 +621,6 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
     if (u.searchParams.get("s")) { state.sort = u.searchParams.get("s"); sortEl.value = state.sort; }
   })();
 
-  /* ── 쿠팡 앱 열기(2026-12-13) ────────────────────────────────
-     안드로이드에서 홈 화면에 추가(PWA standalone)한 뒤 카드를 누르면
-     링크가 새 창/Custom Tab에서 열리고, 그 창에서는 쿠팡 페이지의
-     script 자동 실행(coupang://)이 사용자 동작 없음으로 막혀 앱이 안 열린다.
-     → 카드를 누른 그 순간 intent:// 로 쿠팡 앱에 직접 넘긴다.
-     앱이 없거나 열 수 없으면 S.browser_fallback_url 로 원래 링크가 열린다. */
-  function coupangIntent(href) {
-    try {
-      var u = new URL(href, location.href);
-      if (!/^https?:$/.test(u.protocol)) return "";
-      if (!/(^|\.)coupang\.com$/i.test(u.hostname)) return "";
-      var path = (u.pathname || "/") + (u.search || "");
-      return "intent://" + u.host + path
-        + "#Intent;scheme=" + u.protocol.slice(0, -1)
-        + ";action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE"
-        + ";package=com.coupang.mobile"
-        + ";S.browser_fallback_url=" + encodeURIComponent(u.href) + ";end";
-    } catch (e) { return ""; }
-  }
-  function coupangAppHandoff() {
-    try {
-      if (!/Android/i.test(navigator.userAgent)) return false;
-      /* 카톡·네이버·당근 같은 인앱 브라우저는 intent:// 를 막는 경우가 있어 그대로 둔다 */
-      return !/KAKAOTALK|NAVER\(inapp|Daangn|DaumApps|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent);
-    } catch (e) { return false; }
-  }
-  document.addEventListener("click", function (ev) {
-    var t = ev.target;
-    var a = t && t.closest ? t.closest('a[href*="coupang.com"]') : null;
-    if (!a || !coupangAppHandoff()) return;
-    var to = coupangIntent(a.getAttribute("href"));
-    if (!to) return;
-    ev.preventDefault();
-    location.href = to;
-  }, true);
-
   measure();
   load();
 })();
