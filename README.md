@@ -102,8 +102,22 @@ python3 update_deals.py                   # 실제 수집 → deals.json
 ## 초특급 큐레이션 (`featured.json`)
 
 `update_deals.py` 가 3시간마다 `deals.json` 을 덮어써도 상단 고할인 큐레이션은 남아야 하므로
-별도 파일로 둔다. `index.html` 은 `featured.json` → `deals.json` 순으로 읽어 **URL·상품명 기준으로
-중복을 제거**하고 병합한 뒤, 큐레이션 상품을 기본 정렬 맨 앞에 둔다.
+별도 파일로 둔다. **2026-12-13부터는 `update_deals.py` 가 `deals.json` 을 저장하기 직전에
+`featured.json` 을 `items` 맨 앞에 합쳐 쓴다**(API 호출 0회). 그래서 지역 사이트의 `🔥 실시간핫딜`
+탭처럼 `deals.json` 하나만 읽는 화면에서도 고할인 29종이 바로 상단에 뜬다.
+`index.html` 은 `deals.json` → `featured.json` 순으로 읽어 **URL·상품명 기준 중복을 제거**하고,
+큐레이션 상품을 기본 정렬 맨 앞에 둔다(구버전 `deals.json` 에는 `featured.json` 이 보충된다).
+
+병합 규칙(2026-12-13 확정)
+- 이미지: `./assets/featured/…` 같은 상대경로는 `https://seosan-info.github.io/hotdeal/assets/featured/…`
+  절대 URL 로 바꿔 넣는다(지역 사이트는 상대경로 이미지를 버리므로).
+- 중복: 같은 상품(`url`·`id`·상품명)이 실시간 목록에도 있으면 **실시간 API 의 `price` 로 덮어쓰고**
+  큐레이션 `originalPrice` 대비 `discount` 를 다시 계산한다(실시간 가격 ≥ 정가면 `discount: 0`·`originalPrice: 0`,
+  할인율이 20% 미만이 돼도 최신 가격을 우선). 실시간 쪽 항목은 빼고 `rocket`·배지·이미지는 큐레이션 카드로 옮긴다.
+- 카운트: `counts.total`·`counts.featured`·`groups` 는 합쳐진 결과로 다시 센다.
+- `featured` 상품의 `asOf`(확인 날짜)는 카드에 `12/13 확인가` 라벨로 표시된다.
+- 수동 재생성(API 없이): `python3 update_deals.py --merge-featured-only` (끄기: `--no-featured`)
+- 검증: `python3 tools/verify_v2.py` (및 `tools/verify_regional.py` — 지역 사이트 탭 확인)
 
 - 수록 기준: **이미 단축 링크(`https://link.coupang.com/a/...`, `lptag=AF3458423`)와 실측 가격·할인율이
   확인된 20% 이상 상품만.** 새 링크가 필요하면 `deeplink API`·`partners.coupang.com` 을 대량 호출하지 말고
@@ -111,7 +125,8 @@ python3 update_deals.py                   # 실제 수집 → deals.json
 - 필드: `name`, `price`, `originalPrice`, `discount`, `image`, `category`, `group`,
   `badges`(`역대급` 은 실제로 역대 최저가로 확인된 것만), `url`, `featured: true`, `featuredRank`(1=맨 위).
 - 이미지: `assets/featured/` 에 400x400 으로 두고 `./assets/featured/…` 상대경로로 참조한다.
-  쿠팡 CDN 썸네일은 공개 URL 을 그대로 써도 된다. 외부 페이지를 긁어 오지 않는다.
+  (배포되는 `deals.json` 안에서는 절대 URL 로 바뀐다.) 쿠팡 CDN 썸네일은 공개 URL 을 그대로 써도 된다.
+  외부 페이지를 긁어 오지 않는다.
 - 추가·수정: `build_featured.py` 의 `LITTLY` / `NOTES` 목록을 고치고 `python3 build_featured.py`
   (이미지가 없으면 내려받아 `assets/featured/` 에 저장하고 `featured.json` 을 다시 만든다).
 - 상품이 품절·가격 변동이면 해당 항목을 지우거나 새 링크·가격으로 바꾼다. 12월 13일 기준 29종(24~70%).

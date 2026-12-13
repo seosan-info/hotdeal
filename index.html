@@ -264,6 +264,7 @@ select.sort{
 .tag.lowest{background:#fdecea;color:#c21d13}
 .tag.hot{background:#fff4e5;color:#b85400}
 .tag.rocket{background:#eaf3ff;color:#1c62c9}
+.tag.confirm{background:#eef6ec;color:#2e6b32;font-weight:800;letter-spacing:-.01em}
 .name{
   margin:0;font-size:13.4px;line-height:1.34;font-weight:700;color:#1e293b;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
@@ -628,11 +629,20 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
     o.group = GROUP_ORDER.indexOf(o.group) >= 0 ? o.group : "기타";
     o.featured = !!isFeatured || !!o.featured;
     o.frank = Number(o.featuredRank) || 999;
+    o.asOf = String(o.asOf || "");
     o._rank = Number(o.rank) || 99;
     o._score = demandScore(o);
     o._class = demandClass(o.name);
     o.off = offOf(o);
     return o;
+  }
+
+  /* 확인가 기준 날짜 — "2026-12-13" → "12/13 확인가". 형식이 아니면 빈 문자열 */
+  function asOfLabel(it) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(it.asOf || ""));
+    if (!m) return "";
+    return "<span class=\"tag confirm\" title=\"" + m[1] + "-" + m[2] + "-" + m[3] +
+      " 확인한 가격입니다\">" + Number(m[2]) + "/" + Number(m[3]) + " 확인가</span>";
   }
 
   function offOf(it) {
@@ -657,8 +667,11 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
         out.push(o);
       }
     }
-    push((fdoc && Array.isArray(fdoc.items)) ? fdoc.items : [], true);
+    /* deals.json 을 먼저 넣는다. 이미 featured.json 을 합친 목록이고, 같은 상품이면
+       deals.json 쪽이 실시간 가격으로 갱신된 값이라 그쪽을 쓴다. featured.json 은
+       deals.json 이 아직 병합 전(구버전)일 때 빠진 큐레이션을 보충하는 역할만 한다. */
     push((doc && Array.isArray(doc.items)) ? doc.items : [], false);
+    push((fdoc && Array.isArray(fdoc.items)) ? fdoc.items : [], true);
     return out;
   }
 
@@ -895,7 +908,7 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
         '<div class="thumb">' + img + rate + "</div>" +
         '<div class="body">' +
           '<h2 class="name">' + name + "</h2>" +
-          '<div class="tags">' + tagHtml(it) + "</div>" +
+          '<div class="tags">' + tagHtml(it) + asOfLabel(it) + "</div>" +
           '<div class="priceRow">' + priceRow + "</div>" +
         "</div>" +
         '<div class="cta">최저가 보기' +

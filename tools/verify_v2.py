@@ -13,10 +13,12 @@ from __future__ import annotations
 import functools
 import http.server
 import json
+import os
 import pathlib
 import socketserver
 import sys
 import threading
+import urllib.request
 
 from playwright.sync_api import sync_playwright
 
@@ -26,6 +28,29 @@ if not (ROOT / "index.html").exists():
 SHOTS = ROOT / "shots"
 PORT = 8412
 failures: list[str] = []
+# 샌드박스처럼 브라우저가 바깥 네트워크로 나가면 죽는 환경용 옵션.
+# 켜면 상품 이미지 같은 외부 요청을 파이톤이 대신 받아 페이지에 넣어 준다(검증하는 이미지 바이트는 동일).
+PROXY_REMOTE = os.environ.get("HOTDEAL_VERIFY_PROXY") == "1"
+_PROXY_CACHE: dict[str, tuple[int, str, bytes]] = {}
+
+
+def proxy_route(route):
+    url = route.request.url
+    if url.startswith(f"http://127.0.0.1:{PORT}") or url.startswith("data:"):
+        route.continue_()
+        return
+    if url not in _PROXY_CACHE:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "hotdeal-verify/2.0"})
+            with urllib.request.urlopen(req, timeout=20) as res:
+                _PROXY_CACHE[url] = (res.status, res.headers.get_content_type(), res.read())
+        except Exception as exc:                      # 404·타임아웃 등은 그대로 실패로 남긴다
+            _PROXY_CACHE[url] = (0, "", str(exc).encode())
+    status, ctype, body = _PROXY_CACHE[url]
+    if status:
+        route.fulfill(status=status, content_type=ctype or "application/octet-stream", body=body)
+    else:
+        route.abort()
 
 
 def serve():
@@ -72,6 +97,8 @@ def main() -> int:
                 page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
                 page.on("pageerror", lambda e: errors.append(str(e)))
                 page.on("requestfailed", lambda r: failed.append(r.url))
+                if PROXY_REMOTE:
+                    page.route("**/*", proxy_route)
                 page.goto(f"http://127.0.0.1:{PORT}/index.html", wait_until="networkidle")
                 page.wait_for_selector(".card", timeout=10000)
                 page.wait_for_timeout(700)
@@ -84,9 +111,22 @@ def main() -> int:
                 check(not imgs, f"이미지 로드 실패 0건 ({imgs[:2]})")
 
                 all_total = int(page.locator("#filterChips .chip").nth(0).inner_text().split("\n")[-1].replace(",", ""))
-                check(all_total >= n_feat,
-                      f"병합 상품 {all_total}개 (큐레이션 {n_feat} + 실시간 {len(deals['items'])}) → 중복 {
-                          n_feat + len(deals['items']) - all_total}건 제거")
+                n_feat_card = page.evaluate("() => document.querySelectorAll('.card.is-feat').length")
+                check(all_total == len(deals["items"]),
+                      f"병합 상품 {all_total}개 = deals.json {len(deals['items'])}개 (featured.json 재추가 중복 없음)")
+                check(n_feat_card == n_feat,
+                      f"큐레이션 카드 {n_feat_card}장 = featured.json {n_feat}종 (중복 카드 0)")
+                asof = page.evaluate("""() => {
+                    const tags=[...document.querySelectorAll('.card .tag.confirm')];
+                    return {n:tags.length, sample:tags.slice(0,2).map(t=>t.textContent),
+                            inFeat:tags.every(t=>t.closest('.card').classList.contains('is-feat'))};
+                }""")
+                check(asof["n"] == n_feat and all("확인가" in s for s in asof["sample"]),
+                      f"'확인가' 날짜 라벨 {asof['n']}장 ({asof['sample']})")
+                check(asof["inFeat"], "'확인가' 라벨은 큐레이션 카드에만")
+                label_over = page.evaluate("""() => [...document.querySelectorAll('.card .tag.confirm')]
+                    .reduce((m,t)=>Math.max(m, Math.ceil(t.getBoundingClientRect().width)), 0)""")
+                check(label_over < 120, f"'확인가' 라벨 폭 {label_over}px (한 줄 유지)")
 
                 # 배너 통계
                 stats = page.evaluate("""() => ({
@@ -197,6 +237,8 @@ def main() -> int:
             print("\n[320px]")
             ctx = browser.new_context(viewport={"width": 320, "height": 640}, locale="ko-KR")
             page = ctx.new_page()
+            if PROXY_REMOTE:
+                page.route("**/*", proxy_route)
             page.goto(f"http://127.0.0.1:{PORT}/index.html", wait_until="networkidle")
             page.wait_for_selector(".card")
             page.wait_for_timeout(400)
