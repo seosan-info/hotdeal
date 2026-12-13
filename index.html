@@ -763,22 +763,31 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
 
   function resetShown() { state.shown = PAGE_SIZE; }
 
+  /* 혜택 필터는 한 번에 1개만. 켜진 칩을 다시 누르면 '전체'로 돌아간다. */
+  function clearBenefit() { state.hot = state.lowest = state.rocket = state.gold = false; }
+  function selectBenefit(key) {
+    var wasOn = !!state[key];
+    clearBenefit();
+    if (!wasOn) state[key] = true;
+    resetShown(); sync();
+  }
+
   function renderChips() {
     chipsFilter.innerHTML = "";
     chipsFilter.appendChild(chip("전체", !state.hot && !state.lowest && !state.rocket && !state.gold, function () {
-      state.hot = state.lowest = state.rocket = state.gold = false; resetShown(); sync(); 
+      clearBenefit(); resetShown(); sync();
     }, { n: items.length }));
     chipsFilter.appendChild(chip("🔥 20%↑ 초특급", state.hot, function () {
-      state.hot = !state.hot; resetShown(); sync();
+      selectBenefit("hot");
     }, { hot: true, n: countBy(function (i) { return i.off >= HOT_MIN; }) }));
     chipsFilter.appendChild(chip("🏷️ 역대급최저", state.lowest, function () {
-      state.lowest = !state.lowest; resetShown(); sync();
+      selectBenefit("lowest");
     }, { n: countBy(isLowest) }));
     chipsFilter.appendChild(chip("📦 로켓배송", state.rocket, function () {
-      state.rocket = !state.rocket; resetShown(); sync();
+      selectBenefit("rocket");
     }, { n: countBy(function (i) { return !!i.rocket; }) }));
     chipsFilter.appendChild(chip("✨ 골드박스", state.gold, function () {
-      state.gold = !state.gold; resetShown(); sync();
+      selectBenefit("gold");
     }, { n: countBy(isGold) }));
 
     var counts = {};
@@ -954,10 +963,8 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
   Array.prototype.forEach.call(document.querySelectorAll(".stat"), function (b) {
     b.addEventListener("click", function () {
       var act = b.getAttribute("data-act");
-      if (act === "hot") state.hot = !state.hot;
-      if (act === "lowest") state.lowest = !state.lowest;
-      if (act === "gold") state.gold = !state.gold;
-      resetShown(); sync();
+      if (act === "hot" || act === "lowest" || act === "gold") selectBenefit(act);
+      else { resetShown(); sync(); }
       var tb = document.querySelector(".toolbar");
       if (tb) window.scrollTo({ top: tb.getBoundingClientRect().top + window.scrollY - 8, behavior: "smooth" });
     });
@@ -987,11 +994,14 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
     var u = new URL(location.href);
     if (u.searchParams.get("q")) { state.q = u.searchParams.get("q"); qEl.value = state.q; clearEl.classList.add("on"); }
     if (u.searchParams.get("c")) state.group = u.searchParams.get("c");
-    if (u.searchParams.get("d")) { var d = parseInt(u.searchParams.get("d"), 10) || 0; if (d >= HOT_MIN) state.hot = true; }
-    if (u.searchParams.get("hot") === "1") state.hot = true;
-    if (u.searchParams.get("low") === "1") state.lowest = true;
-    if (u.searchParams.get("ro") === "1") state.rocket = true;
-    if (u.searchParams.get("gold") === "1") state.gold = true;
+    var wanted = null;
+    if (u.searchParams.get("hot") === "1") wanted = "hot";
+    else if (u.searchParams.get("low") === "1") wanted = "lowest";
+    else if (u.searchParams.get("ro") === "1") wanted = "rocket";
+    else if (u.searchParams.get("gold") === "1") wanted = "gold";
+    else { var d = parseInt(u.searchParams.get("d"), 10) || 0; if (d >= HOT_MIN) wanted = "hot"; }
+    clearBenefit();
+    if (wanted) state[wanted] = true;
     if (u.searchParams.get("s")) { state.sort = u.searchParams.get("s"); sortEl.value = state.sort; }
   })();
 
