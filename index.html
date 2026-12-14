@@ -629,6 +629,8 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
     o.group = GROUP_ORDER.indexOf(o.group) >= 0 ? o.group : "기타";
     o.featured = !!isFeatured || !!o.featured;
     o.frank = Number(o.featuredRank) || 999;
+    o.top = !!o.top;                 /* 맨 위 12칸(골드박스·베스트 6 + 큐레이션 6) */
+    o.trank = Number(o.topRank) || 999;
     o.asOf = String(o.asOf || "");
     o._rank = Number(o.rank) || 99;
     o._score = demandScore(o);
@@ -838,11 +840,14 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
     });
 
     if (state.sort === "rec") {
-      var feat = out.filter(function (i) { return i.featured; })
+      /* deals.json 이 정한 맨 위 12칸(topRank)을 먼저 — 골드박스·베스트 6 + 큐레이션 6 교차 배치 */
+      var pinned = out.filter(function (i) { return i.top; })
+        .sort(function (a, b) { return a.trank - b.trank; });
+      var feat = out.filter(function (i) { return i.featured && !i.top; })
         .sort(function (a, b) { return a.frank - b.frank || b.off - a.off; });
       var rest = out.filter(function (i) { return !i.featured; })
         .sort(function (a, b) { return (b._score - a._score) || (b.off - a.off) || (a._rank - b._rank) || (a.price - b.price); });
-      return feat.concat(spreadDuplicates(rest));
+      return pinned.concat(feat, spreadDuplicates(rest));
     }
     var by = {
       discount: function (a, b) { return b.off - a.off || a.price - b.price; },

@@ -573,10 +573,175 @@ def featured_first(items: list[dict]) -> list[dict]:
     return feats + rest
 
 
+# ------------------------- 맨 위 12개: 골드박스·베스트 6 + 큐레이션 6 (2026-12-15 확정)
+# 실시간핫딜 맨 위는 "매일 바뀌는 골드박스·베스트(생필품·실수요) 6개"와
+# "고정 인기 생필품(큐레이션) 6개"를 교차 배치한다.
+# 새 API 호출은 없다 — 이미 받아 둔 상품 중에서 고르고 순서만 정한다(한도 영향 0).
+TOP_SLOTS = 12              # 맨 위에 노출할 칸 수(지역 사이트 탭도 앞 12개를 그린다)
+TOP_DAILY = 6               # 그중 골드박스·베스트에서 매일 새로 고르는 칸
+TOP_CURATED = 6             # 그중 고정 인기 생필품(큐레이션) 칸
+DAILY_MIN_PRICE = 3000      # 1~2천 원대 초저가 소모품은 맨 위에 올리지 않는다
+DAILY_MAX_PRICE = 60000     # 6만 원 넘는 고가 상품도 맨 위에는 두지 않는다
+DAILY_GROUPS = ("식품·생필품", "생활·주방", "가전·디지털", "출산·유아")
+DAILY_CATEGORIES = ("식품", "로켓프레시", "생활용품", "주방용품", "출산/유아", "가전디지털")
+# 엉뚱한 잡화·장식·전자 액세서리·계절 장식은 맨 위에서 뺀다.
+DAILY_SKIP_WORDS = ("깔창", "슬리퍼", "운동화", "신발", "가제", "손수건", "스티커", "완구",
+                    "장난감", "트리", "방풍비닐", "침대패드", "이불", "쿠션", "거치대", "차량",
+                    "마우스", "키보드", "에어팟", "이어폰", "메모리", "케이블", "충전기", "어댑터",
+                    "고데기", "전기요", "커피머신", "식기세트")
+# 같은 품목이 6칸을 다 차지하지 않도록 품목 분류를 하나씩만 쓴다(위에서부터 먼저 매칭).
+DAILY_CLASS = (
+    ("화장지", r"화장지|키친타월|휴지|티슈"),
+    ("세제", r"세제|세탁"),
+    ("섬유유연제", r"유연제"),
+    ("치약", r"치약"),
+    ("칫솔", r"칫솔"),
+    ("주방세제", r"주방세제|식기세척기"),
+    ("계란", r"계란|대란|특란|달걀|구운란|왕란"),
+    ("우유·유제품", r"우유|요거트|치즈"),
+    ("과일", r"딸기|귤|사과|바나나|포도|과일|베리"),
+    ("채소", r"양파|감자|마늘|대파|양배추|브로콜리|파프리카|버섯|채소|당근|나물|알배기"),
+    ("김·반찬", r"명란|훈제|닭가슴살|흑돼지|불고기|장조림"),
+    ("간편식", r"밥|와플|쿠키|만두|피자|떡"),
+    ("생수·음료", r"생수|샘물|음료|주스|토마토의힘"),
+    ("기저귀·봉투", r"기저귀|매직캔|이지캔|리필봉투|배변|턱받이"),
+    ("주방용품", r"수저|프라이팬|냄비|식기|트레이|도마|주전자"),
+    ("생활용품", r"멀티탭|건전지|전구|수납|정리함"),
+    ("가전소모품", r"필터"),
+    ("소형가전", r"에어프라이어|전자레인지|믹서|블렌더"),
+    ("뷰티", r"로션|크림|클렌징|샴푸"),
+)
+# 회전이 빠른 생필품일수록 맨 위에 (매일 보는 사람이 바로 쓸 수 있는 것)
+DAILY_CLASS_BONUS = {
+    "화장지": 3, "세제": 3, "섬유유연제": 3, "치약": 3, "칫솔": 3, "주방세제": 3,
+    "계란": 3, "우유·유제품": 3, "과일": 3, "채소": 2, "김·반찬": 2,
+    "가전소모품": 2, "생활용품": 1, "주방용품": 1, "소형가전": 1, "생수·음료": 1,
+    "간편식": 1, "기저귀·봉투": 1,
+}
+# 고정 인기 생필품 6종(큐레이션 featured.json). 새 큐레이션이 들어와도 이 6종은 그대로 둔다.
+CURATED_TOP_IDS = (
+    "f-naturelove-baby-detergent",     # 네이쳐러브메레 유아세제 1.3L 8개
+    "f-persil-capsule",                # 퍼실 디스크 캡슐세제 26개입
+    "f-snuggle-softener",              # 스너글 섬유유연제 2.6L 2개
+    "f-2080-toothpaste",               # 2080 잇몸치약 10개
+    "f-pril-dishsoap",                 # 프릴 베이킹소다 주방세제 700ml 2개
+    "f-dahyang-duck",                  # 다향 훈제 오리 슬라이스 600g
+)
+
+
+def daily_class(name: str) -> str:
+    flat = re.sub(r"\s+", "", str(name or ""))
+    for label, pattern in DAILY_CLASS:
+        if re.search(pattern, flat):
+            return label
+    return "기타"
+
+
+def daily_pick_ok(item: dict) -> bool:
+    """골드박스·베스트에서 맨 위 후보로 쓸 수 있는 상품인지(생필품·실수요 + 가격대)."""
+    if item.get("featured"):
+        return False
+    if item.get("source") not in ("goldbox", "best"):
+        return False
+    if item.get("group") not in DAILY_GROUPS:
+        return False
+    if (item.get("category") or "") not in DAILY_CATEGORIES:
+        return False
+    price = int(item.get("price") or 0)
+    if not (DAILY_MIN_PRICE <= price <= DAILY_MAX_PRICE):
+        return False
+    name = str(item.get("name") or "")
+    if any(word in name for word in DAILY_SKIP_WORDS):
+        return False
+    if any(word in name for word in PREMIUM_WORDS):
+        return False
+    if not str(item.get("url") or "").startswith("http"):
+        return False
+    return True
+
+
+def daily_score(item: dict) -> int:
+    """맨 위 후보 점수 — 수요 점수 + 실사용 가격대 + 할인 있음 + 생필품 품목 가중."""
+    score = demand_score(item)
+    price = int(item.get("price") or 0)
+    if 5000 <= price <= 30000:
+        score += 2
+    elif price < 5000:
+        score -= 2
+    if int(item.get("discount") or 0) > 0:
+        score += 2
+    score += DAILY_CLASS_BONUS.get(daily_class(item.get("name")), 0)
+    return score
+
+
+def pick_daily(items: list[dict], n: int = TOP_DAILY, skip_classes=()) -> list[dict]:
+    """골드박스·베스트에서 생필품 6개를 고른다(품목 중복 없이, 점수 높은 순)."""
+    cands = [i for i in items if daily_pick_ok(i)]
+    cands.sort(key=lambda i: (-daily_score(i), -int(i.get("discount") or 0),
+                              int(i.get("price") or 0), str(i.get("name") or "")))
+    out: list[dict] = []
+    used = set(skip_classes)
+    for item in cands:
+        label = daily_class(item.get("name"))
+        if label in used:
+            continue
+        used.add(label)
+        out.append(item)
+        if len(out) >= n:
+            break
+    return out
+
+
+def pick_curated(items: list[dict], n: int = TOP_CURATED) -> list[dict]:
+    """고정 인기 생필품 6종 — 지정한 id 를 먼저, 모자라면 featuredRank 순으로 채운다."""
+    feats = [i for i in items if i.get("featured")]
+    by_id = {str(i.get("id") or ""): i for i in feats}
+    out = [by_id[key] for key in CURATED_TOP_IDS if key in by_id]
+    if len(out) < n:
+        picked = {id(i) for i in out}
+        for item in sorted(feats, key=lambda i: int(i.get("featuredRank") or 999)):
+            if len(out) >= n:
+                break
+            if id(item) in picked:
+                continue
+            out.append(item)
+            picked.add(id(item))
+    return out[:n]
+
+
+def compose_top(items: list[dict]) -> list[dict]:
+    """맨 위 12칸을 '골드박스·베스트 6 + 큐레이션 6' 교차 배치로 다시 세운다.
+
+    각 항목에 top / topRank 를 붙여 hotdeal/index.html 이 그 순서를 그대로 쓰게 하고,
+    지역 사이트 탭은 deals.json 의 items 배열 순서를 그대로 읽으므로 같은 순서가 반영된다.
+    """
+    for item in items:
+        item.pop("top", None)
+        item.pop("topRank", None)
+
+    curated = pick_curated(items)
+    daily = pick_daily(items, skip_classes={daily_class(i.get("name")) for i in curated})
+
+    top: list[dict] = []
+    for idx in range(max(len(daily), len(curated))):
+        if idx < len(daily):
+            top.append(daily[idx])
+        if idx < len(curated):
+            top.append(curated[idx])
+    top = top[:TOP_SLOTS]
+
+    top_ids = {id(i) for i in top}
+    rest = featured_first([i for i in items if id(i) not in top_ids])
+    for rank, item in enumerate(top, 1):
+        item["top"] = True
+        item["topRank"] = rank
+    return top + rest
+
+
 def build_doc(items: list[dict], *, mode: str, api_calls: int, warnings: list[str],
               started: float) -> dict:
     now = now_kst()
-    items = featured_first(items)
+    items = compose_top(items)
     counts, groups = recount(items)
     return {
         "schema": 2,
@@ -787,6 +952,7 @@ def merge_featured_doc(doc: dict, featured_items: list[dict], *, as_of: str = ""
             carried += 1
     stats["carriedFromPrevious"] = carried
 
+    merged = compose_top(merged)
     out["items"] = merged
     out["counts"], out["groups"] = recount(merged)
     out["featured"] = {
@@ -833,13 +999,21 @@ def validate_doc(doc: dict) -> list[str]:
     plain_seen = False
     for idx, item in enumerate(items):
         if item.get("featured"):
+            if item.get("top"):
+                continue          # 맨 위 12칸은 골드박스·베스트와 교차 배치라 예외
             if plain_seen:
                 errs.append(f"items[{idx}] featured 항목이 맨 앞에 있지 않음")
                 break
             if item.get("image") and not str(item["image"]).startswith("https://"):
                 errs.append(f"items[{idx}] featured 이미지가 상대경로: {item.get('image')!r}")
         else:
+            if item.get("top"):
+                continue          # 맨 위 12칸 중 골드박스·베스트 몫
             plain_seen = True
+    # 맨 위 12칸은 비어 있거나 1..12 로 끊김 없이 채워져야 한다.
+    ranks = sorted(int(i.get("topRank") or 0) for i in items if i.get("top"))
+    if ranks and ranks != list(range(1, len(ranks) + 1)):
+        errs.append(f"topRank 가 1..{len(ranks)} 가 아님: {ranks}")
     return errs
 
 
