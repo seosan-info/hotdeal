@@ -845,7 +845,7 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
         .sort(function (a, b) { return a.trank - b.trank; });
       var feat = out.filter(function (i) { return i.featured && !i.top; })
         .sort(function (a, b) { return a.frank - b.frank || b.off - a.off; });
-      var rest = out.filter(function (i) { return !i.featured; })
+      var rest = out.filter(function (i) { return !i.featured && !i.top; })
         .sort(function (a, b) { return (b._score - a._score) || (b.off - a.off) || (a._rank - b._rank) || (a.price - b.price); });
       return pinned.concat(feat, spreadDuplicates(rest));
     }
