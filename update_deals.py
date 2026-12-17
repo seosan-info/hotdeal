@@ -573,13 +573,17 @@ def featured_first(items: list[dict]) -> list[dict]:
     return feats + rest
 
 
-# ------------------------- 맨 위 12개: 골드박스·베스트 6 + 큐레이션 6 (2026-12-15 확정)
+# ------------------------- 맨 위 12개: 골드박스·베스트 6 + 큐레이션 6 (2026-12-17 개정)
 # 실시간핫딜 맨 위는 "매일 바뀌는 골드박스·베스트(생필품·실수요) 6개"와
-# "고정 인기 생필품(큐레이션) 6개"를 교차 배치한다.
+# "고정 인기 생필품(큐레이션) 6개"로 채우되, **할인율 20% 미만 상품은 맨 위에 올리지 않는다**.
+# 쿠팡 오픈 API 는 정가(originalPrice)를 주지 않는 상품이 많아 `best` 의 상당수가 0~4% 로
+# 찍히는데, 그런 상시 정가 상품이 상단을 차지해 "진짜 핫딜이 없다"는 지적을 받아(2026-12-17)
+# 최소 할인율을 걸고, 골드박스·베스트 후보가 모자라면 큐레이션 고할인 상품으로 채운다.
 # 새 API 호출은 없다 — 이미 받아 둔 상품 중에서 고르고 순서만 정한다(한도 영향 0).
 TOP_SLOTS = 12              # 맨 위에 노출할 칸 수(지역 사이트 탭도 앞 12개를 그린다)
 TOP_DAILY = 6               # 그중 골드박스·베스트에서 매일 새로 고르는 칸
 TOP_CURATED = 6             # 그중 고정 인기 생필품(큐레이션) 칸
+DAILY_MIN_DISCOUNT = 20     # 맨 위 후보의 최소 할인율(%). 저할인 best·goldbox 는 상단에서 뺀다
 DAILY_MIN_PRICE = 3000      # 1~2천 원대 초저가 소모품은 맨 위에 올리지 않는다
 DAILY_MAX_PRICE = 60000     # 6만 원 넘는 고가 상품도 맨 위에는 두지 않는다
 DAILY_GROUPS = ("식품·생필품", "생활·주방", "가전·디지털", "출산·유아")
@@ -638,10 +642,13 @@ def daily_class(name: str) -> str:
 
 
 def daily_pick_ok(item: dict) -> bool:
-    """골드박스·베스트에서 맨 위 후보로 쓸 수 있는 상품인지(생필품·실수요 + 가격대)."""
+    """골드박스·베스트에서 맨 위 후보로 쓸 수 있는 상품인지(실수요 + 가격대 + 고할인)."""
     if item.get("featured"):
         return False
     if item.get("source") not in ("goldbox", "best"):
+        return False
+    # 0~4% 짜리 상시 정가 상품(정가 정보가 없어 할인이 찍히지 않은 best)은 맨 위에 올리지 않는다.
+    if int(item.get("discount") or 0) < DAILY_MIN_DISCOUNT:
         return False
     if item.get("group") not in DAILY_GROUPS:
         return False
@@ -661,29 +668,39 @@ def daily_pick_ok(item: dict) -> bool:
 
 
 def daily_score(item: dict) -> int:
-    """맨 위 후보 점수 — 수요 점수 + 실사용 가격대 + 할인 있음 + 생필품 품목 가중."""
+    """맨 위 후보 점수 — 수요 점수 + 할인율 단계 가점 + 실사용 가격대 + 생필품 품목 가중."""
     score = demand_score(item)
     price = int(item.get("price") or 0)
     if 5000 <= price <= 30000:
         score += 2
     elif price < 5000:
         score -= 2
-    if int(item.get("discount") or 0) > 0:
-        score += 2
+    # 예전에는 '할인이 있으면 +2' 였는데, 1% 할인과 50% 할인이 같은 점수를 받아 저할인이 상단에 섞였다.
+    disc = int(item.get("discount") or 0)
+    if disc >= 50:
+        score += 10
+    elif disc >= 40:
+        score += 8
+    elif disc >= 30:
+        score += 6
+    elif disc >= 20:
+        score += 4
     score += DAILY_CLASS_BONUS.get(daily_class(item.get("name")), 0)
     return score
 
 
 def pick_daily(items: list[dict], n: int = TOP_DAILY, skip_classes=()) -> list[dict]:
-    """골드박스·베스트에서 생필품 6개를 고른다(품목 중복 없이, 점수 높은 순)."""
+    """골드박스·베스트에서 생필품 6개를 고른다(할인율 높은 순, 품목 중복 없이)."""
     cands = [i for i in items if daily_pick_ok(i)]
-    cands.sort(key=lambda i: (-daily_score(i), -int(i.get("discount") or 0),
+    # 할인율 내림차순이 1순위 — 같은 할인율이면 daily_score(수요·품목) 로 줄을 세운다.
+    cands.sort(key=lambda i: (-int(i.get("discount") or 0), -daily_score(i),
                               int(i.get("price") or 0), str(i.get("name") or "")))
     out: list[dict] = []
     used = set(skip_classes)
     for item in cands:
         label = daily_class(item.get("name"))
-        if label in used:
+        # '기타' 는 품목 분류가 안 된 다른 상품들이라 여러 칸을 쓸 수 있게 둔다(고할인 후보가 적은 날 대비).
+        if label != "기타" and label in used:
             continue
         used.add(label)
         out.append(item)
@@ -692,9 +709,47 @@ def pick_daily(items: list[dict], n: int = TOP_DAILY, skip_classes=()) -> list[d
     return out
 
 
+def pick_top_fill(items: list[dict], taken_ids: set, need: int, skip_classes=()) -> list[dict]:
+    """골드박스·베스트 고할인 후보가 모자랄 때 큐레이션(featured) 고할인 순으로 맨 위 칸을 채운다.
+
+    상단 12칸을 비우거나 저할인 상품으로 메우는 대신, 이미 확인된 고할인 큐레이션으로 채워
+    "맨 위는 전부 진짜 핫딜" 이 되게 한다. 새 API 호출은 없다(호출 0회).
+    """
+    if need <= 0:
+        return []
+    cands = [i for i in items
+             if i.get("featured") and id(i) not in taken_ids
+             and int(i.get("discount") or 0) >= DAILY_MIN_DISCOUNT
+             and str(i.get("url") or "").startswith("http")]
+    cands.sort(key=lambda i: (-int(i.get("discount") or 0), int(i.get("featuredRank") or 999),
+                              int(i.get("price") or 0), str(i.get("name") or "")))
+    out: list[dict] = []
+    used = set(skip_classes)
+    brands: set[str] = set()
+    for item in cands:
+        if len(out) >= need:
+            break
+        label = daily_class(item.get("name"))
+        if label != "기타" and label in used:
+            continue
+        name = str(item.get("name") or "").strip()
+        brand = re.sub(r"[^0-9A-Za-z가-힣]", "", name.split(" ")[0]) if name else ""
+        if brand and brand in brands:
+            continue                  # 같은 브랜드 상품이 맨 위를 여러 칸 차지하지 않도록
+        used.add(label)
+        if brand:
+            brands.add(brand)
+        out.append(item)
+    return out
+
+
 def pick_curated(items: list[dict], n: int = TOP_CURATED) -> list[dict]:
-    """고정 인기 생필품 6종 — 지정한 id 를 먼저, 모자라면 featuredRank 순으로 채운다."""
-    feats = [i for i in items if i.get("featured")]
+    """고정 인기 생필품 6종 — 지정한 id 를 먼저, 모자라면 featuredRank 순으로 채운다.
+
+    실시간 가격 확인으로 할인율이 20% 아래로 내려간 큐레이션은 맨 위에 올리지 않는다.
+    """
+    feats = [i for i in items if i.get("featured")
+             and int(i.get("discount") or 0) >= DAILY_MIN_DISCOUNT]
     by_id = {str(i.get("id") or ""): i for i in feats}
     out = [by_id[key] for key in CURATED_TOP_IDS if key in by_id]
     if len(out) < n:
@@ -710,8 +765,11 @@ def pick_curated(items: list[dict], n: int = TOP_CURATED) -> list[dict]:
 
 
 def compose_top(items: list[dict]) -> list[dict]:
-    """맨 위 12칸을 '골드박스·베스트 6 + 큐레이션 6' 교차 배치로 다시 세운다.
+    """맨 위 12칸을 다시 세운다 — 실시간 고할인 + 고정 큐레이션, 할인율 내림차순.
 
+    · 실시간(골드박스·베스트)은 할인율 20% 이상만 올리고(daily_pick_ok), 모자라면
+      큐레이션 고할인 순으로 채운다(pick_top_fill) — 0~4% 저할인 상품은 맨 위에 남지 않는다.
+    · 칸의 구성은 그대로 6(실시간)+6(고정 생필품)이고, 순서만 할인율 높은 순으로 잡는다.
     각 항목에 top / topRank 를 붙여 hotdeal/index.html 이 그 순서를 그대로 쓰게 하고,
     지역 사이트 탭은 deals.json 의 items 배열 순서를 그대로 읽으므로 같은 순서가 반영된다.
     """
@@ -721,13 +779,15 @@ def compose_top(items: list[dict]) -> list[dict]:
 
     curated = pick_curated(items)
     daily = pick_daily(items, skip_classes={daily_class(i.get("name")) for i in curated})
+    if len(daily) < TOP_DAILY:
+        taken = {id(i) for i in daily + curated}
+        daily += pick_top_fill(items, taken, TOP_DAILY - len(daily),
+                               skip_classes={daily_class(i.get("name")) for i in curated + daily})
 
-    top: list[dict] = []
-    for idx in range(max(len(daily), len(curated))):
-        if idx < len(daily):
-            top.append(daily[idx])
-        if idx < len(curated):
-            top.append(curated[idx])
+    top = daily + curated
+    # 할인율 내림차순 — 같은 할인율이면 매일 바뀌는 실시간 딜을 먼저, 그다음 가격·이름 순.
+    top.sort(key=lambda i: (-int(i.get("discount") or 0), 1 if i.get("featured") else 0,
+                            int(i.get("price") or 0), str(i.get("name") or "")))
     top = top[:TOP_SLOTS]
 
     top_ids = {id(i) for i in top}
@@ -1176,6 +1236,37 @@ def selftest() -> int:
     assert again_a["price"] == 12000 and again_a["discount"] == 60 and "골드박스" in again_a["badges"], again_a
     assert again_a["asOf"] == "2026-12-13", again_a["asOf"]      # 이어받은 가격의 확인 날짜 유지
     assert again_b["price"] == 13000 and again_b["discount"] == 0, again_b
+
+    # ---- 맨 위 12칸: 할인율 20% 미만 best·골드박스는 상단에서 빠지고, 모자라면 큐레이션으로 채운다
+    def _mk(iid, name, disc, price, source, featured=False, frank=999):
+        return {"id": iid, "name": name, "price": price,
+                "originalPrice": int(price / (1 - disc / 100)) if disc else 0,
+                "discount": disc, "image": "https://x/%s.jpg" % iid, "category": "식품",
+                "group": "식품·생필품", "badges": ["골드박스"] if source == "goldbox" else [],
+                "rocket": True, "freeShipping": True, "source": source, "rank": 1,
+                "url": "https://link.coupang.com/a/%s" % iid,
+                "featured": featured, "featuredRank": frank}
+
+    brands_top = ["가나", "다라", "마바", "사아", "자차", "카타", "파하", "거너",
+                  "더러", "머버", "서어", "저저", "처처", "커커"]
+    top_pool = [
+        _mk("b-low1", "서울우유 요거트", 4, 7180, "best"),       # 저할인 best — 상단 제외
+        _mk("b-low2", "곰곰 구운란", 0, 10700, "best"),          # 정가 정보 없음 — 상단 제외
+        _mk("g-low", "폴딩 수납박스", 1, 18800, "goldbox"),      # 저할인 골드박스 — 상단 제외
+        _mk("b-hot", "국내산 백오이", 43, 3980, "best"),         # 진짜 핫딜 — 상단 유지
+        _mk("g-mid", "알뜰 세탁세제 리필", 25, 12900, "goldbox"),  # 20% 이상 골드박스 — 상단 유지
+    ] + [_mk("f-t%02d" % n, "%s 상품" % b, disc, 9000 + n * 100, "best", featured=True, frank=n)
+         for n, (b, disc) in enumerate(zip(brands_top, [70, 68, 66, 64, 62, 60, 58, 56, 54, 52,
+                                                        50, 48, 46, 44]), 1)]
+    top_doc = compose_top(top_pool)
+    top_ids = [i["id"] for i in top_doc if i.get("top")]
+    assert len(top_ids) == TOP_SLOTS, (len(top_ids), top_ids)
+    assert [int(i["topRank"]) for i in top_doc if i.get("top")] == list(range(1, TOP_SLOTS + 1)), top_ids
+    assert all(int(i["discount"]) >= DAILY_MIN_DISCOUNT for i in top_doc if i.get("top")), \
+        [(i["id"], i["discount"]) for i in top_doc if i.get("top")]
+    for low_id in ("b-low1", "b-low2", "g-low"):
+        assert low_id not in top_ids, (low_id, top_ids)
+    assert "b-hot" in top_ids and "g-mid" in top_ids, top_ids
     log("셀프테스트 통과")
     return 0
 
