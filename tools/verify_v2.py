@@ -142,11 +142,15 @@ def main() -> int:
                 check(stats["banner"].find("20% 이상 초특급") >= 0, f"배너 문구 '{stats['banner']}'")
                 check(stats["rail"] == 10 and not stats["railHidden"], f"급하락 레일 {stats['rail']}장")
 
-                # 기본 정렬: 큐레이션이 위, 할인율 내림차순
-                first = page.eval_on_selector_all(".card", "els => els.slice(0,10).map(e => ({d:+e.dataset.discount, f:e.classList.contains('is-feat')}))")
-                check(all(x["f"] for x in first[:8]), f"상단 8장 모두 큐레이션 ({[x['f'] for x in first]})")
-                check([x["d"] for x in first] == sorted([x["d"] for x in first], reverse=True),
-                      f"기본 정렬 할인율 내림차순 ({[x['d'] for x in first]})")
+                # 기본 정렬: 맨 위 12칸 = deals.json topRank 순서(실수요 생활용품, KST 날짜 시드 일일 회전)
+                top_items = sorted((i for i in deals["items"] if i.get("top")), key=lambda i: i["topRank"])
+                first_ids = page.eval_on_selector_all(".card", "els => els.slice(0,12).map(e => e.dataset.id)")
+                check(len(top_items) == 12 and first_ids == [i["id"] for i in top_items],
+                      f"상단 12장 = deals.json topRank 순서 (topDay {deals.get('topDay')}, {first_ids[:2]}…)")
+                bad_top = [i["name"] for i in top_items
+                           if i["discount"] < 20
+                           and not (i["discount"] == 0 and not i.get("featured") and i.get("source") in ("goldbox", "best"))]
+                check(not bad_top, f"상단 할인 기준(확인된 할인은 20%↑ · 실시간 0% 미상 허용) {bad_top[:2]}")
 
                 # 10% 미만 배지 숨김 (더 보기로 전체를 펼친 뒤 확인)
                 while not page.locator("#more").is_hidden():
