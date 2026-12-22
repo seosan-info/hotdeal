@@ -140,7 +140,7 @@ def main() -> int:
                 check(stats["hot"] >= 20, f"배너 초특급 {stats['hot']}개")
                 check(stats["low"] >= 3, f"배너 역대급최저 {stats['low']}개")
                 check(stats["banner"].find("20% 이상 초특급") >= 0, f"배너 문구 '{stats['banner']}'")
-                check(stats["rail"] == 10 and not stats["railHidden"], f"급하락 레일 {stats['rail']}장")
+                check(4 <= stats["rail"] <= 10 and not stats["railHidden"], f"급하락 레일 {stats['rail']}장(상단 생활용품 고할인)")
 
                 # 기본 정렬: 맨 위 12칸 = deals.json topRank 순서(실수요 생활용품, KST 날짜 시드 일일 회전)
                 top_items = sorted((i for i in deals["items"] if i.get("top")), key=lambda i: i["topRank"])

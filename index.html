@@ -740,9 +740,13 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
     });
   }
 
-  /* ── 급하락 TOP 10 레일 ───────────────────────────────── */
+  /* ── 급하락 TOP 레일 ─────────────────────────────────── */
   function renderRail() {
-    var pool = items.filter(function (i) { return i.featured && i.off >= HOT_MIN; });
+    /* 맨 위 12칸(topRank) 중 할인율 20%↑ 생활용품 — 페이지 맨 위 레일도 상단과 같은 날짜 회전을 따른다 */
+    var pool = items.filter(function (i) { return i.top && i.off >= HOT_MIN; });
+    if (pool.length < 4) {
+      pool = items.filter(function (i) { return i.featured && i.off >= HOT_MIN; });
+    }
     if (pool.length < 4) {
       pool = items.filter(function (i) { return i.off >= HOT_MIN; }).slice().sort(function (a, b) { return b.off - a.off; });
     }
