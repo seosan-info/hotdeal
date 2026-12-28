@@ -6,7 +6,7 @@
   2) 카테고리별 베스트  GET  .../v1/products/bestcategories/{categoryId}
   3) 쿠팡PL            GET  .../v1/products/coupangPL
 링크
-  4) 딥링크            POST .../v1/deeplink   → 덕환 님(lptag=AF3458423) 단축 링크
+  4) 딥링크            POST .../v1/deeplink   → 덕환 님(lptag=AF3458423, subId=site) 단축 링크
 고할인 큐레이션
   · 같은 디렉터리에 featured.json(감자 측이 확인한 20%↑ 단축 링크 목록)이 있으면
     저장 직전에 items 맨 앞에 함친다. 이 함침은 쿠팡 API 를 한 번도 부르지 않는다.
@@ -26,6 +26,8 @@
   · 딥링크 변환은 실행당 최대 40개(20개씩 2배치, API 상한 20개)만 하고, 이미 변환된 링크는 cache.json 과
     직전 deals.json 의 url 을 재사용해 다시 요청하지 않는다.
   · API 키는 환경변수에서만 읽고 stdout·파일 어디에도 남기지 않는다.
+  · 유입 출처 분리: 신규 링크 발급 요청에만 채널 ID subId="site" 를 붙인다(상품 조회 query +
+    딥링크 body). 이미 발급된 링크(cache.json·직전 deals.json)는 재발급하지 않고 재사용한다.
 
 사용
   python update_deals.py                       # 실제 수집 → deals.json
@@ -70,6 +72,10 @@ OPENAPI = "/v2/providers/affiliate_open_api/apis/openapi"
 PRODUCT_PATHS = (f"{OPENAPI}/v1/products/{{ep}}", f"{OPENAPI}/products/{{ep}}")
 DEEPLINK_PATHS = (f"{OPENAPI}/v1/deeplink", f"{OPENAPI}/deeplink")
 LPTAG = "AF3458423"
+# 쿠팡 파트너스 계정(AF3458423) 안의 유입 출처 분리용 채널 ID(subId).
+# 생활정보 사이트(hotdeal/deals.json)용 신규 링크부터 붙인다. 기존 발급 링크(cache.json)는
+# 재발급하지 않고 그대로 재사용한다. 환경변수 COUPANG_SUB_ID 로 덮어쓸 수 있다.
+SUB_ID = "site"
 
 UA = "hotdeal-deals/2.0 (+https://seosan-info.github.io/hotdeal/)"
 
@@ -190,7 +196,7 @@ class BudgetExceeded(ApiError):
 class CoupangAPI:
     """쿠팡 파트너스 오픈 API 클라이언트 (HMAC-SHA256 / CEA)."""
 
-    def __init__(self, access: str, secret: str, budget: int = 24, sub_id: str = ""):
+    def __init__(self, access: str, secret: str, budget: int = 24, sub_id: str = SUB_ID):
         self.access = access
         self.secret = secret
         self.budget = budget
@@ -1205,6 +1211,42 @@ def selftest() -> int:
     assert pid_of("https://www.coupang.com/vp/products/123456?x=1") == "123456"
     assert pid_of("https://www.coupang.com/vp/products/123456/") == "123456"
 
+    # ---- subId: 신규 딥링크·상품 조회 요청에 채널 ID(site)가 붙는다(네트워크 0회)
+    api_site = CoupangAPI("a", "b", budget=5)
+    assert api_site.sub_id == SUB_ID == "site", api_site.sub_id
+    seen: list[tuple] = []
+
+    def _capture(method, path, query="", body=None, tries=2):
+        seen.append((method, path, query, body))
+        if path.endswith("/deeplink"):
+            return {"rCode": "0", "data": [
+                {"originalUrl": "https://www.coupang.com/vp/products/111",
+                 "shortenUrl": "https://link.coupang.com/a/site111"}]}
+        return {"rCode": "0", "data": [
+            {"productId": 111, "productName": "x", "productPrice": 1000}]}
+
+    api_site._request = _capture  # type: ignore[method-assign]
+    api_site.goldbox()
+    assert seen[-1][0] == "GET" and seen[-1][1].endswith("/products/goldbox"), seen[-1]
+    assert "subId=site" in seen[-1][2].split("&"), seen[-1][2]
+    api_site.best(1012)
+    assert seen[-1][1].endswith("/products/bestcategories/1012"), seen[-1]
+    assert "subId=site" in seen[-1][2].split("&"), seen[-1][2]
+    api_site.coupang_pl()
+    assert seen[-1][1].endswith("/products/coupangPL"), seen[-1]
+    assert "subId=site" in seen[-1][2].split("&"), seen[-1][2]
+    api_site._deeplink_tpl = DEEPLINK_PATHS[0]
+    assert api_site.deeplink([("111", "")]) == {"111": "https://link.coupang.com/a/site111"}
+    d_method, d_path, d_query, d_body = seen[-1]
+    assert d_method == "POST" and d_path.endswith("/v1/deeplink") and d_query == "", seen[-1]
+    assert d_body == {"coupangUrls": ["https://www.coupang.com/vp/products/111"], "subId": "site"}, d_body
+    # opt-out(빈 sub_id)이면 subId 가 붙지 않는다(예전 동작 유지)
+    api_off = CoupangAPI("a", "b", budget=5, sub_id="")
+    api_off._request = _capture  # type: ignore[method-assign]
+    api_off._deeplink_tpl = DEEPLINK_PATHS[0]
+    api_off.deeplink([("111", "")])
+    assert "subId" not in seen[-1][2] and "subId" not in seen[-1][3], seen[-1]
+
     fake = CoupangAPI("a", "b", budget=5)
     fake._deeplink_batch = lambda path, pairs, depth=0: {p: f"https://link.coupang.com/a/{p}" for p, _ in pairs}  # type: ignore
     assert fake.deeplink([("111", "")]) == {"111": "https://link.coupang.com/a/111"}, "딥링크 배치 파싱 실패"
@@ -1451,8 +1493,9 @@ def main(argv: list[str] | None = None) -> int:
         log("  · 로컬 UI 점검만 하려면: python update_deals.py --mock")
         return 3
 
-    api = CoupangAPI(access, secret, budget=args.max_calls,
-                     sub_id=os.environ.get("COUPANG_SUB_ID", ""))
+    sub_id = os.environ.get("COUPANG_SUB_ID", "").strip() or SUB_ID
+    log(f"쿠팡 파트너스 채널 subId: {sub_id}")
+    api = CoupangAPI(access, secret, budget=args.max_calls, sub_id=sub_id)
     if cache["api"].get("productPath"):
         api._product_tpl = cache["api"]["productPath"]
     if cache["api"].get("deeplinkPath"):
