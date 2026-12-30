@@ -7,32 +7,32 @@
  },
  "mode": "live",
  "source": "coupang-partners-open-api",
- "generatedAt": "2026-12-31T04:08:32+09:00",
- "updatedAt": "2026-12-31T04:08:32+09:00",
- "updatedLabel": "2026년 12월 31일 04:08",
+ "generatedAt": "2026-12-31T06:55:02+09:00",
+ "updatedAt": "2026-12-31T06:55:02+09:00",
+ "updatedLabel": "2026년 12월 31일 06:55",
  "topDay": "2026-12-31",
  "counts": {
-  "total": 106,
-  "goldbox": 23,
+  "total": 107,
+  "goldbox": 24,
   "coupangPL": 0,
   "best": 54,
   "bestPrice": 5,
   "featured": 29
  },
  "groups": {
-  "식품·생필품": 26,
-  "생활·주방": 22,
-  "가전·디지털": 24,
+  "식품·생필품": 27,
+  "생활·주방": 23,
+  "가전·디지털": 23,
   "패션·뷰티": 5,
-  "출산·유아": 22,
+  "출산·유아": 21,
   "스포츠·레저": 1,
   "취미·도서": 0,
   "여행": 0,
-  "기타": 6
+  "기타": 7
  },
  "warnings": [],
  "apiCalls": 5,
- "elapsedSec": 7.8,
+ "elapsedSec": 7.1,
  "items": [
   {
    "id": "f-snuggle-softener",
@@ -56,26 +56,6 @@
    "topRank": 1
   },
   {
-   "id": "8466035420",
-   "name": "리벤스 유아용 시그니처 블루 도톰한 엠보싱 물티슈 캡형",
-   "price": 12150,
-   "originalPrice": 0,
-   "discount": 0,
-   "image": "https://img5c.coupangcdn.com/image/retail/images/610673361514927-81cf383f-8b0c-4912-a8d3-b9b86473c95e.jpg",
-   "category": "출산/유아",
-   "group": "출산·유아",
-   "badges": [
-    "골드박스"
-   ],
-   "rocket": true,
-   "freeShipping": false,
-   "source": "goldbox",
-   "rank": 3,
-   "url": "https://link.coupang.com/a/jtHf6mS9zE",
-   "top": true,
-   "topRank": 2
-  },
-  {
    "id": "f-jordan-toothbrush",
    "name": "조르단 스텝 1단계 영유아칫솔 6개",
    "price": 13900,
@@ -94,7 +74,7 @@
    "linkSource": "litt.ly",
    "featuredRank": 26,
    "top": true,
-   "topRank": 3
+   "topRank": 2
   },
   {
    "id": "9594074850",
@@ -102,7 +82,7 @@
    "price": 12900,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://image7.coupangcdn.com/image/retail/images/41338927163913-27c96d0b-2313-43b2-bec6-75c0421658a4.jpg",
+   "image": "https://image1.coupangcdn.com/image/retail/images/41338927163913-27c96d0b-2313-43b2-bec6-75c0421658a4.jpg",
    "category": "생활용품",
    "group": "생활·주방",
    "badges": [
@@ -111,10 +91,10 @@
    "rocket": true,
    "freeShipping": false,
    "source": "goldbox",
-   "rank": 24,
+   "rank": 22,
    "url": "https://link.coupang.com/a/jTmCA51z9U",
    "top": true,
-   "topRank": 4
+   "topRank": 3
   },
   {
    "id": "f-2080-toothpaste",
@@ -135,7 +115,7 @@
    "linkSource": "litt.ly",
    "featuredRank": 21,
    "top": true,
-   "topRank": 5
+   "topRank": 4
   },
   {
    "id": "8366355412",
@@ -143,7 +123,7 @@
    "price": 14600,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://img3a.coupangcdn.com/image/retail/images/2024/06/19/17/6/d5eb7c62-d505-418c-9304-fe55417d3066.jpg",
+   "image": "https://img5a.coupangcdn.com/image/retail/images/2024/06/19/17/6/d5eb7c62-d505-418c-9304-fe55417d3066.jpg",
    "category": "출산/유아",
    "group": "출산·유아",
    "badges": [],
@@ -153,7 +133,7 @@
    "rank": 1,
    "url": "https://link.coupang.com/a/joElZrPN6W",
    "top": true,
-   "topRank": 6
+   "topRank": 5
   },
   {
    "id": "9219436965",
@@ -161,7 +141,7 @@
    "price": 15900,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://image10.coupangcdn.com/image/retail/images/2026/04/07/11/0/7fb0e825-fcba-4725-b9e1-56d1ae6cb2d2.jpg",
+   "image": "https://image3.coupangcdn.com/image/retail/images/2026/04/07/11/0/7fb0e825-fcba-4725-b9e1-56d1ae6cb2d2.jpg",
    "category": "생활용품",
    "group": "생활·주방",
    "badges": [
@@ -170,8 +150,28 @@
    "rocket": true,
    "freeShipping": false,
    "source": "goldbox",
-   "rank": 8,
+   "rank": 9,
    "url": "https://link.coupang.com/a/jUnwyaHYD6",
+   "top": true,
+   "topRank": 6
+  },
+  {
+   "id": "8274844249",
+   "name": "코멧 천연펄프 키친타올 2겹 200매",
+   "price": 7740,
+   "originalPrice": 0,
+   "discount": 0,
+   "image": "https://img4c.coupangcdn.com/image/retail/images/888265d9-951f-4b79-aa10-24f9cc333bd24708900332147694073.png",
+   "category": "생활용품",
+   "group": "생활·주방",
+   "badges": [
+    "골드박스"
+   ],
+   "rocket": true,
+   "freeShipping": false,
+   "source": "goldbox",
+   "rank": 21,
+   "url": "https://link.coupang.com/a/jugR6F2c2K",
    "top": true,
    "topRank": 7
   },
@@ -181,7 +181,7 @@
    "price": 7750,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://image8.coupangcdn.com/image/retail/images/721466810230422-d8e2c2ef-cceb-4f49-bd3c-e902634b65be.jpg",
+   "image": "https://image9.coupangcdn.com/image/retail/images/721466810230422-d8e2c2ef-cceb-4f49-bd3c-e902634b65be.jpg",
    "category": "뷰티",
    "group": "패션·뷰티",
    "badges": [
@@ -190,7 +190,7 @@
    "rocket": true,
    "freeShipping": false,
    "source": "goldbox",
-   "rank": 21,
+   "rank": 18,
    "url": "https://link.coupang.com/a/jUnwykThJY",
    "top": true,
    "topRank": 8
@@ -222,7 +222,7 @@
    "price": 5000,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://image3.coupangcdn.com/image/retail/images/1660945635374858-f61b1639-c757-47b3-b871-e79d1d8e1043.jpg",
+   "image": "https://image14.coupangcdn.com/image/retail/images/1660945635374858-f61b1639-c757-47b3-b871-e79d1d8e1043.jpg",
    "category": "출산/유아",
    "group": "출산·유아",
    "badges": [],
@@ -558,14 +558,17 @@
    "category": "가전디지털",
    "group": "가전·디지털",
    "badges": [],
-   "rocket": false,
+   "rocket": true,
    "freeShipping": false,
    "source": "featured",
    "url": "https://link.coupang.com/a/jphOuRAAc8",
    "featured": true,
-   "asOf": "2026-12-13",
+   "asOf": "2026-12-31",
    "linkSource": "threads-notes",
-   "featuredRank": 18
+   "featuredRank": 18,
+   "apiPrice": 11900,
+   "priceSource": "live-api",
+   "apiId": "4947594003"
   },
   {
    "id": "f-paperplane-boots",
@@ -725,7 +728,7 @@
    "price": 14900,
    "originalPrice": 22900,
    "discount": 35,
-   "image": "https://image14.coupangcdn.com/image/retail/images/332503931794484-49256978-14ce-4fae-9aec-e589ba325fc5.png",
+   "image": "https://static.coupangcdn.com/image/retail/images/332503931794484-49256978-14ce-4fae-9aec-e589ba325fc5.png",
    "category": "생활용품",
    "group": "생활·주방",
    "badges": [
@@ -734,7 +737,7 @@
    "rocket": true,
    "freeShipping": false,
    "source": "goldbox",
-   "rank": 15,
+   "rank": 12,
    "url": "https://link.coupang.com/a/jphOoRqc56"
   },
   {
@@ -743,7 +746,7 @@
    "price": 15710,
    "originalPrice": 16010,
    "discount": 2,
-   "image": "https://img4a.coupangcdn.com/image/retail/images/300294034525489-427d40bb-6c0a-4d07-a5d0-f6410a6a9c47.jpg",
+   "image": "https://img5c.coupangcdn.com/image/retail/images/300294034525489-427d40bb-6c0a-4d07-a5d0-f6410a6a9c47.jpg",
    "category": "식품",
    "group": "식품·생필품",
    "badges": [
@@ -752,26 +755,8 @@
    "rocket": true,
    "freeShipping": false,
    "source": "goldbox",
-   "rank": 9,
+   "rank": 8,
    "url": "https://link.coupang.com/a/jpWEGBqUV2"
-  },
-  {
-   "id": "6955197525",
-   "name": "코카콜라 제로 무라벨",
-   "price": 22270,
-   "originalPrice": 22300,
-   "discount": 0,
-   "image": "https://img5a.coupangcdn.com/image/retail/images/1215230169720243-43a16bc2-7293-4620-abbb-da17a2b73c1f.jpg",
-   "category": "식품",
-   "group": "식품·생필품",
-   "badges": [
-    "골드박스"
-   ],
-   "rocket": true,
-   "freeShipping": false,
-   "source": "goldbox",
-   "rank": 1,
-   "url": "https://link.coupang.com/a/jsBIGKnciW"
   },
   {
    "id": "7447842898",
@@ -779,7 +764,7 @@
    "price": 12900,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://image5.coupangcdn.com/image/retail/images/80870368036782-dc973a90-7102-44fc-9689-b902862ddd29.jpg",
+   "image": "https://image10.coupangcdn.com/image/retail/images/80870368036782-dc973a90-7102-44fc-9689-b902862ddd29.jpg",
    "category": "식품",
    "group": "식품·생필품",
    "badges": [
@@ -788,7 +773,7 @@
    "rocket": true,
    "freeShipping": false,
    "source": "goldbox",
-   "rank": 5,
+   "rank": 3,
    "url": "https://link.coupang.com/a/jugR57GKiW"
   },
   {
@@ -797,7 +782,7 @@
    "price": 15210,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://image12.coupangcdn.com/image/vendor_inventory/6a01/dcac8824d3b81d7880570616aa7c7468be11327a5597fcd32a06c1adc8cc.jpg",
+   "image": "https://image14.coupangcdn.com/image/vendor_inventory/6a01/dcac8824d3b81d7880570616aa7c7468be11327a5597fcd32a06c1adc8cc.jpg",
    "category": "식품",
    "group": "식품·생필품",
    "badges": [
@@ -806,26 +791,8 @@
    "rocket": true,
    "freeShipping": false,
    "source": "goldbox",
-   "rank": 13,
+   "rank": 7,
    "url": "https://link.coupang.com/a/jUnwydKZDE"
-  },
-  {
-   "id": "8245804744",
-   "name": "씨그램 라임 무라벨",
-   "price": 13650,
-   "originalPrice": 0,
-   "discount": 0,
-   "image": "https://image2.coupangcdn.com/image/vendor_inventory/image_audit/prod/1c4a74cd-b031-4c25-a93d-ba1079f489d0_fixing_v2.png",
-   "category": "식품",
-   "group": "식품·생필품",
-   "badges": [
-    "골드박스"
-   ],
-   "rocket": true,
-   "freeShipping": false,
-   "source": "goldbox",
-   "rank": 17,
-   "url": "https://link.coupang.com/a/jUnwyhxCCq"
   },
   {
    "id": "8106610010",
@@ -833,7 +800,7 @@
    "price": 14500,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://image5.coupangcdn.com/image/retail/images/2024/10/11/16/3/daa148e2-48b4-4aa4-9ddd-50d1b397634e.jpg",
+   "image": "https://image9.coupangcdn.com/image/retail/images/2024/10/11/16/3/daa148e2-48b4-4aa4-9ddd-50d1b397634e.jpg",
    "category": "주방용품",
    "group": "생활·주방",
    "badges": [
@@ -842,8 +809,26 @@
    "rocket": true,
    "freeShipping": false,
    "source": "goldbox",
-   "rank": 19,
+   "rank": 14,
    "url": "https://link.coupang.com/a/jTmCA0fLgG"
+  },
+  {
+   "id": "8245804744",
+   "name": "씨그램 라임 무라벨",
+   "price": 13650,
+   "originalPrice": 0,
+   "discount": 0,
+   "image": "https://image11.coupangcdn.com/image/vendor_inventory/image_audit/prod/1c4a74cd-b031-4c25-a93d-ba1079f489d0_fixing_v2.png",
+   "category": "식품",
+   "group": "식품·생필품",
+   "badges": [
+    "골드박스"
+   ],
+   "rocket": true,
+   "freeShipping": false,
+   "source": "goldbox",
+   "rank": 16,
+   "url": "https://link.coupang.com/a/jUnwyhxCCq"
   },
   {
    "id": "5774110097",
@@ -851,7 +836,25 @@
    "price": 11700,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://image6.coupangcdn.com/image/retail/images/120355374117593-2dd523a5-86ef-4934-af77-a91439a2b936.jpg",
+   "image": "https://img4a.coupangcdn.com/image/retail/images/120355374117593-2dd523a5-86ef-4934-af77-a91439a2b936.jpg",
+   "category": "식품",
+   "group": "식품·생필품",
+   "badges": [
+    "골드박스"
+   ],
+   "rocket": true,
+   "freeShipping": false,
+   "source": "goldbox",
+   "rank": 24,
+   "url": "https://link.coupang.com/a/jUAWtzaMDY"
+  },
+  {
+   "id": "7234890895",
+   "name": "어메이징오트 언스위트",
+   "price": 13900,
+   "originalPrice": 0,
+   "discount": 0,
+   "image": "https://image1.coupangcdn.com/image/retail/images/46206377742990-92eeda4d-63de-4f44-ace0-6980a840b222.jpg",
    "category": "식품",
    "group": "식품·생필품",
    "badges": [
@@ -861,7 +864,7 @@
    "freeShipping": false,
    "source": "goldbox",
    "rank": 25,
-   "url": "https://link.coupang.com/a/jUAWtzaMDY"
+   "url": "https://link.coupang.com/a/jUMP54B3jU"
   },
   {
    "id": "9725928327",
@@ -869,14 +872,14 @@
    "price": 6450,
    "originalPrice": 20310,
    "discount": 68,
-   "image": "https://image12.coupangcdn.com/image/retail/images/71396698621347-6ec50130-40d6-4d15-b9be-f5d67c513650.jpg",
+   "image": "https://img4c.coupangcdn.com/image/retail/images/71396698621347-6ec50130-40d6-4d15-b9be-f5d67c513650.jpg",
    "category": "식품",
    "group": "식품·생필품",
    "badges": [],
    "rocket": true,
    "freeShipping": false,
    "source": "best",
-   "rank": 5,
+   "rank": 7,
    "url": "https://link.coupang.com/a/jwJtWhDZka"
   },
   {
@@ -885,7 +888,7 @@
    "price": 5680,
    "originalPrice": 8600,
    "discount": 34,
-   "image": "https://img1c.coupangcdn.com/image/retail/images/247312445331164-4e48dd58-dce9-4a99-9907-273121e05211.jpg",
+   "image": "https://img5a.coupangcdn.com/image/retail/images/247312445331164-4e48dd58-dce9-4a99-9907-273121e05211.jpg",
    "category": "로켓프레시",
    "group": "식품·생필품",
    "badges": [],
@@ -901,14 +904,14 @@
    "price": 1130,
    "originalPrice": 1680,
    "discount": 33,
-   "image": "https://image12.coupangcdn.com/image/retail/images/1245521295790002-ba376a2f-873c-467a-937e-2d49dbbb8273.jpg",
+   "image": "https://image10.coupangcdn.com/image/retail/images/1245521295790002-ba376a2f-873c-467a-937e-2d49dbbb8273.jpg",
    "category": "로켓프레시",
    "group": "식품·생필품",
    "badges": [],
    "rocket": true,
    "freeShipping": false,
    "source": "best",
-   "rank": 7,
+   "rank": 9,
    "url": "https://link.coupang.com/a/joTOlwki8O"
   },
   {
@@ -917,14 +920,14 @@
    "price": 14200,
    "originalPrice": 18900,
    "discount": 25,
-   "image": "https://image13.coupangcdn.com/image/retail/images/47737524173820-f9d32e92-15cb-4def-9df2-ab51c85ccd88.jpg",
+   "image": "https://img4a.coupangcdn.com/image/retail/images/47737524173820-f9d32e92-15cb-4def-9df2-ab51c85ccd88.jpg",
    "category": "생활용품",
    "group": "생활·주방",
    "badges": [],
    "rocket": true,
    "freeShipping": false,
    "source": "best",
-   "rank": 17,
+   "rank": 19,
    "url": "https://link.coupang.com/a/joTOlLcO1Q"
   },
   {
@@ -933,14 +936,14 @@
    "price": 2970,
    "originalPrice": 3900,
    "discount": 24,
-   "image": "https://image7.coupangcdn.com/image/retail/images/29400661142120-ead107fa-4ecf-49de-8351-dce264a21edb.jpg",
+   "image": "https://image9.coupangcdn.com/image/retail/images/29400661142120-ead107fa-4ecf-49de-8351-dce264a21edb.jpg",
    "category": "로켓프레시",
    "group": "식품·생필품",
    "badges": [],
    "rocket": true,
    "freeShipping": false,
    "source": "best",
-   "rank": 19,
+   "rank": 18,
    "url": "https://link.coupang.com/a/jphOo3UyOW"
   },
   {
@@ -949,7 +952,7 @@
    "price": 1980,
    "originalPrice": 2580,
    "discount": 23,
-   "image": "https://img3a.coupangcdn.com/image/retail/images/6843631065462347-75b36d8f-5b10-4b8e-a674-cd6e481ce214.png",
+   "image": "https://image13.coupangcdn.com/image/retail/images/6843631065462347-75b36d8f-5b10-4b8e-a674-cd6e481ce214.png",
    "category": "로켓프레시",
    "group": "식품·생필품",
    "badges": [
@@ -958,7 +961,7 @@
    "rocket": true,
    "freeShipping": false,
    "source": "best",
-   "rank": 2,
+   "rank": 3,
    "url": "https://link.coupang.com/a/jpWEGE3QWq",
    "lowestObserved": true
   },
@@ -968,7 +971,7 @@
    "price": 19360,
    "originalPrice": 22000,
    "discount": 12,
-   "image": "https://image1.coupangcdn.com/image/retail/images/c0467481-c696-462f-9e59-a69f5a8f088917291239674881023891.png",
+   "image": "https://img5a.coupangcdn.com/image/retail/images/c0467481-c696-462f-9e59-a69f5a8f088917291239674881023891.png",
    "category": "출산/유아",
    "group": "출산·유아",
    "badges": [
@@ -982,36 +985,55 @@
    "lowestObserved": true
   },
   {
-   "id": "7958974",
-   "name": "신라면 120g",
-   "price": 7470,
-   "originalPrice": 8300,
-   "discount": 10,
-   "image": "https://img3a.coupangcdn.com/image/retail/images/177412650233572-6eba4622-842c-4b46-b62e-b2be05ee648f.png",
-   "category": "식품",
-   "group": "식품·생필품",
-   "badges": [],
-   "rocket": true,
-   "freeShipping": false,
-   "source": "best",
-   "rank": 12,
-   "url": "https://link.coupang.com/a/jqW24I9Mg8"
-  },
-  {
    "id": "6854321814",
    "name": "곰곰 아삭한 숙주나물",
    "price": 1190,
    "originalPrice": 1290,
    "discount": 8,
-   "image": "https://image12.coupangcdn.com/image/retail/images/601211273616884-822f2483-06e9-473b-888e-0e529bf45217.jpg",
+   "image": "https://image3.coupangcdn.com/image/retail/images/601211273616884-822f2483-06e9-473b-888e-0e529bf45217.jpg",
    "category": "로켓프레시",
    "group": "식품·생필품",
    "badges": [],
    "rocket": true,
    "freeShipping": false,
    "source": "best",
-   "rank": 17,
+   "rank": 16,
    "url": "https://link.coupang.com/a/joTOlXFTTU"
+  },
+  {
+   "id": "1074470755",
+   "name": "국내산 양파",
+   "price": 3600,
+   "originalPrice": 3880,
+   "discount": 7,
+   "image": "https://image13.coupangcdn.com/image/retail/images/1729902560488915-32b55f7e-10fe-43de-bc99-c68510085f87.jpg",
+   "category": "로켓프레시",
+   "group": "식품·생필품",
+   "badges": [],
+   "rocket": true,
+   "freeShipping": false,
+   "source": "best",
+   "rank": 5,
+   "url": "https://link.coupang.com/a/joElZ1Bgu4"
+  },
+  {
+   "id": "6528172171",
+   "name": "흙대파",
+   "price": 2800,
+   "originalPrice": 2980,
+   "discount": 6,
+   "image": "https://img2c.coupangcdn.com/image/retail/images/4063320789843989-2f070b18-3886-4b8c-871b-2403227cfec9.jpg",
+   "category": "로켓프레시",
+   "group": "식품·생필품",
+   "badges": [
+    "관측최저"
+   ],
+   "rocket": true,
+   "freeShipping": false,
+   "source": "best",
+   "rank": 1,
+   "url": "https://link.coupang.com/a/joElZB3mNg",
+   "lowestObserved": true
   },
   {
    "id": "9775319673",
@@ -1019,7 +1041,7 @@
    "price": 16070,
    "originalPrice": 16710,
    "discount": 4,
-   "image": "https://img5a.coupangcdn.com/image/retail/images/100605017223404-f0bb1a24-6dca-4c2c-9542-9d15cc1ba9ba.jpg",
+   "image": "https://image3.coupangcdn.com/image/retail/images/100605017223404-f0bb1a24-6dca-4c2c-9542-9d15cc1ba9ba.jpg",
    "category": "출산/유아",
    "group": "출산·유아",
    "badges": [],
@@ -1030,28 +1052,12 @@
    "url": "https://link.coupang.com/a/joElZE8HDw"
   },
   {
-   "id": "6258890122",
-   "name": "국내산 양배추 1/2통",
-   "price": 1900,
-   "originalPrice": 1980,
-   "discount": 4,
-   "image": "https://image2.coupangcdn.com/image/retail/images/7532952550087039-f9e2e389-cf67-4441-b445-cf29f2cfab13.jpg",
-   "category": "로켓프레시",
-   "group": "식품·생필품",
-   "badges": [],
-   "rocket": true,
-   "freeShipping": false,
-   "source": "best",
-   "rank": 14,
-   "url": "https://link.coupang.com/a/joEl6STuSW"
-  },
-  {
    "id": "9542460319",
    "name": "케라타 휴대용 기저귀 확실한 냄새 차단 배변봉투 SS 210p",
    "price": 18810,
    "originalPrice": 19400,
    "discount": 3,
-   "image": "https://image9.coupangcdn.com/image/vendor_inventory/image_audit/prod/5f9a0870-a4ff-4db4-819d-673fb1532308_fixing_v2.png",
+   "image": "https://image14.coupangcdn.com/image/vendor_inventory/image_audit/prod/5f9a0870-a4ff-4db4-819d-673fb1532308_fixing_v2.png",
    "category": "출산/유아",
    "group": "출산·유아",
    "badges": [],
@@ -1067,31 +1073,15 @@
    "price": 3490,
    "originalPrice": 3560,
    "discount": 2,
-   "image": "https://image14.coupangcdn.com/image/retail/images/167909280387975-44c1164a-31e4-4a7c-811c-8001f01d1366.jpg",
+   "image": "https://img3a.coupangcdn.com/image/retail/images/167909280387975-44c1164a-31e4-4a7c-811c-8001f01d1366.jpg",
    "category": "로켓프레시",
    "group": "식품·생필품",
    "badges": [],
    "rocket": true,
    "freeShipping": false,
    "source": "best",
-   "rank": 11,
+   "rank": 12,
    "url": "https://link.coupang.com/a/jvJYGmIQN3"
-  },
-  {
-   "id": "7230779632",
-   "name": "신선한 대란",
-   "price": 7990,
-   "originalPrice": 0,
-   "discount": 0,
-   "image": "https://static.coupangcdn.com/image/1025_amir_coupang_oct_80k/316d/6262fa64e13b4344cf33980399519eb5c7b2d25baac2bd9a33b7a5a7c762.jpg",
-   "category": "로켓프레시",
-   "group": "식품·생필품",
-   "badges": [],
-   "rocket": true,
-   "freeShipping": false,
-   "source": "best",
-   "rank": 1,
-   "url": "https://link.coupang.com/a/joElZm4tAi"
   },
   {
    "id": "9735711313",
@@ -1099,15 +1089,31 @@
    "price": 20760,
    "originalPrice": 20800,
    "discount": 0,
-   "image": "https://image10.coupangcdn.com/image/vendor_inventory/a110/3810d666dc0e3ada3e1ba7dc1ed476313f011a14b8a44c603f7f0c05d137.png",
+   "image": "https://image15.coupangcdn.com/image/vendor_inventory/a110/3810d666dc0e3ada3e1ba7dc1ed476313f011a14b8a44c603f7f0c05d137.png",
    "category": "출산/유아",
    "group": "출산·유아",
+   "badges": [],
+   "rocket": true,
+   "freeShipping": true,
+   "source": "best",
+   "rank": 2,
+   "url": "https://link.coupang.com/a/joElZRsPlY"
+  },
+  {
+   "id": "7230779632",
+   "name": "신선한 대란",
+   "price": 7990,
+   "originalPrice": 0,
+   "discount": 0,
+   "image": "https://image11.coupangcdn.com/image/1025_amir_coupang_oct_80k/316d/6262fa64e13b4344cf33980399519eb5c7b2d25baac2bd9a33b7a5a7c762.jpg",
+   "category": "로켓프레시",
+   "group": "식품·생필품",
    "badges": [],
    "rocket": true,
    "freeShipping": false,
    "source": "best",
    "rank": 2,
-   "url": "https://link.coupang.com/a/joElZRsPlY"
+   "url": "https://link.coupang.com/a/joElZm4tAi"
   },
   {
    "id": "4665612599",
@@ -1115,14 +1121,14 @@
    "price": 1080,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://image7.coupangcdn.com/image/retail/images/1053590534676745-37ef4d09-b0ed-490c-a9f7-47031b6159a5.jpg",
+   "image": "https://img4c.coupangcdn.com/image/retail/images/1053590534676745-37ef4d09-b0ed-490c-a9f7-47031b6159a5.jpg",
    "category": "로켓프레시",
    "group": "식품·생필품",
    "badges": [],
    "rocket": true,
    "freeShipping": false,
    "source": "best",
-   "rank": 3,
+   "rank": 4,
    "url": "https://link.coupang.com/a/jtj9rmMjN6"
   },
   {
@@ -1131,7 +1137,7 @@
    "price": 4400,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://image14.coupangcdn.com/image/retail/images/337280602122349-df246567-ad42-4aa6-b31b-5f3018a51bf5.jpg",
+   "image": "https://image7.coupangcdn.com/image/retail/images/337280602122349-df246567-ad42-4aa6-b31b-5f3018a51bf5.jpg",
    "category": "출산/유아",
    "group": "출산·유아",
    "badges": [],
@@ -1142,28 +1148,12 @@
    "url": "https://link.coupang.com/a/joTOlzQRPg"
   },
   {
-   "id": "7708594893",
-   "name": "설향 딸기 대과",
-   "price": 12570,
-   "originalPrice": 0,
-   "discount": 0,
-   "image": "https://img5a.coupangcdn.com/image/retail/images/63269731477129-2102c7f3-df7d-4026-a5d1-59bbdfc6bd78.jpg",
-   "category": "로켓프레시",
-   "group": "식품·생필품",
-   "badges": [],
-   "rocket": true,
-   "freeShipping": false,
-   "source": "best",
-   "rank": 4,
-   "url": "https://link.coupang.com/a/joElZOvsVE"
-  },
-  {
    "id": "8520281997",
    "name": "프로그 향기나는 기저귀봉투 베이비파우더향 100p",
    "price": 5560,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://image13.coupangcdn.com/image/retail/images/845662615684342-71e8e3ea-eed1-4cd9-a597-ed0bc1075465.jpg",
+   "image": "https://img4c.coupangcdn.com/image/retail/images/845662615684342-71e8e3ea-eed1-4cd9-a597-ed0bc1075465.jpg",
    "category": "출산/유아",
    "group": "출산·유아",
    "badges": [],
@@ -1174,12 +1164,12 @@
    "url": "https://link.coupang.com/a/joElZ5xoJw"
   },
   {
-   "id": "4618503633",
-   "name": "국내산 무",
-   "price": 1580,
+   "id": "7708594893",
+   "name": "설향 딸기 대과",
+   "price": 12570,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://img5c.coupangcdn.com/image/retail/images/1482132093671966-acb44d46-3b28-4e28-925c-292da96e7ce1.jpg",
+   "image": "https://img4a.coupangcdn.com/image/retail/images/63269731477129-2102c7f3-df7d-4026-a5d1-59bbdfc6bd78.jpg",
    "category": "로켓프레시",
    "group": "식품·생필품",
    "badges": [],
@@ -1187,7 +1177,7 @@
    "freeShipping": false,
    "source": "best",
    "rank": 6,
-   "url": "https://link.coupang.com/a/jphOoT5Yom"
+   "url": "https://link.coupang.com/a/joElZOvsVE"
   },
   {
    "id": "9682171979",
@@ -1195,14 +1185,14 @@
    "price": 22710,
    "originalPrice": 22720,
    "discount": 0,
-   "image": "https://img1c.coupangcdn.com/image/retail/images/9591836727990-8c6324b4-4e94-4942-a4ea-e2374e1a1289.jpg",
+   "image": "https://img3a.coupangcdn.com/image/retail/images/9591836727990-8c6324b4-4e94-4942-a4ea-e2374e1a1289.jpg",
    "category": "가전디지털",
    "group": "가전·디지털",
    "badges": [],
    "rocket": true,
    "freeShipping": false,
    "source": "best",
-   "rank": 6,
+   "rank": 7,
    "url": "https://link.coupang.com/a/joEl6wtbBQ"
   },
   {
@@ -1211,7 +1201,7 @@
    "price": 15900,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://img1c.coupangcdn.com/image/retail/images/99346191473095-eaaaa26d-051d-4fa7-9a2b-784075161a20.jpg",
+   "image": "https://img1a.coupangcdn.com/image/retail/images/99346191473095-eaaaa26d-051d-4fa7-9a2b-784075161a20.jpg",
    "category": "출산/유아",
    "group": "출산·유아",
    "badges": [],
@@ -1222,12 +1212,12 @@
    "url": "https://link.coupang.com/a/joEl0iZUYe"
   },
   {
-   "id": "1232968322",
-   "name": "곰곰 신선한 1A 우유",
-   "price": 3690,
+   "id": "4618503633",
+   "name": "국내산 무",
+   "price": 1580,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://img2a.coupangcdn.com/image/retail/images/233351842351776-df7a26c5-d4b8-4870-8646-5751ecddce86.jpg",
+   "image": "https://image11.coupangcdn.com/image/retail/images/1482132093671966-acb44d46-3b28-4e28-925c-292da96e7ce1.jpg",
    "category": "로켓프레시",
    "group": "식품·생필품",
    "badges": [],
@@ -1235,6 +1225,22 @@
    "freeShipping": false,
    "source": "best",
    "rank": 8,
+   "url": "https://link.coupang.com/a/jphOoT5Yom"
+  },
+  {
+   "id": "1232968322",
+   "name": "곰곰 신선한 1A 우유",
+   "price": 3690,
+   "originalPrice": 0,
+   "discount": 0,
+   "image": "https://img3a.coupangcdn.com/image/retail/images/233351842351776-df7a26c5-d4b8-4870-8646-5751ecddce86.jpg",
+   "category": "로켓프레시",
+   "group": "식품·생필품",
+   "badges": [],
+   "rocket": true,
+   "freeShipping": false,
+   "source": "best",
+   "rank": 10,
    "url": "https://link.coupang.com/a/jphOoXtS6m"
   },
   {
@@ -1243,14 +1249,14 @@
    "price": 1090,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://static.coupangcdn.com/image/retail/images/1052513687379823-df863522-e52c-4f82-8cc7-7a6af214e231.jpg",
+   "image": "https://img2a.coupangcdn.com/image/retail/images/1052513687379823-df863522-e52c-4f82-8cc7-7a6af214e231.jpg",
    "category": "로켓프레시",
    "group": "식품·생필품",
    "badges": [],
    "rocket": true,
    "freeShipping": false,
    "source": "best",
-   "rank": 9,
+   "rank": 11,
    "url": "https://link.coupang.com/a/jpwZ2nvCsm"
   },
   {
@@ -1259,14 +1265,14 @@
    "price": 9300,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://img1c.coupangcdn.com/image/vendor_inventory/286d/effe8d1d558ac7664628020329c5a1dc352cae47c5cc4414c212d2c978ad.jpg",
+   "image": "https://image4.coupangcdn.com/image/vendor_inventory/286d/effe8d1d558ac7664628020329c5a1dc352cae47c5cc4414c212d2c978ad.jpg",
    "category": "생활용품",
    "group": "생활·주방",
    "badges": [],
    "rocket": true,
    "freeShipping": false,
    "source": "best",
-   "rank": 10,
+   "rank": 11,
    "url": "https://link.coupang.com/a/joTOl01eMe"
   },
   {
@@ -1275,7 +1281,7 @@
    "price": 11800,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://image11.coupangcdn.com/image/vendor_inventory/5884/9c292ae4d847365db85e5a2565bc0e859d7354a5f83a730ef9fd0f081d24.jpg",
+   "image": "https://img4c.coupangcdn.com/image/vendor_inventory/5884/9c292ae4d847365db85e5a2565bc0e859d7354a5f83a730ef9fd0f081d24.jpg",
    "category": "패션의류",
    "group": "생활·주방",
    "badges": [],
@@ -1286,12 +1292,28 @@
    "url": "https://link.coupang.com/a/joTOlRV4Ca"
   },
   {
+   "id": "8609429313",
+   "name": "[로켓프레시] 무항생제 신선 특란 1.8kg",
+   "price": 8990,
+   "originalPrice": 0,
+   "discount": 0,
+   "image": "https://image3.coupangcdn.com/image/retail/images/2112471654513094-f3bc0aeb-bec9-4528-8c5a-505e33d96d6d.jpg",
+   "category": "로켓프레시",
+   "group": "식품·생필품",
+   "badges": [],
+   "rocket": true,
+   "freeShipping": false,
+   "source": "best",
+   "rank": 14,
+   "url": "https://link.coupang.com/a/juIBpb6FIO"
+  },
+  {
    "id": "117235005",
    "name": "오즈맘 유아동용 캐릭터 가제 손수건 10p 세트",
    "price": 6440,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://image8.coupangcdn.com/image/retail/images/2018/08/02/17/3/d02e0bbd-4604-4870-a5f8-a4f9fc4ebcb9.jpg",
+   "image": "https://image2.coupangcdn.com/image/retail/images/2018/08/02/17/3/d02e0bbd-4604-4870-a5f8-a4f9fc4ebcb9.jpg",
    "category": "패션의류",
    "group": "생활·주방",
    "badges": [],
@@ -1302,12 +1324,12 @@
    "url": "https://link.coupang.com/a/joEl67m2we"
   },
   {
-   "id": "8609429313",
-   "name": "[로켓프레시] 무항생제 신선 특란 1.8kg",
-   "price": 8990,
+   "id": "2234215098",
+   "name": "국내산 친환경 느타리버섯",
+   "price": 1340,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://static.coupangcdn.com/image/retail/images/2112471654513094-f3bc0aeb-bec9-4528-8c5a-505e33d96d6d.jpg",
+   "image": "https://image7.coupangcdn.com/image/retail/images/671552929137457-2b8c0d22-203e-46e2-a754-8b0f80f16415.jpg",
    "category": "로켓프레시",
    "group": "식품·생필품",
    "badges": [],
@@ -1315,7 +1337,7 @@
    "freeShipping": false,
    "source": "best",
    "rank": 15,
-   "url": "https://link.coupang.com/a/juIBpb6FIO"
+   "url": "https://link.coupang.com/a/joTOlU8Mz6"
   },
   {
    "id": "9803295211",
@@ -1323,7 +1345,7 @@
    "price": 6990,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://image14.coupangcdn.com/image/retail/images/2020/06/10/16/7/bd1bcb53-0aef-4cec-bfc9-7af603a92a9b.jpg",
+   "image": "https://image15.coupangcdn.com/image/retail/images/2020/06/10/16/7/bd1bcb53-0aef-4cec-bfc9-7af603a92a9b.jpg",
    "category": "출산/유아",
    "group": "출산·유아",
    "badges": [],
@@ -1334,28 +1356,12 @@
    "url": "https://link.coupang.com/a/jpWEGLXlBc"
   },
   {
-   "id": "2234215098",
-   "name": "국내산 친환경 느타리버섯",
-   "price": 1340,
-   "originalPrice": 0,
-   "discount": 0,
-   "image": "https://img1c.coupangcdn.com/image/retail/images/671552929137457-2b8c0d22-203e-46e2-a754-8b0f80f16415.jpg",
-   "category": "로켓프레시",
-   "group": "식품·생필품",
-   "badges": [],
-   "rocket": true,
-   "freeShipping": false,
-   "source": "best",
-   "rank": 16,
-   "url": "https://link.coupang.com/a/joTOlU8Mz6"
-  },
-  {
    "id": "26148164",
    "name": "베이비베어 가제무지 면 손수건 10p",
    "price": 6420,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://image5.coupangcdn.com/image/retail/images/2017/07/06/15/1/9e5330af-9d0e-4c5a-8cd4-eaad0f8ccde8.jpg",
+   "image": "https://img1c.coupangcdn.com/image/retail/images/2017/07/06/15/1/9e5330af-9d0e-4c5a-8cd4-eaad0f8ccde8.jpg",
    "category": "패션의류",
    "group": "생활·주방",
    "badges": [],
@@ -1371,14 +1377,14 @@
    "price": 1980,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://image10.coupangcdn.com/image/retail/images/1757031053617334-8b8ddf5b-131c-4109-a471-2fcc92eb4ca3.jpg",
+   "image": "https://img5a.coupangcdn.com/image/retail/images/1757031053617334-8b8ddf5b-131c-4109-a471-2fcc92eb4ca3.jpg",
    "category": "로켓프레시",
    "group": "식품·생필품",
    "badges": [],
    "rocket": true,
    "freeShipping": false,
    "source": "best",
-   "rank": 18,
+   "rank": 17,
    "url": "https://link.coupang.com/a/joTOr2V4Cq"
   },
   {
@@ -1387,14 +1393,14 @@
    "price": 3570,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://img2a.coupangcdn.com/image/retail/images/4215368233178-d1de6af8-4daf-49ae-a225-d7061754098e.jpg",
+   "image": "https://image11.coupangcdn.com/image/retail/images/4215368233178-d1de6af8-4daf-49ae-a225-d7061754098e.jpg",
    "category": "로켓프레시",
    "group": "식품·생필품",
    "badges": [],
    "rocket": true,
    "freeShipping": false,
    "source": "best",
-   "rank": 20,
+   "rank": 19,
    "url": "https://link.coupang.com/a/jpwZ2q8ysK"
   },
   {
@@ -1403,7 +1409,7 @@
    "price": 8800,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://image7.coupangcdn.com/image/retail/images/117ca3c9-0ae6-4363-9823-20451675022b155050709081134146.png",
+   "image": "https://static.coupangcdn.com/image/retail/images/117ca3c9-0ae6-4363-9823-20451675022b155050709081134146.png",
    "category": "출산/유아",
    "group": "출산·유아",
    "badges": [],
@@ -1414,12 +1420,28 @@
    "url": "https://link.coupang.com/a/joTOsodZng"
   },
   {
+   "id": "5842439886",
+   "name": "풀무원 특등급 국산콩 무농약 콩나물",
+   "price": 2330,
+   "originalPrice": 2340,
+   "discount": 0,
+   "image": "https://image3.coupangcdn.com/image/retail/images/28435646645877-bcf79b70-3bb9-4823-898c-8ef7dc2cf9c1.jpg",
+   "category": "로켓프레시",
+   "group": "식품·생필품",
+   "badges": [],
+   "rocket": true,
+   "freeShipping": false,
+   "source": "best",
+   "rank": 20,
+   "url": "https://link.coupang.com/a/jphOo0PdYG"
+  },
+  {
    "id": "7883873184",
    "name": "원더파파 높이조절 가능한 발 받침 하이체어",
    "price": 33900,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://img3c.coupangcdn.com/image/retail/images/1258589049360-7aa7e1c7-d795-4801-8753-aef17071ffa4.jpg",
+   "image": "https://image10.coupangcdn.com/image/retail/images/1258589049360-7aa7e1c7-d795-4801-8753-aef17071ffa4.jpg",
    "category": "출산/유아",
    "group": "출산·유아",
    "badges": [
@@ -1428,7 +1450,7 @@
    "rocket": true,
    "freeShipping": false,
    "source": "goldbox",
-   "rank": 10,
+   "rank": 15,
    "url": "https://link.coupang.com/a/jUbERgtwnA"
   },
   {
@@ -1437,7 +1459,7 @@
    "price": 8010,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://image2.coupangcdn.com/image/retail/images/452245061215191-852bd7dc-53bc-4825-a06c-e3448ba98b1e.png",
+   "image": "https://img4c.coupangcdn.com/image/retail/images/452245061215191-852bd7dc-53bc-4825-a06c-e3448ba98b1e.png",
    "category": "로켓프레시",
    "group": "기타",
    "badges": [
@@ -1446,26 +1468,8 @@
    "rocket": true,
    "freeShipping": false,
    "source": "goldbox",
-   "rank": 6,
+   "rank": 5,
    "url": "https://link.coupang.com/a/jvlh2KRMmz"
-  },
-  {
-   "id": "8556550115",
-   "name": "[비건뷰티] 라온느 블랙 아르간 헤어오일",
-   "price": 12900,
-   "originalPrice": 0,
-   "discount": 0,
-   "image": "https://image2.coupangcdn.com/image/retail/images/428343691125093-478f9117-6ad2-4fb0-9497-566459127bc1.jpg",
-   "category": "뷰티",
-   "group": "패션·뷰티",
-   "badges": [
-    "골드박스"
-   ],
-   "rocket": true,
-   "freeShipping": false,
-   "source": "goldbox",
-   "rank": 14,
-   "url": "https://link.coupang.com/a/jUnwyn27K8"
   },
   {
    "id": "9445909017",
@@ -1473,7 +1477,7 @@
    "price": 8200,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://img1a.coupangcdn.com/image/vendor_inventory/626e/8d8dccf9cdf41825ae046c3ad847d535a86289e907e0e9339c82ac947d8b.jpg",
+   "image": "https://img3c.coupangcdn.com/image/vendor_inventory/626e/8d8dccf9cdf41825ae046c3ad847d535a86289e907e0e9339c82ac947d8b.jpg",
    "category": "스포츠/레저용품",
    "group": "스포츠·레저",
    "badges": [
@@ -1482,16 +1486,16 @@
    "rocket": true,
    "freeShipping": false,
    "source": "goldbox",
-   "rank": 18,
+   "rank": 10,
    "url": "https://link.coupang.com/a/jUnwyrFk0O"
   },
   {
-   "id": "6137137521",
-   "name": "버츠비 틴티드 립밤",
-   "price": 6560,
+   "id": "8556550115",
+   "name": "[비건뷰티] 라온느 블랙 아르간 헤어오일",
+   "price": 12900,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://static.coupangcdn.com/image/retail/images/457599707083101-0d785a31-b03b-43ad-b55f-46343b71dbaf.jpg",
+   "image": "https://image6.coupangcdn.com/image/retail/images/428343691125093-478f9117-6ad2-4fb0-9497-566459127bc1.jpg",
    "category": "뷰티",
    "group": "패션·뷰티",
    "badges": [
@@ -1500,8 +1504,44 @@
    "rocket": true,
    "freeShipping": false,
    "source": "goldbox",
-   "rank": 22,
+   "rank": 13,
+   "url": "https://link.coupang.com/a/jUnwyn27K8"
+  },
+  {
+   "id": "6137137521",
+   "name": "버츠비 틴티드 립밤",
+   "price": 6560,
+   "originalPrice": 0,
+   "discount": 0,
+   "image": "https://image3.coupangcdn.com/image/retail/images/457599707083101-0d785a31-b03b-43ad-b55f-46343b71dbaf.jpg",
+   "category": "뷰티",
+   "group": "패션·뷰티",
+   "badges": [
+    "골드박스"
+   ],
+   "rocket": true,
+   "freeShipping": false,
+   "source": "goldbox",
+   "rank": 19,
    "url": "https://link.coupang.com/a/jUnwyvrXZA"
+  },
+  {
+   "id": "8144875519",
+   "name": "[로켓프레시] 아라보감 산지직송 완도전복 (냉장)",
+   "price": 11590,
+   "originalPrice": 0,
+   "discount": 0,
+   "image": "https://img5c.coupangcdn.com/image/rs_quotation_api/uy2o1e0c/ff7a86abcf294afd99c06feb9df9a0f9.jpg",
+   "category": "로켓프레시",
+   "group": "기타",
+   "badges": [
+    "골드박스"
+   ],
+   "rocket": true,
+   "freeShipping": false,
+   "source": "goldbox",
+   "rank": 26,
+   "url": "https://link.coupang.com/a/jUMP58KyKO"
   },
   {
    "id": "8750529335",
@@ -1509,7 +1549,7 @@
    "price": 37200,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://image9.coupangcdn.com/image/retail/images/1140453514045880-2c658dad-9164-40c8-aa6d-af51131c309b.jpg",
+   "image": "https://image10.coupangcdn.com/image/retail/images/1140453514045880-2c658dad-9164-40c8-aa6d-af51131c309b.jpg",
    "category": "출산/유아",
    "group": "출산·유아",
    "badges": [],
@@ -1525,7 +1565,7 @@
    "price": 31000,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://image8.coupangcdn.com/image/retail/images/2026/02/12/18/6/7c2c9d2e-557d-48f2-ada4-d1181815a634.jpg",
+   "image": "https://img5c.coupangcdn.com/image/retail/images/2026/02/12/18/6/7c2c9d2e-557d-48f2-ada4-d1181815a634.jpg",
    "category": "출산/유아",
    "group": "출산·유아",
    "badges": [],
@@ -1541,34 +1581,15 @@
    "price": 9900,
    "originalPrice": 12990,
    "discount": 24,
-   "image": "https://img1a.coupangcdn.com/image/retail/images/879141756526888-61bbb606-8352-4a23-b2b0-2e4980984f62.jpg",
+   "image": "https://image10.coupangcdn.com/image/retail/images/879141756526888-61bbb606-8352-4a23-b2b0-2e4980984f62.jpg",
    "category": "가전디지털",
    "group": "가전·디지털",
    "badges": [],
    "rocket": true,
    "freeShipping": false,
    "source": "best",
-   "rank": 12,
+   "rank": 13,
    "url": "https://link.coupang.com/a/joEl7aKXee"
-  },
-  {
-   "id": "8166693868",
-   "name": "키친아트 에그찜기",
-   "price": 7900,
-   "originalPrice": 9500,
-   "discount": 17,
-   "image": "https://image15.coupangcdn.com/image/retail/images/1245089662499397-0596a34e-4427-4481-82d7-770d90b16801.jpg",
-   "category": "가전디지털",
-   "group": "가전·디지털",
-   "badges": [
-    "관측최저"
-   ],
-   "rocket": true,
-   "freeShipping": false,
-   "source": "best",
-   "rank": 20,
-   "url": "https://link.coupang.com/a/jpWEHfF6IK",
-   "lowestObserved": true
   },
   {
    "id": "6773488903",
@@ -1576,14 +1597,14 @@
    "price": 9900,
    "originalPrice": 10900,
    "discount": 9,
-   "image": "https://image7.coupangcdn.com/image/retail/images/83881685317969-f3aa9953-00e9-4ab7-a67b-b82235373412.jpg",
+   "image": "https://img2c.coupangcdn.com/image/retail/images/83881685317969-f3aa9953-00e9-4ab7-a67b-b82235373412.jpg",
    "category": "가전디지털",
    "group": "가전·디지털",
    "badges": [],
    "rocket": true,
    "freeShipping": false,
    "source": "best",
-   "rank": 9,
+   "rank": 10,
    "url": "https://link.coupang.com/a/jJapYrMxz2"
   },
   {
@@ -1592,7 +1613,7 @@
    "price": 5020,
    "originalPrice": 5220,
    "discount": 4,
-   "image": "https://img3a.coupangcdn.com/image/retail/images/1185484732024517-f2792875-d5b9-46bc-bc3f-9899ec568ce6.jpg",
+   "image": "https://image14.coupangcdn.com/image/retail/images/1185484732024517-f2792875-d5b9-46bc-bc3f-9899ec568ce6.jpg",
    "category": "가전디지털",
    "group": "가전·디지털",
    "badges": [
@@ -1601,7 +1622,7 @@
    "rocket": true,
    "freeShipping": false,
    "source": "best",
-   "rank": 11,
+   "rank": 12,
    "url": "https://link.coupang.com/a/jpWEG8nESi",
    "lowestObserved": true
   },
@@ -1611,7 +1632,7 @@
    "price": 27900,
    "originalPrice": 28900,
    "discount": 3,
-   "image": "https://image12.coupangcdn.com/image/retail/images/213045621520415-179662fb-0af6-47d8-8b45-f87ce362a55b.jpg",
+   "image": "https://image6.coupangcdn.com/image/retail/images/213045621520415-179662fb-0af6-47d8-8b45-f87ce362a55b.jpg",
    "category": "가전디지털",
    "group": "가전·디지털",
    "badges": [],
@@ -1622,12 +1643,28 @@
    "url": "https://link.coupang.com/a/joEl6MQNCm"
   },
   {
+   "id": "1796918840",
+   "name": "로지텍 무선마우스",
+   "price": 10770,
+   "originalPrice": 10890,
+   "discount": 1,
+   "image": "https://img1c.coupangcdn.com/image/retail/images/492991105074972-4a1d435b-b30b-4282-9d76-aaf033d90cb6.jpg",
+   "category": "가전디지털",
+   "group": "가전·디지털",
+   "badges": [],
+   "rocket": true,
+   "freeShipping": false,
+   "source": "best",
+   "rank": 16,
+   "url": "https://link.coupang.com/a/jphOuVwIrA"
+  },
+  {
    "id": "9344838202",
    "name": "신지모루 C to C PD 고속충전 케이블 60W",
    "price": 6900,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://img4c.coupangcdn.com/image/retail/images/125088100331489-9c389a4c-9d3a-47ea-b93c-b71fd55253a5.jpg",
+   "image": "https://image13.coupangcdn.com/image/retail/images/125088100331489-9c389a4c-9d3a-47ea-b93c-b71fd55253a5.jpg",
    "category": "가전디지털",
    "group": "가전·디지털",
    "badges": [],
@@ -1643,14 +1680,14 @@
    "price": 23100,
    "originalPrice": 23150,
    "discount": 0,
-   "image": "https://img5a.coupangcdn.com/image/1025_amir_coupang_oct_80k/243b/566c5e1c6edc04f8a07a96374c7d03275399cb239fbdc3201a3677c73562.jpg",
+   "image": "https://img4c.coupangcdn.com/image/1025_amir_coupang_oct_80k/243b/566c5e1c6edc04f8a07a96374c7d03275399cb239fbdc3201a3677c73562.jpg",
    "category": "가전디지털",
    "group": "가전·디지털",
    "badges": [],
    "rocket": true,
    "freeShipping": false,
    "source": "best",
-   "rank": 4,
+   "rank": 5,
    "url": "https://link.coupang.com/a/joEl6hH2Qv"
   },
   {
@@ -1659,14 +1696,14 @@
    "price": 4900,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://img5a.coupangcdn.com/image/retail/images/2026/05/06/10/3/925c3cb7-84e7-4669-afe7-f28456cf98bf.jpg",
+   "image": "https://image5.coupangcdn.com/image/retail/images/2026/05/06/10/3/925c3cb7-84e7-4669-afe7-f28456cf98bf.jpg",
    "category": "가전디지털",
    "group": "가전·디지털",
    "badges": [],
    "rocket": true,
    "freeShipping": false,
    "source": "best",
-   "rank": 5,
+   "rank": 6,
    "url": "https://link.coupang.com/a/joEl0mFqOi"
   },
   {
@@ -1675,14 +1712,14 @@
    "price": 18900,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://img2c.coupangcdn.com/image/vendor_inventory/a1b0/57d9ec7e0337e5bae389aa591edf5a09c8e556b738cefc533de6331a960e.jpg",
+   "image": "https://img1c.coupangcdn.com/image/vendor_inventory/a1b0/57d9ec7e0337e5bae389aa591edf5a09c8e556b738cefc533de6331a960e.jpg",
    "category": "가전디지털",
    "group": "가전·디지털",
    "badges": [],
    "rocket": true,
    "freeShipping": false,
    "source": "best",
-   "rank": 7,
+   "rank": 8,
    "url": "https://link.coupang.com/a/jpwZ2VKYVg"
   },
   {
@@ -1691,14 +1728,14 @@
    "price": 12900,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://img2a.coupangcdn.com/image/retail/images/64790272276216-efc75e54-5b82-443e-a7c2-8176e9329575.png",
+   "image": "https://image6.coupangcdn.com/image/retail/images/64790272276216-efc75e54-5b82-443e-a7c2-8176e9329575.png",
    "category": "가전디지털",
    "group": "가전·디지털",
    "badges": [],
    "rocket": true,
    "freeShipping": false,
    "source": "best",
-   "rank": 13,
+   "rank": 14,
    "url": "https://link.coupang.com/a/jpWEHjCeXc"
   },
   {
@@ -1707,14 +1744,14 @@
    "price": 23690,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://image2.coupangcdn.com/image/retail/images/26159416953419-37907c07-742f-4851-af1e-1d2a176b996f.jpg",
+   "image": "https://img3c.coupangcdn.com/image/retail/images/26159416953419-37907c07-742f-4851-af1e-1d2a176b996f.jpg",
    "category": "가전디지털",
    "group": "가전·디지털",
    "badges": [],
    "rocket": true,
    "freeShipping": false,
    "source": "best",
-   "rank": 14,
+   "rank": 15,
    "url": "https://link.coupang.com/a/jpWEHm8NDE"
   },
   {
@@ -1723,31 +1760,15 @@
    "price": 8980,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://image6.coupangcdn.com/image/retail/images/11932041733418-2d422f73-d65a-4fd6-9346-67f88b350a6b.jpg",
+   "image": "https://img4c.coupangcdn.com/image/retail/images/11932041733418-2d422f73-d65a-4fd6-9346-67f88b350a6b.jpg",
    "category": "가전디지털",
    "group": "가전·디지털",
    "badges": [],
    "rocket": true,
    "freeShipping": false,
    "source": "best",
-   "rank": 15,
+   "rank": 17,
    "url": "https://link.coupang.com/a/jphOuYt4RU"
-  },
-  {
-   "id": "6159950381",
-   "name": "로지텍 무소음 무선 마우스",
-   "price": 24870,
-   "originalPrice": 0,
-   "discount": 0,
-   "image": "https://image9.coupangcdn.com/image/vendor_inventory/4a55/bb17dfccd4149734ce08b7950e55467cdbc896ba7f2444a7b51ad6bbdf32.jpg",
-   "category": "가전디지털",
-   "group": "가전·디지털",
-   "badges": [],
-   "rocket": true,
-   "freeShipping": false,
-   "source": "best",
-   "rank": 19,
-   "url": "https://link.coupang.com/a/jtj9rp7UFo"
   },
   {
    "id": "9259270322",
@@ -1755,7 +1776,7 @@
    "price": 39400,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://image14.coupangcdn.com/image/rs_quotation_api/kjuqlpp0/0f284f262bf54b5bb57fb3fa6df31c62.jpg",
+   "image": "https://img4c.coupangcdn.com/image/rs_quotation_api/kjuqlpp0/0f284f262bf54b5bb57fb3fa6df31c62.jpg",
    "category": "로켓프레시",
    "group": "기타",
    "badges": [
@@ -1764,7 +1785,7 @@
    "rocket": true,
    "freeShipping": false,
    "source": "goldbox",
-   "rank": 12,
+   "rank": 11,
    "url": "https://link.coupang.com/a/jTyEw8RYiG"
   },
   {
@@ -1773,7 +1794,7 @@
    "price": 78900,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://img5a.coupangcdn.com/image/retail/images/2025/03/24/10/4/56cb3ab9-d34e-4ae2-bee7-4e1362cd0ae1.png",
+   "image": "https://image6.coupangcdn.com/image/retail/images/2025/03/24/10/4/56cb3ab9-d34e-4ae2-bee7-4e1362cd0ae1.png",
    "category": "가전디지털",
    "group": "가전·디지털",
    "badges": [
@@ -1791,7 +1812,7 @@
    "price": 24000,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://img2a.coupangcdn.com/image/retail/images/51140614245949-2487f403-1de8-4abc-a7ad-fee3119e39ea.jpg",
+   "image": "https://image11.coupangcdn.com/image/retail/images/51140614245949-2487f403-1de8-4abc-a7ad-fee3119e39ea.jpg",
    "category": "반려/애완용품",
    "group": "기타",
    "badges": [
@@ -1800,7 +1821,7 @@
    "rocket": true,
    "freeShipping": false,
    "source": "goldbox",
-   "rank": 11,
+   "rank": 6,
    "url": "https://link.coupang.com/a/jUnwyzmPng"
   },
   {
@@ -1809,7 +1830,7 @@
    "price": 107600,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://image7.coupangcdn.com/image/retail/images/428453925263600-69c71c8a-61fb-4694-b2c8-a41fc05806dd.jpg",
+   "image": "https://image13.coupangcdn.com/image/retail/images/428453925263600-69c71c8a-61fb-4694-b2c8-a41fc05806dd.jpg",
    "category": "주방용품",
    "group": "생활·주방",
    "badges": [
@@ -1818,7 +1839,7 @@
    "rocket": true,
    "freeShipping": false,
    "source": "goldbox",
-   "rank": 7,
+   "rank": 4,
    "url": "https://link.coupang.com/a/jUnwyCOgwv"
   },
   {
@@ -1827,7 +1848,7 @@
    "price": 52820,
    "originalPrice": 61180,
    "discount": 14,
-   "image": "https://image1.coupangcdn.com/image/retail/images/1739905866850695-52c0e620-29f6-47c8-9f08-66f8f62b67e7.jpg",
+   "image": "https://static.coupangcdn.com/image/retail/images/1739905866850695-52c0e620-29f6-47c8-9f08-66f8f62b67e7.jpg",
    "category": "가전디지털",
    "group": "가전·디지털",
    "badges": [
@@ -1836,7 +1857,7 @@
    "rocket": true,
    "freeShipping": false,
    "source": "best",
-   "rank": 8,
+   "rank": 9,
    "url": "https://link.coupang.com/a/joEl6W8cY8",
    "lowestObserved": true
   },
@@ -1846,14 +1867,14 @@
    "price": 66800,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://img1c.coupangcdn.com/image/vendor_inventory/3b6e/e6269021c30d97a35144f202ba17d1edb6182f486e65982e41ab23f907ad.png",
+   "image": "https://image13.coupangcdn.com/image/vendor_inventory/3b6e/e6269021c30d97a35144f202ba17d1edb6182f486e65982e41ab23f907ad.png",
    "category": "가전디지털",
    "group": "가전·디지털",
    "badges": [],
    "rocket": false,
    "freeShipping": false,
    "source": "best",
-   "rank": 18,
+   "rank": 20,
    "url": "https://link.coupang.com/a/jKp3WNzFFA"
   },
   {
@@ -1862,7 +1883,7 @@
    "price": 118100,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://image9.coupangcdn.com/image/vendor_inventory/59c7/bffae716e1de1c33c0f0a98f1fe0102caaa640a760c6be6efc4349d4be4e.jpg",
+   "image": "https://img1c.coupangcdn.com/image/vendor_inventory/59c7/bffae716e1de1c33c0f0a98f1fe0102caaa640a760c6be6efc4349d4be4e.jpg",
    "category": "패션잡화",
    "group": "기타",
    "badges": [
@@ -1871,7 +1892,7 @@
    "rocket": true,
    "freeShipping": false,
    "source": "goldbox",
-   "rank": 2,
+   "rank": 1,
    "url": "https://link.coupang.com/a/jsBIMNuqWq"
   },
   {
@@ -1880,7 +1901,7 @@
    "price": 122600,
    "originalPrice": 0,
    "discount": 0,
-   "image": "https://image7.coupangcdn.com/image/retail/images/2026/07/03/16/1/22d99daa-4c2c-4ed0-9035-2f76cc0339ba.jpg",
+   "image": "https://image1.coupangcdn.com/image/retail/images/2026/07/03/16/1/22d99daa-4c2c-4ed0-9035-2f76cc0339ba.jpg",
    "category": "패션의류",
    "group": "기타",
    "badges": [
@@ -1889,7 +1910,7 @@
    "rocket": true,
    "freeShipping": false,
    "source": "goldbox",
-   "rank": 4,
+   "rank": 2,
    "url": "https://link.coupang.com/a/jTmCBtEFFI"
   },
   {
@@ -1898,7 +1919,7 @@
    "price": 304000,
    "originalPrice": 319000,
    "discount": 5,
-   "image": "https://image6.coupangcdn.com/image/retail/images/13880464300917-2f4f4e1b-9bb7-4b73-ba97-0ea444b9e2d9.jpg",
+   "image": "https://img5a.coupangcdn.com/image/retail/images/13880464300917-2f4f4e1b-9bb7-4b73-ba97-0ea444b9e2d9.jpg",
    "category": "가전디지털",
    "group": "가전·디지털",
    "badges": [],
@@ -1916,8 +1937,8 @@
  },
  "featured": {
   "count": 29,
-  "priceUpdated": 0,
-  "duplicatesRemoved": 0,
+  "priceUpdated": 1,
+  "duplicatesRemoved": 1,
   "carriedFromPrevious": 0,
   "asOf": "2026-12-31",
   "apiCalls": 0
