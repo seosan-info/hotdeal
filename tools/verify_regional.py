@@ -84,7 +84,7 @@ def main() -> int:
         url = r.request.url
         if url.startswith(f"http://127.0.0.1:{PORT}"):
             r.continue_()
-        elif url.rstrip("/") == "https://seosan-info.github.io/hotdeal/deals.json":
+        elif url.rstrip("/") == "https://today-local.com/hotdeal/deals.json":
             r.fulfill(status=200, content_type="application/json",
                       body=(ROOT / "deals.json").read_bytes())
         elif url.startswith("https://seosan-info.github.io/hotdeal/assets/"):
