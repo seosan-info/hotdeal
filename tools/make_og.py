@@ -56,7 +56,7 @@ def main():
         d.text((x + 24, 452), label, font=font(24), fill=(200, 60, 20))
         x += w + 14
 
-    d.text((80, 566), "seosan-info.github.io/hotdeal", font=font(24), fill=(190, 70, 30))
+    d.text((80, 566), "today-local.com/hotdeal", font=font(24), fill=(190, 70, 30))
     right = "이 페이지는 쿠팡 파트너스 활동의 일환으로 수수료를 받습니다"
     tw = d.textlength(right, font=font(20))
     d.text((W - 80 - tw, 568), right, font=font(20), fill=(200, 120, 100))

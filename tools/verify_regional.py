@@ -2,7 +2,7 @@
 """지역 생활정보 사이트(🔥 실시간핫딜 탭)가 이 deals.json 을 읽었을 때의 검증.
 
 지역 사이트는 hotdeal/deals.json 하나만 브라우저에서 직접 fetch 해 카드를 그린다
-(예: https://seosan-info.github.io/gyeongju/ 의 renderHotdeal()). 그래서 여기서는
+(예: https://today-local.com/gyeongju/ 의 renderHotdeal()). 그래서 여기서는
 그 페이지를 실제로 받아, 탭을 열고, 카드·이미지·링크가 제대로 뜨는지 본다.
 
   · 쿠팡 API 호출 0회 (사이트가 받아 둔 JSON 을 읽기만 한다)
@@ -61,7 +61,7 @@ def main() -> int:
     ap.add_argument("--show", type=int, default=12, help="탭에 보이는 카드 수 (사이트 HD_SHOW)")
     args = ap.parse_args()
 
-    page_url = f"https://seosan-info.github.io/{args.site}/"
+    page_url = f"https://today-local.com/{args.site}/"
     status, _, body = fetch(page_url)
     if not status:
         print(f"지역 페이지를 받지 못했습니다: {page_url} {body[:120]!r}")
@@ -87,7 +87,7 @@ def main() -> int:
         elif url.rstrip("/") == "https://today-local.com/hotdeal/deals.json":
             r.fulfill(status=200, content_type="application/json",
                       body=(ROOT / "deals.json").read_bytes())
-        elif url.startswith("https://seosan-info.github.io/hotdeal/assets/"):
+        elif url.startswith("https://today-local.com/hotdeal/assets/"):
             rel = url.split("/hotdeal/", 1)[1]
             path = ROOT / rel
             if path.exists():

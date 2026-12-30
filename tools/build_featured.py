@@ -130,7 +130,7 @@ def main() -> None:
 
     doc = {
         "schema": 1,
-        "site": {"name": "오늘의 핫딜", "url": "https://seosan-info.github.io/hotdeal/", "lptag": "AF3458423"},
+        "site": {"name": "오늘의 핫딜", "url": "https://today-local.com/hotdeal/", "lptag": "AF3458423"},
         "mode": "curated",
         "generatedAt": "2026-12-13T14:3x+09:00".replace("3x", "30"),
         "updatedLabel": "2026년 12월 13일 14:30",

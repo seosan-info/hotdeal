@@ -27,7 +27,7 @@ robots.txt  sitemap.xml  .nojekyll
    - `COUPANG_PARTNERS_SECRET_KEY`
    (값은 `partners.coupang.com` → `#affiliate/ws/tools/open-api` 에서 확인. 코드·로그에 남기지 않는다.)
 3. **Settings → Pages** 에서 Source 를 `Deploy from a branch` → `main` / `/ (root)` 로 저장한다.
-   잠시 뒤 `https://seosan-info.github.io/hotdeal/` 이 열린다.
+   잠시 뒤 `https://today-local.com/hotdeal/` 이 열린다.
 4. **Actions → deals-auto-update → Run workflow** 로 한 번 수동 실행해 실제 데이터로 바꾼다.
    `mode` 가 `sample` 이면 화면 위에 미리보기 안내 띠가 남아 있으므로, 실행 뒤 `deals.json` 의
    `"mode": "live"` 를 확인한다.
@@ -152,7 +152,7 @@ python3 update_deals.py                   # 실제 수집 → deals.json
 생활용품 + KST 날짜 시드 일일 회전). 나머지 큐레이션은 그 아래 `featuredRank` 순으로 이어진다.
 
 병합 규칙(2026-12-13 확정)
-- 이미지: `./assets/featured/…` 같은 상대경로는 `https://seosan-info.github.io/hotdeal/assets/featured/…`
+- 이미지: `./assets/featured/…` 같은 상대경로는 `https://today-local.com/hotdeal/assets/featured/…`
   절대 URL 로 바꿔 넣는다(지역 사이트는 상대경로 이미지를 버리므로).
 - 중복: 같은 상품(`url`·`id`·상품명)이 실시간 목록에도 있으면 **실시간 API 의 `price` 로 덮어쓰고**
   큐레이션 `originalPrice` 대비 `discount` 를 다시 계산한다(실시간 가격 ≥ 정가면 `discount: 0`·`originalPrice: 0`,

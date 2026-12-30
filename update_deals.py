@@ -10,7 +10,7 @@
 고할인 큐레이션
   · 같은 디렉터리에 featured.json(감자 측이 확인한 20%↑ 단축 링크 목록)이 있으면
     저장 직전에 items 맨 앞에 함친다. 이 함침은 쿠팡 API 를 한 번도 부르지 않는다.
-    - 상대경로 이미지(./assets/featured/…) → https://seosan-info.github.io/hotdeal/assets/featured/…
+    - 상대경로 이미지(./assets/featured/…) → https://today-local.com/hotdeal/assets/featured/…
     - 실시간 목록에 같은 상품(url·id·상품명)이 있으면 실시간 price 로 덮어쓰고 discount 재계산
       (실시간 가격 ≥ 정가이면 discount 0·originalPrice 0, 20% 미만이 돼도 최신 가격 우선)
     - 중복은 실시간 쪽에서 빼고, rocket·배지·이미지는 큐레이션 카드로 옮긴다.
@@ -60,7 +60,7 @@ CACHE_PATH = ROOT / "data" / "cache.json"
 SITEMAP_PATH = ROOT / "sitemap.xml"
 FEATURED_PATH = ROOT / "featured.json"     # 고할인 큐레이션 목록(감자 측 생성·갱신)
 
-SITE_URL = "https://seosan-info.github.io/hotdeal/"
+SITE_URL = "https://today-local.com/hotdeal/"
 # featured.json 의 상대경로 이미지(./assets/featured/…)를 지역 사이트에서도 열리게 만드는 기준 주소
 FEATURED_IMG_BASE = SITE_URL
 SITE_NAME = "오늘의 핫딜"
@@ -78,7 +78,7 @@ LPTAG = "AF3458423"
 # 재발급하지 않고 그대로 재사용한다. 환경변수 COUPANG_SUB_ID 로 덮어쓸 수 있다.
 SUB_ID = "seosaninfo"
 
-UA = "hotdeal-deals/2.0 (+https://seosan-info.github.io/hotdeal/)"
+UA = "hotdeal-deals/2.0 (+https://today-local.com/hotdeal/)"
 
 # (categoryId, 쿠팡 카테고리명, 사이트 그룹)
 CATEGORIES = [
@@ -876,7 +876,7 @@ def _name_key(name) -> str:
 
 
 def abs_featured_image(url) -> str:
-    """./assets/featured/a.jpg → https://seosan-info.github.io/hotdeal/assets/featured/a.jpg"""
+    """./assets/featured/a.jpg → https://today-local.com/hotdeal/assets/featured/a.jpg"""
     u = str(url or "").strip()
     if not u:
         return ""
@@ -1267,7 +1267,7 @@ def selftest() -> int:
         {"id": "f-bad", "name": "링크 없는 상품", "price": 1000, "url": ""},          # 링크가 없으면 제외
     ])
     assert len(featured) == 2, f"큐레이션 정규화 실패: {len(featured)}"
-    assert featured[0]["image"] == "https://seosan-info.github.io/hotdeal/assets/featured/a.jpg", featured[0]["image"]
+    assert featured[0]["image"] == "https://today-local.com/hotdeal/assets/featured/a.jpg", featured[0]["image"]
 
     live = [
         # 같은 URL — 실시간 가격(12,000)으로 덮어쓰고 정가 30,000 대비 60% 로 재계산
